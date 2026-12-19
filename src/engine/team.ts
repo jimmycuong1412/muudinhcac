@@ -12,11 +12,13 @@ export type Team = {
   slots: [Slot, Slot, Slot]
 }
 
-/** Các tướng trong đội theo thứ tự slot (bỏ qua id không tồn tại). */
+/** 3 tướng trong đội theo thứ tự slot; throw nếu generalId không tồn tại. */
 export function teamGenerals(team: Team, data: GameData): General[] {
-  return team.slots
-    .map((s) => data.byId.generals.get(s.generalId))
-    .filter((g): g is General => g !== undefined)
+  return team.slots.map((s) => {
+    const g = data.byId.generals.get(s.generalId)
+    if (!g) throw new Error(`teamGenerals: không tìm thấy tướng "${s.generalId}"`)
+    return g
+  })
 }
 
 /** Duyên phận có ≥ minMembers thành viên trong đội. */

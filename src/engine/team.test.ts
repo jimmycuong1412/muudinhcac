@@ -37,6 +37,10 @@ describe('team', () => {
     expect(teamGenerals(mkTeam(['c', 'a', 'b']), data).map((g) => g.id)).toEqual(['c', 'a', 'b'])
   })
 
+  it('teamGenerals throw nêu id khi generalId lạ', () => {
+    expect(() => teamGenerals(mkTeam(['a', 'zzz', 'b']), data)).toThrow(/zzz/)
+  })
+
   it('activeBonds trả duyên khi đủ minMembers', () => {
     expect(activeBonds(mkTeam(['a', 'b', 'c']), data).map((b) => b.id)).toEqual(['ab'])
   })
