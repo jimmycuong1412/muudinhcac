@@ -44,5 +44,17 @@ export function loadGameData(raw: unknown): GameData {
     for (const id of l.generalIds)
       if (!g.has(id)) throw new Error(`Đội "${l.name}": generalId "${id}" không tồn tại`)
 
+  const f = indexById(formations, 'formations')
+  for (const l of lineups) {
+    for (const group of l.alternates)
+      for (const id of group)
+        if (!g.has(id)) throw new Error(`Đội "${l.name}": alternates id "${id}" không tồn tại`)
+    const lo = l.loadout
+    if (lo?.formationId !== undefined && !f.has(lo.formationId))
+      throw new Error(`Đội "${l.name}": loadout.formationId "${lo.formationId}" không tồn tại`)
+    for (const id of lo?.tacticIds ?? [])
+      if (!t.has(id)) throw new Error(`Đội "${l.name}": loadout.tacticIds "${id}" không tồn tại`)
+  }
+
   return { generals, tactics, bonds, formations, lineups, config, byId: { generals: g, tactics: t, bonds: b } }
 }

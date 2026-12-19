@@ -87,7 +87,26 @@ export interface Lineup {
   }
 }
 
-export type Config = Record<string, unknown>
+export type RuleLevel = 'error' | 'warn' | 'hint'
+
+export interface Config {
+  tierPoints: { 'T0': number; 'T0.3': number; 'T0.5': number; 'T1': number; unranked: number }
+  weights: {
+    power: number
+    role: number
+    synergy: number
+    stability: number
+    lineupMatch: number
+    penaltyError: number
+    penaltyWarn: number
+  }
+  rules: Record<string, RuleLevel>
+  tacticExclusiveAcrossTeams?: boolean
+  statGapThreshold?: number
+  gradeThresholds?: { chuanSgk: number; on: number; tam: number }
+  suggestTimeBudgetMs?: number
+  suggestKeepTop?: number
+}
 
 export interface GameData {
   generals: General[]

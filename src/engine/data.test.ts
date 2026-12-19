@@ -39,4 +39,18 @@ describe('loadGameData', () => {
     const lineups = [{ name: 'L', tier: 'T0', generalIds: ['nobody'], alternates: [], note: '' }]
     expect(() => loadGameData(raw({ lineups }))).toThrow(/nobody/)
   })
+  it('throws naming a missing alternates id', () => {
+    const lineups = [{ name: 'L', tier: 'T0', generalIds: ['g1'], alternates: [['alt_bad']], note: '' }]
+    expect(() => loadGameData(raw({ lineups }))).toThrow(/alt_bad/)
+  })
+  it('throws naming a missing loadout formationId', () => {
+    const lineups = [{ name: 'L', tier: 'T0', generalIds: ['g1'], alternates: [], note: '',
+      loadout: { formationId: 'form_bad' } }]
+    expect(() => loadGameData(raw({ lineups }))).toThrow(/form_bad/)
+  })
+  it('throws naming a missing loadout tacticId', () => {
+    const lineups = [{ name: 'L', tier: 'T0', generalIds: ['g1'], alternates: [], note: '',
+      loadout: { tacticIds: ['tac_bad'] } }]
+    expect(() => loadGameData(raw({ lineups }))).toThrow(/tac_bad/)
+  })
 })
