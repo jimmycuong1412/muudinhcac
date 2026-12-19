@@ -237,7 +237,9 @@ export function parseMetaDoc(xml) {
                 existing.roleSource = 'meta'
               }
             } else {
-              upsert(name, { tier, role, roleSource: 'meta', needsReview: false })
+              // needsReview được tính tập trung ở buildDataset theo độ đầy đủ
+              // dữ liệu (stats/faction), không đặt cứng ở đây dù đã biết tier.
+              upsert(name, { tier, role, roleSource: 'meta' })
             }
           }
         }
@@ -261,8 +263,8 @@ export function parseMetaDoc(xml) {
       if (faction) g.faction = faction
       if (troopTypes.length) g.troopTypes = troopTypes
       if (note) g.note = note
-      // Tướng cốt lõi coi như đã kiểm; nếu chưa có tier thì vẫn cần review tier.
-      if (g.tier != null) g.needsReview = false
+      // needsReview tính tập trung ở buildDataset (theo stats/faction), không đặt
+      // false chỉ vì đã biết tier — tướng vẫn thiếu stats/nameCn thật.
       const imgs = (row[2] && row[2].imgs) || []
       if (imgs.length) coreImgRIds[g.id] = imgs
     }
@@ -426,6 +428,13 @@ export function buildDataset(xml) {
   for (const g of generals) {
     g.season = 1
     if (!Array.isArray(g.bondIds)) g.bondIds = []
+    // needsReview = true khi dữ liệu còn thiếu: chỉ số đều bằng 0 HOẶC chưa biết
+    // phe. Chỉ false khi đã có đủ stats thật và faction — tránh đánh lừa UI/Task 10
+    // rằng tướng đã hoàn chỉnh chỉ vì đã biết tier.
+    const statsAllZero = ['voLuc', 'triLuc', 'thongSoai', 'tocDo'].every(
+      (k) => g.stats[k].base === 0 && g.stats[k].growth === 0,
+    )
+    g.needsReview = statsAllZero || g.faction == null
   }
 
   const tactics = buildSelfTactics(generals)

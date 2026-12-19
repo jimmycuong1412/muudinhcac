@@ -39,6 +39,23 @@ describe('dữ liệu sinh ra qua loadGameData', () => {
     for (const g of raw.generals) expect(g.season).toBe(1)
   })
 
+  it('needsReview đúng theo độ đầy đủ: stats=0 HOẶC faction=null → true', () => {
+    const statsAllZero = (g) =>
+      ['voLuc', 'triLuc', 'thongSoai', 'tocDo'].every(
+        (k) => g.stats[k].base === 0 && g.stats[k].growth === 0,
+      )
+    // Bất biến: mọi tướng thiếu dữ liệu đều phải needsReview=true.
+    for (const g of raw.generals) {
+      if (statsAllZero(g) || g.faction == null) {
+        expect(g.needsReview, `${g.id} thiếu dữ liệu nhưng needsReview=false`).toBe(true)
+      }
+    }
+    // Và có ít nhất một tướng như vậy (hiện tất cả tướng meta chưa có stats thật).
+    const incomplete = raw.generals.filter((g) => statsAllZero(g) || g.faction == null)
+    expect(incomplete.length).toBeGreaterThan(0)
+    expect(incomplete[0].needsReview).toBe(true)
+  })
+
   it('unlock của trận hình đã chuẩn hoá', () => {
     const ok = new Set(['mặc định', 'Điện Quân Vương 7', 'Điện Quân Vương 9'])
     for (const f of raw.formations) expect(ok.has(f.unlock)).toBe(true)

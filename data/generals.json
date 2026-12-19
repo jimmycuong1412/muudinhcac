@@ -35,7 +35,7 @@
     "roleSource": "meta",
     "note": "Tướng Trí Lực chống chịu mạnh nhất (Mạnh nhất Pháp sư Tanker), có thể xếp hàng trước hoặc hàng sau.",
     "image": "img/generals/gia-cat-luong.png",
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "chu-du",
@@ -72,7 +72,7 @@
     "roleSource": "meta",
     "note": "Phối hợp trạng thái tiêu cực, sát thương bùng nổ cực cao.",
     "image": "img/generals/chu-du.png",
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "ma-sieu",
@@ -109,7 +109,7 @@
     "roleSource": "meta",
     "note": "Binh đao áp đảo, sát thương đòn đánh thường cực mạnh. 1 trong những tướng sử dụng Chiến Pháp Đột Kích khoẻ nhất nhì Mùa 1.",
     "image": "img/generals/ma-sieu.png",
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "trieu-van",
@@ -147,7 +147,7 @@
     "roleSource": "meta",
     "note": "Mới được Buff lần 1, vừa có sát thương nhiều vừa tạo Meta Né Tránh liên hoàn!",
     "image": "img/generals/trieu-van.png",
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "quan-vu",
@@ -185,7 +185,7 @@
     "roleSource": "meta",
     "note": "1 trong Ngũ Hổ Tướng, và cũng là tướng anh em F2P yêu thích với khả năng sốc st Binh Đao tốt.",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "truong-phi",
@@ -223,7 +223,7 @@
     "roleSource": "meta",
     "note": "1 trong Ngũ Hổ Tướng, cũng giống như Q.Vũ nhưng T.Phi lại có ưu điểm vượt trội hơn nhẹ nhẹ ở mảng Khai Hoang cho Newbie.",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "truong-giac",
@@ -258,7 +258,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "ton-thuong-huong",
@@ -293,7 +293,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "lu-bo",
@@ -328,7 +328,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "hoang-trung",
@@ -363,7 +363,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "quach-gia",
@@ -398,7 +398,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "dong-trac",
@@ -435,7 +435,7 @@
     "roleSource": "meta",
     "note": "Có thể làm tướng DPS chính của team hoặc Tanker, gánh team mạnh mẽ nhất.",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "vien-thieu",
@@ -470,7 +470,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "dieu-thuyen",
@@ -507,7 +507,7 @@
     "roleSource": "meta",
     "note": "Khống chế nặng đô, gây sát thương trung bình toàn trận đấu.",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "tao-thao",
@@ -545,7 +545,7 @@
     "roleSource": "meta",
     "note": "1 trong 3 Vua khá dễ kiếm cũng như sử dụng nhiều khi phối đội hình với các tướng Ngụy Quốc. Có khả mix được với rất nhiều đội hình khác không riêng gì tướng Nguỵ nhờ vào việc Tháo cung cấp giảm sát thương cho team, hồi máu theo Thống Soái/Trí Lực →Phối team đa dạng!",
     "image": "img/generals/tao-thao.png",
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "ton-quyen",
@@ -583,7 +583,7 @@
     "roleSource": "meta",
     "note": "1 trong 3 Vua khá dễ kiếm cũng như sử dụng nhiều khi phối đội hình với các tướng Đông Ngô. Vừa có sát thương đầu ra mạnh nếu sử dụng các chiến pháp gây st Trí lực, vừa có khả năng hỗ trợ giảm chỉ số của Địch, vừa có khả năng buff cho Đội hình →Quá hữu dụng!",
     "image": "img/generals/ton-quyen.png",
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "hoang-cai",
@@ -618,7 +618,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "dai-kieu",
@@ -653,7 +653,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "luu-bi",
@@ -691,7 +691,7 @@
     "roleSource": "meta",
     "note": "1 trong 3 Vua khá dễ kiếm cũng như sử dụng nhiều khi phối đội hình với các tướng Thục Hán. Ông hoàng Hồi Phục và buff tăng Thống Soái cho cả team, có khả năng xóa 1 loại trạng thái bất lợi cho team. Nếu anh em cần tướng hồi phục thuần túy thì Bị chắc chắn không thể nào bỏ lỡ được!",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "ton-sach",
@@ -726,7 +726,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "ha-hau-uyen",
@@ -761,7 +761,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "trinh-duc",
@@ -796,7 +796,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "truong-cap",
@@ -831,7 +831,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "truong-bao",
@@ -866,7 +866,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "bang-duc",
@@ -901,7 +901,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "thai-su-tu",
@@ -936,7 +936,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "ly-nho",
@@ -971,7 +971,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "lu-mong",
@@ -1006,7 +1006,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "cam-ninh",
@@ -1041,7 +1041,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "dien-vi",
@@ -1076,7 +1076,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "ha-hau-don",
@@ -1111,7 +1111,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "tu-thinh",
@@ -1146,7 +1146,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "trinh-pho",
@@ -1181,7 +1181,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "chu-thuong",
@@ -1216,7 +1216,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "tao-nhan",
@@ -1251,7 +1251,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "dang-ngai",
@@ -1286,7 +1286,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "hoang-nguyet-anh",
@@ -1321,7 +1321,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "thai-van-co",
@@ -1356,7 +1356,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "lo-tuc",
@@ -1391,7 +1391,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "tieu-kieu",
@@ -1426,7 +1426,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "hoa-da",
@@ -1461,7 +1461,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "hua-chu",
@@ -1496,7 +1496,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "truong-lieu",
@@ -1531,7 +1531,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "vu-cam",
@@ -1566,7 +1566,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "tu-hoang",
@@ -1601,7 +1601,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "tuan-uc",
@@ -1636,7 +1636,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "chan-co",
@@ -1671,7 +1671,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "trau-thi",
@@ -1706,7 +1706,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "ton-kien",
@@ -1741,7 +1741,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "nhan-luong",
@@ -1776,7 +1776,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "van-xu",
@@ -1811,7 +1811,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "hoa-hung",
@@ -1846,7 +1846,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "tu-thu",
@@ -1881,7 +1881,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "quan-binh",
@@ -1916,7 +1916,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "tao-chan",
@@ -1951,7 +1951,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "tao-chuong",
@@ -1986,7 +1986,7 @@
     "roleSource": "meta",
     "note": "",
     "image": null,
-    "needsReview": false
+    "needsReview": true
   },
   {
     "id": "chu-thai",
