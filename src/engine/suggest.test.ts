@@ -254,3 +254,96 @@ describe('suggestTeamSets — ngân sách thời gian', () => {
     expect(noSharedGenerals(res.best.teams)).toBe(true)
   })
 })
+
+// --- Dữ liệu tổng hợp để chạm nhánh cắt keepTop (mini-data chỉ 220<2000 combo) ---
+import { loadGameData } from './data'
+import type { General, Faction, Tier, Role } from './types'
+
+const stat = (v: number) => ({ base: v, growth: 1 })
+function synGen(
+  id: string,
+  faction: Faction,
+  tier: Tier | null,
+  role: Role,
+  troopTypes: TroopType[],
+): General {
+  return {
+    id, nameVi: id, nameCn: id, season: 1, faction, troopTypes, quality: 'Cam',
+    stats: { voLuc: stat(90), triLuc: stat(80), thongSoai: stat(80), tocDo: stat(80) },
+    selfTacticId: 't-' + id, bondIds: [], tier, role, roleSource: 'meta', needsReview: false,
+  }
+}
+function synSelf(g: General) {
+  return {
+    id: g.selfTacticId, nameVi: g.selfTacticId, nameCn: g.selfTacticId, season: 1 as const,
+    type: 'Chỉ Huy' as const, traits: [] as string[], damageStat: null, triggerRate: 1,
+    troopTypes: ALL_TROOPS, quality: 'Cam' as const, effectMin: '', effectMax: '',
+    isSelfOnly: true, needsReview: false,
+  }
+}
+/** Dựng GameData từ danh sách tướng tổng hợp (không duyên, không lineup). */
+function synData(generals: General[], keepTop?: number): GameData {
+  return loadGameData({
+    generals,
+    tactics: generals.map(synSelf),
+    bonds: [],
+    formations: miniData.formations,
+    lineups: [],
+    config: { ...miniConfig, suggestKeepTop: keepTop },
+  })
+}
+
+describe('suggestTeamSets — nhánh cắt keepTop', () => {
+  // 5 tướng "sao" T0 cùng phe Thục, cùng dùng được mọi binh chủng (chồng lấn mạnh)
+  // + 6 tướng T0.5 phe khác. Mọi tổ hợp 2 trong 5 sao sẽ đứng đầu bảng điểm.
+  const stars = ['s0', 's1', 's2', 's3', 's4'].map((id) =>
+    synGen(id, 'Thục', 'T0', 'DPS', ['Khiên', 'Thương/Giáo', 'Cung', 'Kỵ']),
+  )
+  const rest = ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'].map((id, i) =>
+    synGen(id, (['Ngụy', 'Ngô', 'Quần'] as Faction[])[i % 3], 'T0.5', 'Tank', ['Khiên', 'Thương/Giáo']),
+  )
+  const inv = [...stars, ...rest].map((g) => g.id) // 11 tướng → C(11,3)=165 combo
+
+  it('CRITICAL 1: kept bị cắt (keepTop nhỏ) → approximate=true, không khẳng định sai', () => {
+    const data = synData([...stars, ...rest], 10)
+    const res = suggestTeamSets(inv, 2, data, data.config, { timeBudgetMs: 5000 })
+    expect(res.best.teams).toHaveLength(2)
+    expect(noSharedGenerals(res.best.teams)).toBe(true)
+    // candidates (165) > keptTop (10) → phải báo approximate, KHÔNG được nói optimal.
+    expect(res.approximate).toBe(true)
+  })
+
+  it('keepTop lớn (không cắt) → approximate=false, bằng brute-force', () => {
+    const data = synData([...stars, ...rest], 10000)
+    const res = suggestTeamSets(inv, 2, data, data.config, { timeBudgetMs: 5000 })
+    const bfScore = (c: string[]) =>
+      scoreTeam(mkTeam(c as [string, string, string], bestTroop(c, data)), data, data.config, { ignoreTactics: true }).total
+    // brute force k=2 trên 11 tướng
+    const all = combos3(inv)
+    let best = -Infinity
+    for (let i = 0; i < all.length; i++)
+      for (let j = i + 1; j < all.length; j++) {
+        if (all[i].some((g) => all[j].includes(g))) continue
+        best = Math.max(best, bfScore(all[i]) + bfScore(all[j]))
+      }
+    const total = res.best.teams.reduce(
+      (s, t) => s + scoreTeam(t, data, data.config, { ignoreTactics: true }).total, 0)
+    expect(res.approximate).toBe(false)
+    expect(total).toBeCloseTo(best, 5)
+  })
+
+  it('CRITICAL 2: top-keepTop không chứa bộ disjoint → KHÔNG throw, trả bộ hợp lệ + approximate', () => {
+    // Pool "đối nghịch": 5 tướng sao chồng lấn + chỉ 1 nhóm tướng khác đủ để lập đội 2.
+    // keepTop=5 → top-5 combo đều nằm trong 5 tướng sao (không thể có 2 đội rời nhau trong top-5).
+    const extra = ['x0', 'x1', 'x2'].map((id) => synGen(id, 'Ngô', 'T1', 'Tank', ['Khiên', 'Thương/Giáo']))
+    const pool = [...stars, ...extra]
+    const data = synData(pool, 5)
+    const ids = pool.map((g) => g.id) // 8 tướng → đủ cho 2 đội disjoint (5 sao + 3 extra)
+    expect(() => suggestTeamSets(ids, 2, data, data.config, { timeBudgetMs: 5000 })).not.toThrow()
+    const res = suggestTeamSets(ids, 2, data, data.config, { timeBudgetMs: 5000 })
+    expect(res.maxTeams).toBe(2)
+    expect(res.best.teams).toHaveLength(2)
+    expect(noSharedGenerals(res.best.teams)).toBe(true)
+    expect(res.approximate).toBe(true)
+  })
+})

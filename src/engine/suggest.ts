@@ -127,8 +127,6 @@ export function suggestTeamSets(
   }
 
   const n = pool.length
-  const idxOf = new Map<string, number>()
-  pool.forEach((id, i) => idxOf.set(id, i))
 
   // --- Bước 1–2: liệt kê & chấm mọi tổ hợp 3. ---
   // Dành ~70% ngân sách cho khâu liệt kê+chấm, chừa phần còn lại cho B&B.
@@ -164,6 +162,9 @@ export function suggestTeamSets(
   })
   const kept = candidates.slice(0, Math.max(keepTop, needSuggest))
   const m = kept.length
+  // Nếu tập kept bị cắt bớt so với toàn bộ candidate, B&B chỉ chạy trên tập con →
+  // không còn bảo đảm tối ưu toàn cục. Ép approximate để KHÔNG khẳng định sai.
+  const keptTruncated = candidates.length > m
 
   // Tiền tố điểm cao nhất: vì đã sắp giảm dần, best còn lại từ vị trí i là kept[i].score.
   // Cận trên khi đã chọn `chosen` đội, đang xét từ index `start`:
@@ -184,41 +185,43 @@ export function suggestTeamSets(
   }
 
   // --- Bước 4: branch and bound. Thu thập tối đa 3 lời giải tốt nhất (best + 2 alt). ---
+  // Mỗi lời giải lưu trực tiếp các Candidate (tổ hợp), không phụ thuộc chỉ số trong `kept`,
+  // để greedy dự phòng (chạy trên toàn bộ candidate) cũng dựng được lời giải hợp lệ.
   interface Solution {
-    picks: number[] // chỉ số trong `kept`
+    combos: Candidate[]
     total: number
     scores: number[]
+    key: string // khoá tập tổ hợp (ids đã sắp) để chống trùng & ổn định
   }
   const solutions: Solution[] = []
   let bestTotal = -Infinity
   let timedOut = false
 
+  const comboKey = (combos: Candidate[]) =>
+    combos.map((c) => c.ids.join(',')).sort().join('|')
+
   /** Chèn một lời giải vào top-3, so bằng total rồi tie-break đội yếu nhất. */
-  function consider(picks: number[], total: number, scores: number[]) {
-    // tránh trùng y hệt tập tổ hợp
-    const key = [...picks].sort((p, q) => p - q).join('|')
-    for (const s of solutions) if ([...s.picks].sort((p, q) => p - q).join('|') === key) return
-    solutions.push({ picks: [...picks], total, scores: [...scores] })
+  function consider(combos: Candidate[], total: number, scores: number[]) {
+    const key = comboKey(combos)
+    for (const s of solutions) if (s.key === key) return // tránh trùng y hệt
+    solutions.push({ combos: [...combos], total, scores: [...scores], key })
     solutions.sort((s1, s2) => {
       if (s2.total !== s1.total) return s2.total - s1.total
       const w = compareWeakest(s2.scores, s1.scores) // ngược: đội yếu mạnh hơn lên trước
       if (w !== 0) return w
-      // ổn định: theo tập chỉ số
-      const a = [...s1.picks].sort((p, q) => p - q).join('|')
-      const b = [...s2.picks].sort((p, q) => p - q).join('|')
-      return a < b ? -1 : a > b ? 1 : 0
+      return s1.key < s2.key ? -1 : s1.key > s2.key ? 1 : 0 // ổn định
     })
     if (solutions.length > 3) solutions.length = 3
     bestTotal = solutions[0].total
   }
 
-  const curPicks: number[] = []
+  const curCombos: Candidate[] = []
   const curScores: number[] = []
 
   function dfs(start: number, usedBits: bigint, chosen: number, acc: number) {
     if (timedOut) return
     if (chosen === needSuggest) {
-      consider(curPicks, acc, curScores)
+      consider(curCombos, acc, curScores)
       return
     }
     // kiểm tra ngân sách thời gian định kỳ
@@ -240,10 +243,10 @@ export function suggestTeamSets(
       if (timedOut) return
       const cand = kept[i]
       if ((cand.idxBits & usedBits) !== 0n) continue
-      curPicks.push(i)
+      curCombos.push(cand)
       curScores.push(cand.score)
       dfs(i + 1, usedBits | cand.idxBits, chosen + 1, acc + cand.score)
-      curPicks.pop()
+      curCombos.pop()
       curScores.pop()
     }
   }
@@ -257,31 +260,59 @@ export function suggestTeamSets(
     return cnt
   }
 
-  // Hạt giống tham lam (greedy): chọn lần lượt tổ hợp điểm cao nhất còn rời nhau.
-  // Cho một incumbent hợp lệ NGAY, nên nếu B&B hết giờ sớm thì best-so-far vẫn tốt.
-  // B&B sau đó vẫn tìm ra lời giải tối ưu (greedy không chặn nhánh nào).
-  {
-    const picks: number[] = []
+  /** Greedy: chọn lần lượt tổ hợp điểm cao nhất còn rời nhau từ danh sách đã sắp giảm dần.
+   *  Trả null nếu không gom đủ `needSuggest` đội rời nhau. */
+  function greedyPick(list: Candidate[]): Candidate[] | null {
+    const combos: Candidate[] = []
     let usedBits = 0n
-    for (let i = 0; i < m && picks.length < needSuggest; i++) {
-      if ((kept[i].idxBits & usedBits) === 0n) {
-        picks.push(i)
-        usedBits |= kept[i].idxBits
+    for (let i = 0; i < list.length && combos.length < needSuggest; i++) {
+      if ((list[i].idxBits & usedBits) === 0n) {
+        combos.push(list[i])
+        usedBits |= list[i].idxBits
       }
     }
-    if (picks.length === needSuggest) {
-      const scores = picks.map((i) => kept[i].score)
-      consider(picks, scores.reduce((s, v) => s + v, 0), scores)
-    }
+    return combos.length === needSuggest ? combos : null
   }
+
+  // Hạt giống tham lam: incumbent hợp lệ NGAY, nên B&B hết giờ sớm vẫn có best tốt.
+  // B&B sau đó vẫn tìm lời giải tối ưu (greedy không chặn nhánh nào).
+  const seed = greedyPick(kept)
+  if (seed) consider(seed, seed.reduce((s, c) => s + c.score, 0), seed.map((c) => c.score))
 
   dfs(0, 0n, 0, 0)
 
-  const approximate = timedOut || enumTimedOut
+  // Dự phòng CHỐNG THROW (CRITICAL 2): nếu top-keepTop không chứa `needSuggest` đội rời
+  // nhau (greedy/B&B trên kept đều rỗng), thử greedy trên TOÀN BỘ candidate để vẫn trả
+  // một bộ hợp lệ rời nhau. Đây là kết quả gần đúng.
+  let forceApprox = keptTruncated
+  if (solutions.length === 0) {
+    const fb = greedyPick(candidates)
+    if (fb) {
+      consider(fb, fb.reduce((s, c) => s + c.score, 0), fb.map((c) => c.score))
+      forceApprox = true
+    }
+  }
+
+  // Khi tập kept bị cắt, B&B chỉ tối ưu trên tập con → không khẳng định tối ưu toàn cục.
+  const approximate = timedOut || enumTimedOut || forceApprox
 
   function toTeamSet(sol: Solution): TeamSet {
-    const teams = sol.picks.map((i) => buildTeam(kept[i].ids, data))
+    const teams = sol.combos.map((c) => buildTeam(c.ids, data))
     return { teams: [...locked, ...teams] }
+  }
+
+  // Guard cuối cùng: KHÔNG BAO GIỜ throw (spec §9). Nếu vẫn không có lời giải nào
+  // (kho không thể ghép đủ needSuggest đội rời nhau), trả phần locked làm best.
+  if (solutions.length === 0) {
+    const used = new Set<string>(lockedIds)
+    const leftover = pool.filter((id) => !used.has(id))
+    return {
+      best: { teams: [...locked] },
+      alternatives: [],
+      leftover,
+      maxTeams,
+      approximate: true,
+    }
   }
 
   const bestSol = solutions[0]
@@ -289,7 +320,7 @@ export function suggestTeamSets(
   const alternatives = solutions.slice(1).map(toTeamSet)
 
   const usedIds = new Set<string>(lockedIds)
-  for (const i of bestSol.picks) for (const id of kept[i].ids) usedIds.add(id)
+  for (const c of bestSol.combos) for (const id of c.ids) usedIds.add(id)
   const leftover = pool.filter((id) => !usedIds.has(id))
 
   return { best, alternatives, leftover, maxTeams, approximate }
