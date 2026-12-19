@@ -1,0 +1,103 @@
+import { useMemo, useState } from 'react'
+import type { Faction, General, Quality, Role, Tier, TroopType } from '../../engine/types'
+import { generals as allGenerals } from '../data'
+import { matchesQuery } from '../search'
+import { filterByInventory } from '../store'
+import { GeneralAvatar } from '../components/GeneralAvatar'
+import { SelectFilter, SearchBox, Toggle } from '../components/filters'
+import { ReviewBadge, AssumedRoleBadge } from '../components/badges'
+
+type SeasonTab = 'S1' | 'S2' | 'Tất cả'
+
+const FACTIONS: readonly Faction[] = ['Ngụy', 'Thục', 'Ngô', 'Quần']
+const TROOP_TYPES: readonly TroopType[] = ['Khiên', 'Thương/Giáo', 'Cung', 'Kỵ']
+const TIERS: readonly Tier[] = ['T0', 'T0.3', 'T0.5', 'T1']
+const ROLES: readonly Role[] = ['DPS', 'Tank', 'Support']
+const QUALITIES: readonly Quality[] = ['Cam', 'Tím', 'Lam']
+
+export interface GeneralsProps {
+  /** Danh sách tướng (mặc định: dữ liệu game thật). */
+  generals?: General[]
+  /** Id tướng profile KHÔNG có (spec §8). Dùng cho bộ lọc "chỉ cái tôi có". */
+  inventory?: string[]
+  /** Mở trang chi tiết một tướng. */
+  onSelect?: (id: string) => void
+}
+
+export function Generals({ generals = allGenerals, inventory = [], onSelect }: GeneralsProps) {
+  const [tab, setTab] = useState<SeasonTab>('Tất cả')
+  const [faction, setFaction] = useState('')
+  const [troop, setTroop] = useState('')
+  const [tier, setTier] = useState('')
+  const [role, setRole] = useState('')
+  const [quality, setQuality] = useState('')
+  const [ownedOnly, setOwnedOnly] = useState(false)
+  const [query, setQuery] = useState('')
+
+  const list = useMemo(() => {
+    let items = generals
+    if (tab === 'S1') items = items.filter((g) => g.season === 1)
+    else if (tab === 'S2') items = items.filter((g) => g.season === 2)
+    if (ownedOnly) items = filterByInventory(items, inventory)
+    if (faction) items = items.filter((g) => g.faction === faction)
+    if (troop) items = items.filter((g) => g.troopTypes.includes(troop as TroopType))
+    if (tier) items = items.filter((g) => g.tier === tier)
+    if (role) items = items.filter((g) => g.role === role)
+    if (quality) items = items.filter((g) => g.quality === quality)
+    if (query.trim()) items = items.filter((g) => matchesQuery(query, g.nameVi, g.nameCn))
+    return items
+  }, [generals, tab, ownedOnly, inventory, faction, troop, tier, role, quality, query])
+
+  return (
+    <section>
+      <h2>Tướng</h2>
+
+      <div className="tb-tabs" role="tablist" aria-label="Mùa ra tướng">
+        {(['S1', 'S2', 'Tất cả'] as SeasonTab[]).map((t) => (
+          <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}>
+            {t}
+          </button>
+        ))}
+      </div>
+
+      <div className="tb-filters">
+        <SearchBox value={query} onChange={setQuery} />
+        <SelectFilter label="Phe" value={faction} options={FACTIONS} onChange={setFaction} />
+        <SelectFilter label="Binh chủng" value={troop} options={TROOP_TYPES} onChange={setTroop} />
+        <SelectFilter label="Tier" value={tier} options={TIERS} onChange={setTier} />
+        <SelectFilter label="Vai trò" value={role} options={ROLES} onChange={setRole} />
+        <SelectFilter label="Phẩm chất" value={quality} options={QUALITIES} onChange={setQuality} />
+        <Toggle label="Chỉ cái tôi có" checked={ownedOnly} onChange={setOwnedOnly} />
+      </div>
+
+      {list.length === 0 ? (
+        <p className="tb-empty">Không có tướng nào khớp bộ lọc.</p>
+      ) : (
+        <div className="tb-grid">
+          {list.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              className="tb-card"
+              data-testid="general-card"
+              onClick={() => onSelect?.(g.id)}
+            >
+              <GeneralAvatar general={g} />
+              <span className="tb-card-body">
+                <span className="tb-card-name">{g.nameVi}</span>
+                <span className="tb-card-cn">{g.nameCn}</span>
+                <span className="tb-card-meta">
+                  {g.faction} · {g.role} · {g.tier ?? 'chưa xếp'} · {g.troopTypes.join(', ')}
+                </span>
+                <span className="tb-badges">
+                  <ReviewBadge show={g.needsReview} />
+                  <AssumedRoleBadge general={g} />
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}

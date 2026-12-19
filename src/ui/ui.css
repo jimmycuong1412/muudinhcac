@@ -1,0 +1,86 @@
+/* Giao diện tối giản, ưu tiên màn hình điện thoại (spec §10). Plain CSS, không framework. */
+:root {
+  --bg: #0f1115;
+  --panel: #1a1d24;
+  --panel-2: #242833;
+  --text: #e8eaed;
+  --muted: #9aa0ab;
+  --accent: #f0b429;
+  --border: #30343f;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.tb-app { max-width: 920px; margin: 0 auto; padding: 12px; }
+
+.tb-topbar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 4px 12px;
+}
+.tb-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.tb-nav button { background: var(--panel); }
+.tb-nav button[aria-current='page'] { background: var(--accent); color: #1a1d24; font-weight: 700; }
+
+button {
+  border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+  padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 14px;
+}
+button:hover { border-color: var(--muted); }
+
+.tb-tabs { display: flex; gap: 6px; margin: 8px 0; }
+.tb-tabs button[aria-current='page'] { background: var(--accent); color: #1a1d24; font-weight: 700; }
+
+.tb-filters {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  margin: 8px 0; padding: 10px; background: var(--panel); border-radius: var(--radius);
+}
+.tb-filters label { display: inline-flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 2px; }
+.tb-filters select, .tb-search {
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 8px; font-size: 14px;
+}
+.tb-search { min-width: 180px; }
+.tb-toggle { flex-direction: row !important; align-items: center; gap: 6px; }
+
+.tb-grid {
+  display: grid; gap: 10px; margin-top: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.tb-card {
+  display: flex; gap: 10px; align-items: center;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px; text-align: left; width: 100%;
+}
+.tb-card:hover { border-color: var(--accent); }
+.tb-card-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tb-card-name { font-weight: 600; }
+.tb-card-cn { color: var(--muted); font-size: 12px; }
+.tb-card-meta { color: var(--muted); font-size: 12px; }
+
+.tb-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+.tb-badge {
+  font-size: 11px; padding: 1px 6px; border-radius: 999px;
+  background: var(--panel-2); color: var(--muted); border: 1px solid var(--border);
+}
+.tb-badge-warn { background: #4a3a10; color: var(--accent); border-color: #6b5214; }
+
+.tb-empty { color: var(--muted); padding: 24px; text-align: center; }
+
+.tb-detail { background: var(--panel); border-radius: var(--radius); padding: 16px; margin-top: 12px; }
+.tb-detail-head { display: flex; gap: 16px; align-items: center; }
+.tb-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 12px 0; }
+.tb-stat { background: var(--panel-2); border-radius: 8px; padding: 8px; }
+.tb-stat b { display: block; font-size: 18px; }
+.tb-section { margin-top: 14px; }
+.tb-section h3 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+.tb-link { background: none; border: none; color: var(--accent); cursor: pointer; padding: 0; font-size: 14px; }
+.tb-back { margin-bottom: 8px; }

@@ -26,6 +26,8 @@ export interface General {
   role: Role
   roleSource: RoleSource
   note?: string
+  /** Đường dẫn ảnh chân dung (ví dụ `img/generals/gia-cat-luong.png`), hoặc null nếu chưa có ảnh. */
+  image?: string | null
   needsReview: boolean
 }
 
