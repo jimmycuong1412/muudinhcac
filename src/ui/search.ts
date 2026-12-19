@@ -8,6 +8,8 @@ export function normalizeText(s: string): string {
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
+    // NFD KHÔNG tách đ/Đ (không phải base + dấu tổ hợp); toLowerCase đã hạ Đ→đ, nên một replace là đủ.
+    .replace(/đ/g, 'd')
     .trim()
 }
 
