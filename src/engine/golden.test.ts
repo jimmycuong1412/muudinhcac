@@ -30,11 +30,12 @@ describe('test vàng chấm điểm', () => {
     })
   }
 
-  it('đội sai binh chủng bị error (R2) hoặc cảnh báo R3 và mất điểm', () => {
+  it('đội sai binh chủng: R3 là cảnh báo (warn, không phải error) và bị trừ điểm', () => {
     const ids = T0_LINEUPS[0].generalIds as [string, string, string]
     const bad = buildTeam(ids, 'Cung') // tướng Thục mẫu không dùng được Cung
     const findings = checkTeam(bad, miniData, miniConfig)
-    expect(findings.some((f) => f.rule === 'R3')).toBe(true)
+    expect(findings.some((f) => f.rule === 'R3' && f.level === 'warn')).toBe(true)
+    expect(findings.some((f) => f.level === 'error')).toBe(false)
     const good = scoreTeam(buildTeam(ids, 'Khiên'), miniData, miniConfig, opts).total
     expect(scoreTeam(bad, miniData, miniConfig, opts).total).toBeLessThan(good)
   })
@@ -50,7 +51,8 @@ describe('test vàng chấm điểm', () => {
     const team = buildTeam(ids, 'Kỵ')
     team.slots[0].tacticIds = ['only-kien', undefined]
     const f = checkTeam(team, data, miniConfig)
-    expect(f.some((x) => x.level === 'error')).toBe(true)
+    expect(f.some((x) => x.rule === 'R2' && x.level === 'error')).toBe(true)
+    expect(f.filter((x) => x.level === 'error').every((x) => x.rule === 'R2')).toBe(true)
   })
 
   it('tướng trùng lặp (R1) là error', () => {

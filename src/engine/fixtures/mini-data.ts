@@ -161,7 +161,7 @@ export const miniData: GameData = loadGameData({
   config: miniConfig,
 })
 
-/** Dựng đội từ 3 id tướng: tướng đầu hàng sau nếu cần, 2 tướng đầu hàng trước. Chưa lắp chiến pháp. */
+/** Dựng đội từ 3 id tướng: tướng 1 và 2 ở hàng trước, tướng 3 ở hàng sau. Chưa lắp chiến pháp. */
 export function buildTeam(
   generalIds: readonly [string, string, string],
   troopType: string,
