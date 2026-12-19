@@ -41,7 +41,9 @@ function tacticById(data: GameData, id: string): Tactic | undefined {
 function r1(ctx: Ctx): Finding[] {
   const seen = new Map<string, number>()
   for (const s of ctx.team.slots) seen.set(s.generalId, (seen.get(s.generalId) ?? 0) + 1)
-  const dups = [...seen.entries()].filter(([, n]) => n >= 2).map(([id]) => id)
+  const dups = [...seen.entries()]
+    .filter(([, n]) => n >= 2)
+    .map(([id]) => ctx.data.byId.generals.get(id)?.nameVi ?? id)
   if (dups.length === 0) return []
   return [finding(ctx, 'R1', `Tướng trùng trong đội: ${dups.join(', ')}`)]
 }
@@ -156,25 +158,39 @@ function r9(ctx: Ctx): Finding[] {
   return [finding(ctx, 'R9', 'Đội không có nguồn hồi máu (tướng Support hoặc chiến pháp Trị Liệu)')]
 }
 
-/** R10: trận hình cần mở khoá → nhắc. */
+/** Trận hình coi là KHÔNG cần mở khoá khi unlock rỗng hoặc "mặc định". */
+function needsUnlock(unlock: string): boolean {
+  const u = unlock.trim().toLowerCase()
+  return u !== '' && u !== 'mặc định'
+}
+
+/** R10: trận hình cần mở khoá (ví dụ Điện Quân Vương 7/9) → nhắc. */
 function r10(ctx: Ctx): Finding[] {
   const formation = ctx.data.formations.find((f) => f.id === ctx.team.formationId)
-  if (!formation || !formation.unlock || formation.unlock.trim() === '') return []
+  if (!formation || !needsUnlock(formation.unlock)) return []
   return [finding(ctx, 'R10', `Trận hình "${formation.nameVi}" cần mở khoá: ${formation.unlock}`)]
 }
 
-/** R11: tướng hoặc chiến pháp không thuộc mùa đang chọn. */
+/**
+ * R11: tướng hoặc chiến pháp ra ở mùa SAU mùa đang chọn.
+ * Chế độ Mùa 2 gồm cả nội dung S1 (spec §10) nên chỉ cảnh báo item có
+ * `season > ctx.season` (ví dụ item S2 ở chế độ S1), không cảnh báo S1 ở chế độ S2.
+ */
 function r11(ctx: Ctx): Finding[] {
-  if (ctx.season === undefined) return []
+  const season = ctx.season
+  if (season === undefined) return []
   const out: Finding[] = []
+  const seen = new Set<string>()
   for (const g of ctx.generals) {
-    if (g.season !== ctx.season) {
-      out.push(finding(ctx, 'R11', `Tướng "${g.nameVi}" (S${g.season}) không thuộc mùa S${ctx.season}`))
+    if (g.season > season && !seen.has(`g:${g.id}`)) {
+      seen.add(`g:${g.id}`)
+      out.push(finding(ctx, 'R11', `Tướng "${g.nameVi}" (S${g.season}) không thuộc mùa S${season}`))
     }
   }
   for (const t of ctx.allTactics) {
-    if (t.season !== ctx.season) {
-      out.push(finding(ctx, 'R11', `Chiến pháp "${t.nameVi}" (S${t.season}) không thuộc mùa S${ctx.season}`))
+    if (t.season > season && !seen.has(`t:${t.id}`)) {
+      seen.add(`t:${t.id}`)
+      out.push(finding(ctx, 'R11', `Chiến pháp "${t.nameVi}" (S${t.season}) không thuộc mùa S${season}`))
     }
   }
   return out

@@ -250,6 +250,21 @@ describe('R4 chiến pháp trùng (giả định)', () => {
     expect(f!.source).toBe('assumed')
     expect(f!.message).toContain('dup')
   })
+  it('dương: cùng chiến pháp ở cả 2 ô của một tướng → error', () => {
+    const data = makeData({
+      generals: [gen('a'), gen('b'), gen('c')],
+      tactics: [t],
+      formations: [formation('f1')],
+    })
+    const team = mkTeam([
+      { generalId: 'a', tacticIds: ['dup', 'dup'] },
+      { generalId: 'b' },
+      { generalId: 'c' },
+    ])
+    const f = findingFor(checkTeam(team, data, data.config), 'R4')
+    expect(f).toBeDefined()
+    expect(f!.level).toBe('error')
+  })
   it('âm: mỗi chiến pháp một lần → không R4', () => {
     const data = makeData({
       generals: [gen('a'), gen('b'), gen('c')],
@@ -372,6 +387,51 @@ describe('R6 lệch hệ sát thương', () => {
     ])
     expect(rulesOf(checkTeam(team, data, config))).toContain('R6')
   })
+  it('dương chiều ngược: chiến pháp Võ Lực trên tướng Trí>Võ ≥ ngưỡng → warn', () => {
+    const a = gen('a', {
+      stats: {
+        voLuc: { base: 100, growth: 1 },
+        triLuc: { base: 125, growth: 1 },
+        thongSoai: { base: 100, growth: 1 },
+        tocDo: { base: 100, growth: 1 },
+      },
+    })
+    const data = makeData({
+      generals: [a, gen('b'), gen('c')],
+      tactics: [tactic('voDmg', { damageStat: 'Võ Lực' })],
+      formations,
+    })
+    const team = mkTeam([
+      { generalId: 'a', tacticIds: ['voDmg', undefined] },
+      { generalId: 'b' },
+      { generalId: 'c' },
+    ])
+    const f = findingFor(checkTeam(team, data, data.config), 'R6')
+    expect(f).toBeDefined()
+    expect(f!.level).toBe('warn')
+    expect(f!.message).toContain('voDmg')
+  })
+  it('biên: chênh lệch đúng bằng ngưỡng (20) → có R6 (dùng >=)', () => {
+    const a = gen('a', {
+      stats: {
+        voLuc: { base: 120, growth: 1 },
+        triLuc: { base: 100, growth: 1 },
+        thongSoai: { base: 100, growth: 1 },
+        tocDo: { base: 100, growth: 1 },
+      },
+    })
+    const data = makeData({
+      generals: [a, gen('b'), gen('c')],
+      tactics: [tactic('triDmg', { damageStat: 'Trí Lực' })],
+      formations,
+    })
+    const team = mkTeam([
+      { generalId: 'a', tacticIds: ['triDmg', undefined] },
+      { generalId: 'b' },
+      { generalId: 'c' },
+    ])
+    expect(rulesOf(checkTeam(team, data, data.config))).toContain('R6')
+  })
 })
 
 // ---- R7: duyên phận --------------------------------------------------------
@@ -491,10 +551,18 @@ describe('R10 trận hình cần mở khoá', () => {
     expect(f).toBeDefined()
     expect(f!.level).toBe('hint')
   })
-  it('âm: trận hình không cần mở khoá → không R10', () => {
+  it('âm: trận hình không cần mở khoá (rỗng) → không R10', () => {
     const data = makeData({
       generals: [gen('a'), gen('b'), gen('c')],
       formations: [formation('f1', { unlock: '' })],
+    })
+    const team = mkTeam([{ generalId: 'a' }, { generalId: 'b' }, { generalId: 'c' }], { formationId: 'f1' })
+    expect(rulesOf(checkTeam(team, data, data.config))).not.toContain('R10')
+  })
+  it('âm: unlock = "mặc định" → không R10', () => {
+    const data = makeData({
+      generals: [gen('a'), gen('b'), gen('c')],
+      formations: [formation('f1', { unlock: 'mặc định' })],
     })
     const team = mkTeam([{ generalId: 'a' }, { generalId: 'b' }, { generalId: 'c' }], { formationId: 'f1' })
     expect(rulesOf(checkTeam(team, data, data.config))).not.toContain('R10')
@@ -540,6 +608,36 @@ describe('R11 ngoài mùa', () => {
     const data = makeData({ generals: [gen('a', { season: 2 }), gen('b'), gen('c')], formations })
     const team = mkTeam([{ generalId: 'a' }, { generalId: 'b' }, { generalId: 'c' }])
     expect(rulesOf(checkTeam(team, data, data.config))).not.toContain('R11')
+  })
+  it('âm: chế độ S2 GỒM nội dung S1 — tướng S1 và chiến pháp S1 → không R11', () => {
+    const data = makeData({
+      generals: [
+        gen('a', { season: 1, selfTacticId: 's1' }),
+        gen('b', { season: 1, selfTacticId: 's2' }),
+        gen('c', { season: 2, selfTacticId: 's3' }),
+      ],
+      tactics: [
+        tactic('s1', { season: 1, type: 'Bị Động', isSelfOnly: true }),
+        tactic('s2', { season: 1, type: 'Bị Động', isSelfOnly: true }),
+        tactic('s3', { season: 2, type: 'Bị Động', isSelfOnly: true }),
+        tactic('addS1', { season: 1 }),
+      ],
+      formations,
+    })
+    const team = mkTeam([
+      { generalId: 'a', tacticIds: ['addS1', undefined] },
+      { generalId: 'b' },
+      { generalId: 'c' },
+    ])
+    expect(rulesOf(checkTeam(team, data, data.config, { season: 2 }))).not.toContain('R11')
+  })
+  it('dương: item S2 ở chế độ S1 vẫn có R11', () => {
+    const data = makeData({
+      generals: [gen('a', { season: 2 }), gen('b', { season: 1 }), gen('c', { season: 1 })],
+      formations,
+    })
+    const team = mkTeam([{ generalId: 'a' }, { generalId: 'b' }, { generalId: 'c' }])
+    expect(rulesOf(checkTeam(team, data, data.config, { season: 1 }))).toContain('R11')
   })
 })
 
