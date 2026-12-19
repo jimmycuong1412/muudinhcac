@@ -8,7 +8,8 @@
       "chu-du"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将谋略伤害提升8%"
+    "effect": "Võ tướng có duyên trong đội tăng 8% sát thương mưu lược",
+    "effectCn": "部队中缘分武将谋略伤害提升8%"
   },
   {
     "id": "bond-e8a5bfe89c",
@@ -19,7 +20,8 @@
       "tu-thu"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将受到谋略伤害降低8%"
+    "effect": "Võ tướng có duyên trong đội chịu sát thương mưu lược giảm 8%",
+    "effectCn": "部队中缘分武将受到谋略伤害降低8%"
   },
   {
     "id": "bond-e6898de5a0",
@@ -30,7 +32,8 @@
       "hoang-nguyet-anh"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将受到的治疗效果提升8%"
+    "effect": "Võ tướng có duyên trong đội nhận hiệu quả trị liệu tăng 8%",
+    "effectCn": "部队中缘分武将受到的治疗效果提升8%"
   },
   {
     "id": "bond-e9a1bee69b",
@@ -41,7 +44,8 @@
       "tieu-kieu"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将主动战法发动率提升4%"
+    "effect": "Võ tướng có duyên trong đội tăng 4% tỉ lệ phát động chiến pháp chủ động",
+    "effectCn": "部队中缘分武将主动战法发动率提升4%"
   },
   {
     "id": "bond-e4b89ce590",
@@ -53,7 +57,8 @@
       "lu-mong"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将获得8%攻心"
+    "effect": "Võ tướng có duyên trong đội nhận 8% công tâm",
+    "effectCn": "部队中缘分武将获得8%攻心"
   },
   {
     "id": "bond-e88ba6e882",
@@ -64,7 +69,8 @@
       "hoang-cai"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将首次受到来自友方的伤害后，受到主动战法伤害降低12%"
+    "effect": "Võ tướng có duyên trong đội, sau lần đầu chịu sát thương từ phe ta, chịu sát thương chiến pháp chủ động giảm 12%",
+    "effectCn": "部队中缘分武将首次受到来自友方的伤害后，受到主动战法伤害降低12%"
   },
   {
     "id": "bond-e8a5bfe587",
@@ -74,7 +80,8 @@
       "ma-sieu"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将追击战法伤害提升8%"
+    "effect": "Võ tướng có duyên trong đội tăng 8% sát thương chiến pháp truy kích",
+    "effectCn": "部队中缘分武将追击战法伤害提升8%"
   },
   {
     "id": "bond-e4ba94e899",
@@ -88,7 +95,8 @@
       "ma-sieu"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将会心几率提升10%"
+    "effect": "Võ tướng có duyên trong đội tăng 10% tỉ lệ hội tâm",
+    "effectCn": "部队中缘分武将会心几率提升10%"
   },
   {
     "id": "bond-e4b989e896",
@@ -100,7 +108,8 @@
       "chu-thuong"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将破甲提升6%"
+    "effect": "Võ tướng có duyên trong đội tăng 6% phá giáp",
+    "effectCn": "部队中缘分武将破甲提升6%"
   },
   {
     "id": "bond-e6a183e59b",
@@ -112,7 +121,8 @@
       "truong-phi"
     ],
     "minMembers": 2,
-    "effect": "第3回合时，部队中缘分武将行动前驱散自身随机1种负面状态"
+    "effect": "Đến hồi hợp 3, võ tướng có duyên trong đội trước khi hành động giải trừ ngẫu nhiên 1 trạng thái tiêu cực của bản thân",
+    "effectCn": "第3回合时，部队中缘分武将行动前驱散自身随机1种负面状态"
   },
   {
     "id": "bond-e9bb84e5b7",
@@ -123,7 +133,8 @@
       "truong-bao"
     ],
     "minMembers": 2,
-    "effect": "战斗前2回合 ，部队中缘分武将主动战法发动率提升8%"
+    "effect": "2 hồi hợp đầu của trận, võ tướng có duyên trong đội tăng 8% tỉ lệ phát động chiến pháp chủ động",
+    "effectCn": "战斗前2回合 ，部队中缘分武将主动战法发动率提升8%"
   },
   {
     "id": "bond-e98193e6b3",
@@ -133,7 +144,8 @@
       "truong-giac"
     ],
     "minMembers": 2,
-    "effect": "战斗前3回合，部队中缘分武将发动准备战法时，有20%概率跳过1回合"
+    "effect": "3 hồi hợp đầu của trận, khi võ tướng có duyên trong đội phát động chiến pháp chuẩn bị, có 20% xác suất bỏ qua 1 hồi hợp",
+    "effectCn": "战斗前3回合，部队中缘分武将发动准备战法时，有20%概率跳过1回合"
   },
   {
     "id": "bond-e78fa0e881",
@@ -144,7 +156,8 @@
       "ton-thuong-huong"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将受到谋略伤害降低6%"
+    "effect": "Võ tướng có duyên trong đội chịu sát thương mưu lược giảm 6%",
+    "effectCn": "部队中缘分武将受到谋略伤害降低6%"
   },
   {
     "id": "bond-e5bf97e7bb",
@@ -157,7 +170,8 @@
       "ton-thuong-huong"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将造成伤害提升7%"
+    "effect": "Võ tướng có duyên trong đội gây sát thương tăng 7%",
+    "effectCn": "部队中缘分武将造成伤害提升7%"
   },
   {
     "id": "bond-e9aa81e9be",
@@ -168,7 +182,8 @@
       "truong-lieu"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将倒戈提升10%"
+    "effect": "Võ tướng có duyên trong đội tăng 10% phản chiến",
+    "effectCn": "部队中缘分武将倒戈提升10%"
   },
   {
     "id": "bond-e7a78be6b3",
@@ -179,7 +194,8 @@
       "dieu-thuyen"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将受到普通攻击伤害降低12%"
+    "effect": "Võ tướng có duyên trong đội chịu sát thương đánh thường giảm 12%",
+    "effectCn": "部队中缘分武将受到普通攻击伤害降低12%"
   },
   {
     "id": "bond-e6b189e69c",
@@ -192,7 +208,8 @@
       "hoa-hung"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将统率提升20点"
+    "effect": "Võ tướng có duyên trong đội tăng 20 điểm thống soái",
+    "effectCn": "部队中缘分武将统率提升20点"
   },
   {
     "id": "bond-e88081e5bd",
@@ -204,7 +221,8 @@
       "hoang-trung"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将受到伤害降低5%"
+    "effect": "Võ tướng có duyên trong đội chịu sát thương giảm 5%",
+    "effectCn": "部队中缘分武将受到伤害降低5%"
   },
   {
     "id": "bond-e4ba94e8b0",
@@ -218,7 +236,8 @@
       "gia-hu"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将看破提升5%，受到伤害降低4%"
+    "effect": "Võ tướng có duyên trong đội tăng 5% khán phá, chịu sát thương giảm 4%",
+    "effectCn": "部队中缘分武将看破提升5%，受到伤害降低4%"
   },
   {
     "id": "bond-e59b9be4b8",
@@ -228,7 +247,8 @@
       "vien-thieu"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将受到谋略伤害降低3%，受到兵刃伤害降低3%"
+    "effect": "Võ tướng có duyên trong đội chịu sát thương mưu lược giảm 3%, chịu sát thương binh nhận giảm 3%",
+    "effectCn": "部队中缘分武将受到谋略伤害降低3%，受到兵刃伤害降低3%"
   },
   {
     "id": "bond-e4b9b1e4b8",
@@ -242,7 +262,8 @@
       "ton-thuong-huong"
     ],
     "minMembers": 2,
-    "effect": "战斗开始时，部队中缘分武将获得2层抵御"
+    "effect": "Khi bắt đầu chiến đấu, võ tướng có duyên trong đội nhận 2 tầng chống đỡ",
+    "effectCn": "战斗开始时，部队中缘分武将获得2层抵御"
   },
   {
     "id": "bond-e4b889e588",
@@ -254,7 +275,8 @@
       "ton-quyen"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将受到伤害降低6%"
+    "effect": "Võ tướng có duyên trong đội chịu sát thương giảm 6%",
+    "effectCn": "部队中缘分武将受到伤害降低6%"
   },
   {
     "id": "bond-e8998ee58d",
@@ -266,7 +288,8 @@
       "dien-vi"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将普通攻击伤害提升12%"
+    "effect": "Võ tướng có duyên trong đội tăng 12% sát thương đánh thường",
+    "effectCn": "部队中缘分武将普通攻击伤害提升12%"
   },
   {
     "id": "bond-e68a98e586",
@@ -278,7 +301,8 @@
       "chu-thai"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将武力提升20点"
+    "effect": "Võ tướng có duyên trong đội tăng 20 điểm võ lực",
+    "effectCn": "部队中缘分武将武力提升20点"
   },
   {
     "id": "bond-e6b19fe8a1",
@@ -292,7 +316,8 @@
       "chu-thai"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将统率提升10点，受到伤害降低3%"
+    "effect": "Võ tướng có duyên trong đội tăng 10 điểm thống soái, chịu sát thương giảm 3%",
+    "effectCn": "部队中缘分武将统率提升10点，受到伤害降低3%"
   },
   {
     "id": "bond-e590b4e5ae",
@@ -303,7 +328,8 @@
       "dai-kieu"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将智力提升20点"
+    "effect": "Võ tướng có duyên trong đội tăng 20 điểm trí lực",
+    "effectCn": "部队中缘分武将智力提升20点"
   },
   {
     "id": "bond-e9a6a8e9a6",
@@ -314,7 +340,8 @@
       "dai-kieu"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将统率提升20点"
+    "effect": "Võ tướng có duyên trong đội tăng 20 điểm thống soái",
+    "effectCn": "部队中缘分武将统率提升20点"
   },
   {
     "id": "bond-e7a59ee4ba",
@@ -325,7 +352,8 @@
       "ton-sach"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将武力提升20点"
+    "effect": "Võ tướng có duyên trong đội tăng 20 điểm võ lực",
+    "effectCn": "部队中缘分武将武力提升20点"
   },
   {
     "id": "bond-e69bb9e9ad",
@@ -338,7 +366,8 @@
       "tao-chan"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将最高属性提升15点"
+    "effect": "Võ tướng có duyên trong đội tăng 15 điểm thuộc tính cao nhất",
+    "effectCn": "部队中缘分武将最高属性提升15点"
   },
   {
     "id": "bond-e4ba94e5ad",
@@ -351,7 +380,8 @@
       "truong-lieu"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将破甲提升6%"
+    "effect": "Võ tướng có duyên trong đội tăng 6% phá giáp",
+    "effectCn": "部队中缘分武将破甲提升6%"
   },
   {
     "id": "bond-e6b2b3e58c",
@@ -363,7 +393,8 @@
       "truong-cap"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将武力提升20点"
+    "effect": "Võ tướng có duyên trong đội tăng 20 điểm võ lực",
+    "effectCn": "部队中缘分武将武力提升20点"
   },
   {
     "id": "bond-e5bcafe5bc",
@@ -374,7 +405,8 @@
       "cam-ninh"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将普通攻击伤害提升8%"
+    "effect": "Võ tướng có duyên trong đội tăng 8% sát thương đánh thường",
+    "effectCn": "部队中缘分武将普通攻击伤害提升8%"
   },
   {
     "id": "bond-e5a3abe588",
@@ -385,7 +417,8 @@
       "lo-tuc"
     ],
     "minMembers": 2,
-    "effect": "战斗第3回合开始时，部队中缘分武将受到主动战法伤害降低12%"
+    "effect": "Đầu hồi hợp 3 của trận, võ tướng có duyên trong đội chịu sát thương chiến pháp chủ động giảm 12%",
+    "effectCn": "战斗第3回合开始时，部队中缘分武将受到主动战法伤害降低12%"
   },
   {
     "id": "bond-e5a4bae5b0",
@@ -396,6 +429,7 @@
       "hua-chu"
     ],
     "minMembers": 2,
-    "effect": "部队中缘分武将破甲提升5%"
+    "effect": "Võ tướng có duyên trong đội tăng 5% phá giáp",
+    "effectCn": "部队中缘分武将破甲提升5%"
   }
 ]
