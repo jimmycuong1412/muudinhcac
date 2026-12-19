@@ -10,7 +10,7 @@ export type Finding = {
 }
 
 /** Các luật spec đánh dấu "giả định — cần người chơi xác nhận" (mục 6). */
-const ASSUMED_RULES = new Set(['R4', 'R5'])
+export const ASSUMED_RULES = new Set(['R4', 'R5', 'R15'])
 
 const DEFAULT_STAT_GAP = 20
 

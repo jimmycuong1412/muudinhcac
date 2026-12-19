@@ -29,6 +29,7 @@ describe('checkTeamSet', () => {
     const r = f.filter((x) => x.rule === 'R14')
     expect(r).toHaveLength(1)
     expect(r[0].level).toBe('error')
+    expect(r[0].source).toBe('confirmed')
     expect(r[0].message).toContain(miniData.byId.generals.get('luu-bi')!.nameVi)
   })
   it('bộ hợp lệ không có lỗi', () => {
@@ -39,6 +40,7 @@ describe('checkTeamSet', () => {
     const r = checkTeamSet(set, data, miniConfig).filter((x) => x.rule === 'R15')
     expect(r).toHaveLength(1)
     expect(r[0].level).toBe('error')
+    expect(r[0].source).toBe('assumed')
   })
   it('R15 tắt: không báo', () => {
     const set = { teams: [withTactic(A, 'cp1'), withTactic(B, 'cp1')] }

@@ -1,12 +1,12 @@
 import type { Config, GameData } from './types'
 import type { Team } from './team'
-import type { Finding } from './rules'
+import { ASSUMED_RULES, type Finding } from './rules'
 import { scoreTeam, type ScoreResult } from './score'
 
 export type TeamSet = { teams: Team[] }
 
 function mk(config: Config, rule: string, message: string): Finding {
-  return { rule, level: config.rules[rule] ?? 'error', source: 'confirmed', message }
+  return { rule, level: config.rules[rule] ?? 'error', source: ASSUMED_RULES.has(rule) ? 'assumed' : 'confirmed', message }
 }
 
 /** Chiến pháp lắp thêm (không tính chiến pháp tự mang) của một đội. */
