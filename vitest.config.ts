@@ -13,6 +13,10 @@ export default defineConfig({
         plugins: [react()],
         test: { name: 'ui', environment: 'jsdom', include: ['src/ui/**/*.test.{ts,tsx}'] },
       },
+      {
+        // Script nhập dữ liệu (Node ESM thuần, không DOM).
+        test: { name: 'scripts', environment: 'node', include: ['scripts/**/*.test.mjs'] },
+      },
     ],
   },
 });

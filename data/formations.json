@@ -1,0 +1,137 @@
+[
+  {
+    "id": "hinh-nhat",
+    "nameVi": "Hình Nhất Trận",
+    "frontSlots": 3,
+    "backSlots": 0,
+    "frontTargetRate": [
+      0.33,
+      0.34,
+      0.33
+    ],
+    "backTargetRate": [],
+    "frontBuff": "Giảm 8% sát thương nhận vào.",
+    "backBuff": "",
+    "unlock": "mặc định",
+    "image": "img/formations/hinh-nhat.png"
+  },
+  {
+    "id": "vo-phong",
+    "nameVi": "Võ Phong Trận",
+    "frontSlots": 1,
+    "backSlots": 2,
+    "frontTargetRate": [
+      0.6
+    ],
+    "backTargetRate": [
+      0.2,
+      0.2
+    ],
+    "frontBuff": "Giảm 6% sát thương nhận vào.",
+    "backBuff": "Tăng 12% sát thương gây ra.",
+    "unlock": "mặc định",
+    "image": "img/formations/vo-phong.png"
+  },
+  {
+    "id": "nhan-hinh",
+    "nameVi": "Nhạn Hình Trận",
+    "frontSlots": 2,
+    "backSlots": 1,
+    "frontTargetRate": [
+      0.4,
+      0.4
+    ],
+    "backTargetRate": [
+      0.2
+    ],
+    "frontBuff": "Nhận 20 chỉ số Thống Soái.",
+    "backBuff": "Tăng 15% sát thương gây ra.",
+    "unlock": "Điện Quân Vương 7",
+    "image": "img/formations/nhan-hinh.png"
+  },
+  {
+    "id": "phong-thi",
+    "nameVi": "Phong Thi Trận",
+    "frontSlots": 2,
+    "backSlots": 1,
+    "frontTargetRate": [
+      0.4,
+      0.4
+    ],
+    "backTargetRate": [
+      0.2
+    ],
+    "frontBuff": "Giảm 5% sát thương nhận vào.",
+    "backBuff": "Nhận 40% hiệu quả liên kích.",
+    "unlock": "Điện Quân Vương 7",
+    "image": "img/formations/phong-thi.png"
+  },
+  {
+    "id": "truy-hinh",
+    "nameVi": "Trùy Hình Trận",
+    "frontSlots": 1,
+    "backSlots": 2,
+    "frontTargetRate": [
+      0.6
+    ],
+    "backTargetRate": [
+      0.2,
+      0.2
+    ],
+    "frontBuff": "Tăng 16% sát thương gây ra.",
+    "backBuff": "Giảm 5% sát thương nhận vào.",
+    "unlock": "Điện Quân Vương 7",
+    "image": "img/formations/truy-hinh.png"
+  },
+  {
+    "id": "ngu-lan",
+    "nameVi": "Ngư Lân Trận",
+    "frontSlots": 1,
+    "backSlots": 2,
+    "frontTargetRate": [
+      0.6
+    ],
+    "backTargetRate": [
+      0.2,
+      0.2
+    ],
+    "frontBuff": "Tăng 12% tỉ lệ Né Tránh.",
+    "backBuff": "Nhận 8% tỉ lệ Hội Tâm (Binh Đao) và Kỳ Mưu (Trí Lực).",
+    "unlock": "Điện Quân Vương 7",
+    "image": "img/formations/ngu-lan.png"
+  },
+  {
+    "id": "co-hinh",
+    "nameVi": "Cơ Hình Trận",
+    "frontSlots": 1,
+    "backSlots": 2,
+    "frontTargetRate": [
+      0.6
+    ],
+    "backTargetRate": [
+      0.2,
+      0.2
+    ],
+    "frontBuff": "Giảm 8% sát thương nhận vào.",
+    "backBuff": "Nhận 25% hiệu quả liên kích.",
+    "unlock": "Điện Quân Vương 9",
+    "image": "img/formations/co-hinh.png"
+  },
+  {
+    "id": "yen-nguyet",
+    "nameVi": "Yển Nguyệt Trận",
+    "frontSlots": 2,
+    "backSlots": 1,
+    "frontTargetRate": [
+      0.4,
+      0.4
+    ],
+    "backTargetRate": [
+      0.2
+    ],
+    "frontBuff": "Tăng 14% sát thương gây ra.",
+    "backBuff": "Giảm 5% sát thương nhận vào.",
+    "unlock": "Điện Quân Vương 9",
+    "image": "img/formations/yen-nguyet.png"
+  }
+]

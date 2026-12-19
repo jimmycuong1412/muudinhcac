@@ -1,0 +1,112 @@
+{
+  "image5.png": {
+    "kind": "formation",
+    "target": "hinh-nhat",
+    "out": "img/formations/hinh-nhat.png"
+  },
+  "image15.png": {
+    "kind": "formation",
+    "target": "vo-phong",
+    "out": "img/formations/vo-phong.png"
+  },
+  "image10.png": {
+    "kind": "formation",
+    "target": "nhan-hinh",
+    "out": "img/formations/nhan-hinh.png"
+  },
+  "image3.png": {
+    "kind": "formation",
+    "target": "phong-thi",
+    "out": "img/formations/phong-thi.png"
+  },
+  "image9.png": {
+    "kind": "formation",
+    "target": "truy-hinh",
+    "out": "img/formations/truy-hinh.png"
+  },
+  "image2.png": {
+    "kind": "formation",
+    "target": "ngu-lan",
+    "out": "img/formations/ngu-lan.png"
+  },
+  "image12.png": {
+    "kind": "formation",
+    "target": "co-hinh",
+    "out": "img/formations/co-hinh.png"
+  },
+  "image19.png": {
+    "kind": "formation",
+    "target": "yen-nguyet",
+    "out": "img/formations/yen-nguyet.png"
+  },
+  "image1.png": {
+    "kind": "portrait",
+    "target": "gia-cat-luong",
+    "out": "img/generals/gia-cat-luong.png"
+  },
+  "image6.png": {
+    "kind": "portrait",
+    "target": "chu-du",
+    "out": "img/generals/chu-du.png"
+  },
+  "image7.png": {
+    "kind": "portrait",
+    "target": "ma-sieu",
+    "out": "img/generals/ma-sieu.png"
+  },
+  "image11.png": {
+    "kind": "portrait",
+    "target": "trieu-van",
+    "out": "img/generals/trieu-van.png"
+  },
+  "image4.png": {
+    "kind": "portrait",
+    "target": "ton-quyen",
+    "out": "img/generals/ton-quyen.png"
+  },
+  "image8.png": {
+    "kind": "portrait",
+    "target": "tao-thao",
+    "out": "img/generals/tao-thao.png"
+  },
+  "image14.png": {
+    "kind": "tactic-card",
+    "target": "gia-cat-luong",
+    "out": null
+  },
+  "image16.png": {
+    "kind": "tactic-card",
+    "target": "chu-du",
+    "out": null
+  },
+  "image20.png": {
+    "kind": "tactic-card",
+    "target": "ton-quyen",
+    "out": null
+  },
+  "image18.png": {
+    "kind": "tactic-card",
+    "target": "tao-thao",
+    "out": null
+  },
+  "image13.png": {
+    "kind": "tactic-card",
+    "target": "luu-bi",
+    "out": null
+  },
+  "image22.png": {
+    "kind": "tactic-card",
+    "target": "quan-vu",
+    "out": null
+  },
+  "image21.png": {
+    "kind": "tactic-card",
+    "target": "truong-phi",
+    "out": null
+  },
+  "image17.png": {
+    "kind": "banner",
+    "target": "banner",
+    "out": null
+  }
+}

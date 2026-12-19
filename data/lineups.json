@@ -1,0 +1,189 @@
+[
+  {
+    "name": "Thiên Hạ Giáo/Cung",
+    "tier": "T0",
+    "generalIds": [
+      "hoang-cai",
+      "chu-du",
+      "ton-quyen"
+    ],
+    "alternates": [
+      [
+        "chu-thai"
+      ],
+      [],
+      []
+    ],
+    "note": "Đội hình mạnh nhất tại Mùa 1, và Đội hình rush Khai Hoang từ Lv20 đổ đi mai anh em đều mong ước."
+  },
+  {
+    "name": "Tài Năng Xứng Đôi Giáo/Cung",
+    "tier": "T0",
+    "generalIds": [
+      "gia-cat-luong",
+      "hoang-nguyet-anh",
+      "trieu-van"
+    ],
+    "alternates": [
+      [],
+      [],
+      [
+        "hoang-trung",
+        "ma-sieu"
+      ]
+    ],
+    "note": "Với bộ kích duyên 2 tướng và có Lượng có thể làm Tank hàng trước đồng có sẵn sát thương. Nên HNA + 1 phó tướng còn lại thoải mái sử dụng các chiến pháp Hồi máu giải hiệu ứng tiêu cực, các CP gây sát thương Binh Đao."
+  },
+  {
+    "name": "Hội Vườn Đào",
+    "tier": "T0",
+    "generalIds": [
+      "luu-bi",
+      "truong-phi",
+      "quan-vu"
+    ],
+    "alternates": [
+      [],
+      [],
+      []
+    ],
+    "note": "Đội hình thân thiện với nông dân khi có thể chơi từ Mùa 1 tới Mùa PK(ít nhất cũng phải sử dụng được 4-5 mùa). Lưu Bị thì anh em cố gắng reroll ra, T.Phi và Q.Vũ thì đều nằm ở các Sự kiện nạp nhẹ đầu game."
+  },
+  {
+    "name": "Ngũ Hổ Thượng Tướng",
+    "tier": "T0",
+    "generalIds": [
+      "trieu-van",
+      "quan-vu",
+      "truong-phi",
+      "hoang-trung",
+      "ma-sieu"
+    ],
+    "alternates": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "note": "Lại là 1 đội hình F2P cho nông dân, khi dễ dàng kiếm được T.Phi, Q.Vũ ở các sự kiện nạp thẻ tháng đầu game. Còn lại Triệu Vân, Mã Siêu, Hoàng Trung đều nằm ở vận may mỗi người."
+  },
+  {
+    "name": "Hổ Vệ Thần Uy",
+    "tier": "T0",
+    "generalIds": [
+      "tao-thao",
+      "hua-chu",
+      "dien-vi"
+    ],
+    "alternates": [
+      [],
+      [],
+      []
+    ],
+    "note": "Dành riêng cho anh em nào đam mê Full Quốc Gia bên Ngụy. Đội hình này có Tháo buff cho team, Điển Vi sẽ là DPS chính, Hứa Chử sẽ là tướng hỗ trợ công hồi máu nhờ chiến pháp phụ!"
+  },
+  {
+    "name": "Ngũ Đại Mưu Thần",
+    "tier": "T0",
+    "generalIds": [
+      "tuan-uc",
+      "tuan-du",
+      "trinh-duc",
+      "quach-gia",
+      "gia-hu"
+    ],
+    "alternates": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "note": "Ở Mùa 1 thì anh em sẽ sử dụng Tào Tháo - Quách Gia - Tuân Du. Đội hình này DPS chính sẽ là Quách Gia, DPS phụ + hồi máu sẽ là Tuân Du!"
+  },
+  {
+    "name": "Zalo 3 Họ",
+    "tier": "T0",
+    "generalIds": [
+      "dong-trac",
+      "dieu-thuyen",
+      "lu-bo"
+    ],
+    "alternates": [
+      [],
+      [],
+      []
+    ],
+    "note": "Tanker chính là Đổng Trác, Khống chế nặng đô đến từ Điêu Thuyền và DPS chính là Lữ Bố!"
+  },
+  {
+    "name": "Hổ Thần Đông Ngô",
+    "tier": "T0.3",
+    "generalIds": [
+      "cam-ninh",
+      "thai-su-tu",
+      "chu-thai"
+    ],
+    "alternates": [
+      [],
+      [],
+      [
+        "trinh-pho"
+      ]
+    ],
+    "note": ""
+  },
+  {
+    "name": "Vua Lỳ Đòn",
+    "tier": "T0.3",
+    "generalIds": [
+      "dang-ngai",
+      "ha-hau-don"
+    ],
+    "alternates": [
+      [],
+      []
+    ],
+    "note": "Chống chịu cực tốt với các đội hình Binh Đao, Vua phản đòn."
+  },
+  {
+    "name": "Cặp Đôi Hoàn Cảnh",
+    "tier": "T0.3",
+    "generalIds": [
+      "vien-thieu",
+      "dong-trac"
+    ],
+    "alternates": [
+      [],
+      []
+    ],
+    "note": "Tướng thứ 3 tối ưu nhất là Điêu Thuyền hoặc Bàng Đức hoặc Thái Văn Cơ.Đội hình dễ kiếm nhất game vì có nhiệm vụ chương 6 kiếm free TVCơ, Thuyền điểm danh hằng ngày.\n→ Vua Khai Hoang dưới cấp độ 20!"
+  },
+  {
+    "name": "Song Kiều Chi Nữ /Ngô Cung",
+    "tier": "T0.3",
+    "generalIds": [
+      "dai-kieu",
+      "tieu-kieu"
+    ],
+    "alternates": [
+      [],
+      []
+    ],
+    "note": "Tướng thứ 3 tối ưu nhất là Chu Du, Tôn Quyền, Tôn Thượng Hương, Tôn Sách, Cam Ninh, Thái Sử Từ…Lại thêm 1 combo dễ kiếm từ Thẻ tháng!"
+  },
+  {
+    "name": "Tham Thì Thâm",
+    "tier": "T0.3",
+    "generalIds": [
+      "ly-nho",
+      "gia-cat-luong"
+    ],
+    "alternates": [
+      [],
+      []
+    ],
+    "note": "Tướng thứ 3 phối hợp trợ thủ bất kỳ, Gia Cát Lượng đứng hàng trước. Nếu không có Lượng có thể thay bằng Triệu Vân... gây sát thương tần suất cao."
+  }
+]

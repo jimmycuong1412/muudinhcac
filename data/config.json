@@ -1,0 +1,44 @@
+{
+  "tierPoints": {
+    "T0": 10,
+    "T0.3": 8.5,
+    "T0.5": 7,
+    "T1": 5,
+    "unranked": 4
+  },
+  "weights": {
+    "power": 40,
+    "role": 25,
+    "synergy": 20,
+    "stability": 10,
+    "lineupMatch": 5,
+    "penaltyError": 10,
+    "penaltyWarn": 3
+  },
+  "gradeThresholds": {
+    "chuanSgk": 85,
+    "on": 70,
+    "tam": 50
+  },
+  "statGapThreshold": 20,
+  "rules": {
+    "R1": "error",
+    "R2": "error",
+    "R3": "warn",
+    "R4": "error",
+    "R5": "warn",
+    "R6": "warn",
+    "R7": "hint",
+    "R8": "hint",
+    "R9": "warn",
+    "R10": "hint",
+    "R11": "warn",
+    "R12": "hint",
+    "R13": "error",
+    "R14": "error",
+    "R15": "error"
+  },
+  "tacticExclusiveAcrossTeams": true,
+  "suggestKeepTop": 2000,
+  "suggestTimeBudgetMs": 3000
+}

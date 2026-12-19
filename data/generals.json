@@ -1,0 +1,2096 @@
+[
+  {
+    "id": "gia-cat-luong",
+    "nameVi": "Gia Cát Lượng",
+    "nameCn": "",
+    "season": 1,
+    "faction": "Thục",
+    "troopTypes": [
+      "Cung",
+      "Thương/Giáo"
+    ],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-gia-cat-luong",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "Tướng Trí Lực chống chịu mạnh nhất (Mạnh nhất Pháp sư Tanker), có thể xếp hàng trước hoặc hàng sau.",
+    "image": "img/generals/gia-cat-luong.png",
+    "needsReview": false
+  },
+  {
+    "id": "chu-du",
+    "nameVi": "Chu Du",
+    "nameCn": "",
+    "season": 1,
+    "faction": "Ngô",
+    "troopTypes": [
+      "Cung"
+    ],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-chu-du",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "Phối hợp trạng thái tiêu cực, sát thương bùng nổ cực cao.",
+    "image": "img/generals/chu-du.png",
+    "needsReview": false
+  },
+  {
+    "id": "ma-sieu",
+    "nameVi": "Mã Siêu",
+    "nameCn": "",
+    "season": 1,
+    "faction": "Thục",
+    "troopTypes": [
+      "Kỵ"
+    ],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-ma-sieu",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "Binh đao áp đảo, sát thương đòn đánh thường cực mạnh. 1 trong những tướng sử dụng Chiến Pháp Đột Kích khoẻ nhất nhì Mùa 1.",
+    "image": "img/generals/ma-sieu.png",
+    "needsReview": false
+  },
+  {
+    "id": "trieu-van",
+    "nameVi": "Triệu Vân",
+    "nameCn": "",
+    "season": 1,
+    "faction": "Thục",
+    "troopTypes": [
+      "Kỵ",
+      "Khiên"
+    ],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-trieu-van",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "Mới được Buff lần 1, vừa có sát thương nhiều vừa tạo Meta Né Tránh liên hoàn!",
+    "image": "img/generals/trieu-van.png",
+    "needsReview": false
+  },
+  {
+    "id": "quan-vu",
+    "nameVi": "Quan Vũ",
+    "nameCn": "",
+    "season": 1,
+    "faction": "Thục",
+    "troopTypes": [
+      "Khiên",
+      "Kỵ"
+    ],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-quan-vu",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "1 trong Ngũ Hổ Tướng, và cũng là tướng anh em F2P yêu thích với khả năng sốc st Binh Đao tốt.",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "truong-phi",
+    "nameVi": "Trương Phi",
+    "nameCn": "",
+    "season": 1,
+    "faction": "Thục",
+    "troopTypes": [
+      "Khiên",
+      "Kỵ"
+    ],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-truong-phi",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "1 trong Ngũ Hổ Tướng, cũng giống như Q.Vũ nhưng T.Phi lại có ưu điểm vượt trội hơn nhẹ nhẹ ở mảng Khai Hoang cho Newbie.",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "truong-giac",
+    "nameVi": "Trương Giác",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-truong-giac",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "ton-thuong-huong",
+    "nameVi": "Tôn Thượng Hương",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-ton-thuong-huong",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "lu-bo",
+    "nameVi": "Lữ Bố",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-lu-bo",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "hoang-trung",
+    "nameVi": "Hoàng Trung",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-hoang-trung",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "quach-gia",
+    "nameVi": "Quách Gia",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-quach-gia",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "dong-trac",
+    "nameVi": "Đổng Trác",
+    "nameCn": "",
+    "season": 1,
+    "faction": "Quần",
+    "troopTypes": [
+      "Khiên"
+    ],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-dong-trac",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "Tank",
+    "roleSource": "meta",
+    "note": "Có thể làm tướng DPS chính của team hoặc Tanker, gánh team mạnh mẽ nhất.",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "vien-thieu",
+    "nameVi": "Viên Thiệu",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-vien-thieu",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "Tank",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "dieu-thuyen",
+    "nameVi": "Điêu Thuyền",
+    "nameCn": "",
+    "season": 1,
+    "faction": "Quần",
+    "troopTypes": [
+      "Cung"
+    ],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-dieu-thuyen",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "Tank",
+    "roleSource": "meta",
+    "note": "Khống chế nặng đô, gây sát thương trung bình toàn trận đấu.",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "tao-thao",
+    "nameVi": "Tào Tháo",
+    "nameCn": "",
+    "season": 1,
+    "faction": "Ngụy",
+    "troopTypes": [
+      "Khiên",
+      "Kỵ"
+    ],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-tao-thao",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "Tank",
+    "roleSource": "meta",
+    "note": "1 trong 3 Vua khá dễ kiếm cũng như sử dụng nhiều khi phối đội hình với các tướng Ngụy Quốc. Có khả mix được với rất nhiều đội hình khác không riêng gì tướng Nguỵ nhờ vào việc Tháo cung cấp giảm sát thương cho team, hồi máu theo Thống Soái/Trí Lực →Phối team đa dạng!",
+    "image": "img/generals/tao-thao.png",
+    "needsReview": false
+  },
+  {
+    "id": "ton-quyen",
+    "nameVi": "Tôn Quyền",
+    "nameCn": "",
+    "season": 1,
+    "faction": "Ngô",
+    "troopTypes": [
+      "Thương/Giáo",
+      "Cung"
+    ],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-ton-quyen",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "Tank",
+    "roleSource": "meta",
+    "note": "1 trong 3 Vua khá dễ kiếm cũng như sử dụng nhiều khi phối đội hình với các tướng Đông Ngô. Vừa có sát thương đầu ra mạnh nếu sử dụng các chiến pháp gây st Trí lực, vừa có khả năng hỗ trợ giảm chỉ số của Địch, vừa có khả năng buff cho Đội hình →Quá hữu dụng!",
+    "image": "img/generals/ton-quyen.png",
+    "needsReview": false
+  },
+  {
+    "id": "hoang-cai",
+    "nameVi": "Hoàng Cái",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-hoang-cai",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "Tank",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "dai-kieu",
+    "nameVi": "Đại Kiều",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-dai-kieu",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "Support",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "luu-bi",
+    "nameVi": "Lưu Bị",
+    "nameCn": "",
+    "season": 1,
+    "faction": "Thục",
+    "troopTypes": [
+      "Khiên",
+      "Kỵ"
+    ],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-luu-bi",
+    "bondIds": [],
+    "tier": "T0",
+    "role": "Support",
+    "roleSource": "meta",
+    "note": "1 trong 3 Vua khá dễ kiếm cũng như sử dụng nhiều khi phối đội hình với các tướng Thục Hán. Ông hoàng Hồi Phục và buff tăng Thống Soái cho cả team, có khả năng xóa 1 loại trạng thái bất lợi cho team. Nếu anh em cần tướng hồi phục thuần túy thì Bị chắc chắn không thể nào bỏ lỡ được!",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "ton-sach",
+    "nameVi": "Tôn Sách",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-ton-sach",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "ha-hau-uyen",
+    "nameVi": "Hạ Hầu Uyên",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-ha-hau-uyen",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "trinh-duc",
+    "nameVi": "Trình Dục",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-trinh-duc",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "truong-cap",
+    "nameVi": "Trương Cáp",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-truong-cap",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "truong-bao",
+    "nameVi": "Trương Bảo",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-truong-bao",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "bang-duc",
+    "nameVi": "Bàng Đức",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-bang-duc",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "thai-su-tu",
+    "nameVi": "Thái Sử Từ",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-thai-su-tu",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "ly-nho",
+    "nameVi": "Lý Nho",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-ly-nho",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "lu-mong",
+    "nameVi": "Lữ Mông",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-lu-mong",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "cam-ninh",
+    "nameVi": "Cam Ninh",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-cam-ninh",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "dien-vi",
+    "nameVi": "Điển Vi",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-dien-vi",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "ha-hau-don",
+    "nameVi": "Hạ Hầu Đôn",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-ha-hau-don",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "Tank",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "tu-thinh",
+    "nameVi": "Từ Thịnh",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-tu-thinh",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "Tank",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "trinh-pho",
+    "nameVi": "Trình Phổ",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-trinh-pho",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "Tank",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "chu-thuong",
+    "nameVi": "Chu Thương",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-chu-thuong",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "Tank",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "tao-nhan",
+    "nameVi": "Tào Nhân",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-tao-nhan",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "Tank",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "dang-ngai",
+    "nameVi": "Đặng Ngải",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-dang-ngai",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "Support",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "hoang-nguyet-anh",
+    "nameVi": "Hoàng Nguyệt Anh",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-hoang-nguyet-anh",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "Support",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "thai-van-co",
+    "nameVi": "Thái Văn Cơ",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-thai-van-co",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "Support",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "lo-tuc",
+    "nameVi": "Lỗ Túc",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-lo-tuc",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "Support",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "tieu-kieu",
+    "nameVi": "Tiêu Kiều",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-tieu-kieu",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "Support",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "hoa-da",
+    "nameVi": "Hoa Đà",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-hoa-da",
+    "bondIds": [],
+    "tier": "T0.3",
+    "role": "Support",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "hua-chu",
+    "nameVi": "Hứa Chử",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-hua-chu",
+    "bondIds": [],
+    "tier": "T0.5",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "truong-lieu",
+    "nameVi": "Trương Liêu",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-truong-lieu",
+    "bondIds": [],
+    "tier": "T0.5",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "vu-cam",
+    "nameVi": "Vu Cấm",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-vu-cam",
+    "bondIds": [],
+    "tier": "T0.5",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "tu-hoang",
+    "nameVi": "Từ Hoảng",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-tu-hoang",
+    "bondIds": [],
+    "tier": "T0.5",
+    "role": "Tank",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "tuan-uc",
+    "nameVi": "Tuân Úc",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-tuan-uc",
+    "bondIds": [],
+    "tier": "T0.5",
+    "role": "Support",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "chan-co",
+    "nameVi": "Chân Cơ",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-chan-co",
+    "bondIds": [],
+    "tier": "T0.5",
+    "role": "Support",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "trau-thi",
+    "nameVi": "Trâu Thị",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-trau-thi",
+    "bondIds": [],
+    "tier": "T0.5",
+    "role": "Support",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "ton-kien",
+    "nameVi": "Tôn Kiên",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-ton-kien",
+    "bondIds": [],
+    "tier": "T1",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "nhan-luong",
+    "nameVi": "Nhan Lương",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-nhan-luong",
+    "bondIds": [],
+    "tier": "T1",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "van-xu",
+    "nameVi": "Văn Xú",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-van-xu",
+    "bondIds": [],
+    "tier": "T1",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "hoa-hung",
+    "nameVi": "Hoa Hùng",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-hoa-hung",
+    "bondIds": [],
+    "tier": "T1",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "tu-thu",
+    "nameVi": "Từ Thứ",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-tu-thu",
+    "bondIds": [],
+    "tier": "T1",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "quan-binh",
+    "nameVi": "Quan Bình",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-quan-binh",
+    "bondIds": [],
+    "tier": "T1",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "tao-chan",
+    "nameVi": "Tào Chân",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-tao-chan",
+    "bondIds": [],
+    "tier": "T1",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "tao-chuong",
+    "nameVi": "Tào Chương",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-tao-chuong",
+    "bondIds": [],
+    "tier": "T1",
+    "role": "DPS",
+    "roleSource": "meta",
+    "note": "",
+    "image": null,
+    "needsReview": false
+  },
+  {
+    "id": "chu-thai",
+    "nameVi": "Chu Thái",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-chu-thai",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "note": "",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "tuan-du",
+    "nameVi": "Tuân Du",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-tuan-du",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "note": "",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "gia-hu",
+    "nameVi": "Giả Hủ",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "Cam",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "self-gia-hu",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "note": "",
+    "image": null,
+    "needsReview": true
+  }
+]
