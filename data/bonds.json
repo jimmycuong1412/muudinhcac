@@ -1,1 +1,401 @@
-[]
+[
+  {
+    "id": "bond-e59bbde4b9",
+    "nameVi": "国之栋梁",
+    "nameCn": "国之栋梁",
+    "memberIds": [
+      "gia-cat-luong",
+      "chu-du"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将谋略伤害提升8%"
+  },
+  {
+    "id": "bond-e8a5bfe89c",
+    "nameVi": "西蜀之智",
+    "nameCn": "西蜀之智",
+    "memberIds": [
+      "gia-cat-luong",
+      "tu-thu"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将受到谋略伤害降低8%"
+  },
+  {
+    "id": "bond-e6898de5a0",
+    "nameVi": "才堪相配",
+    "nameCn": "才堪相配",
+    "memberIds": [
+      "gia-cat-luong",
+      "hoang-nguyet-anh"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将受到的治疗效果提升8%"
+  },
+  {
+    "id": "bond-e9a1bee69b",
+    "nameVi": "顾曲唱和",
+    "nameCn": "顾曲唱和",
+    "memberIds": [
+      "chu-du",
+      "tieu-kieu"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将主动战法发动率提升4%"
+  },
+  {
+    "id": "bond-e4b89ce590",
+    "nameVi": "东吴大都督",
+    "nameCn": "东吴大都督",
+    "memberIds": [
+      "chu-du",
+      "lo-tuc",
+      "lu-mong"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将获得8%攻心"
+  },
+  {
+    "id": "bond-e88ba6e882",
+    "nameVi": "苦肉计",
+    "nameCn": "苦肉计",
+    "memberIds": [
+      "chu-du",
+      "hoang-cai"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将首次受到来自友方的伤害后，受到主动战法伤害降低12%"
+  },
+  {
+    "id": "bond-e8a5bfe587",
+    "nameVi": "西凉铁骑",
+    "nameCn": "西凉铁骑",
+    "memberIds": [
+      "ma-sieu"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将追击战法伤害提升8%"
+  },
+  {
+    "id": "bond-e4ba94e899",
+    "nameVi": "五虎上将",
+    "nameCn": "五虎上将",
+    "memberIds": [
+      "quan-vu",
+      "truong-phi",
+      "hoang-trung",
+      "trieu-van",
+      "ma-sieu"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将会心几率提升10%"
+  },
+  {
+    "id": "bond-e4b989e896",
+    "nameVi": "义薄云天",
+    "nameCn": "义薄云天",
+    "memberIds": [
+      "quan-vu",
+      "quan-binh",
+      "chu-thuong"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将破甲提升6%"
+  },
+  {
+    "id": "bond-e6a183e59b",
+    "nameVi": "桃园结义",
+    "nameCn": "桃园结义",
+    "memberIds": [
+      "luu-bi",
+      "quan-vu",
+      "truong-phi"
+    ],
+    "minMembers": 2,
+    "effect": "第3回合时，部队中缘分武将行动前驱散自身随机1种负面状态"
+  },
+  {
+    "id": "bond-e9bb84e5b7",
+    "nameVi": "黄巾起义",
+    "nameCn": "黄巾起义",
+    "memberIds": [
+      "truong-giac",
+      "truong-bao"
+    ],
+    "minMembers": 2,
+    "effect": "战斗前2回合 ，部队中缘分武将主动战法发动率提升8%"
+  },
+  {
+    "id": "bond-e98193e6b3",
+    "nameVi": "道法自然",
+    "nameCn": "道法自然",
+    "memberIds": [
+      "truong-giac"
+    ],
+    "minMembers": 2,
+    "effect": "战斗前3回合，部队中缘分武将发动准备战法时，有20%概率跳过1回合"
+  },
+  {
+    "id": "bond-e78fa0e881",
+    "nameVi": "珠联璧合",
+    "nameCn": "珠联璧合",
+    "memberIds": [
+      "luu-bi",
+      "ton-thuong-huong"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将受到谋略伤害降低6%"
+  },
+  {
+    "id": "bond-e5bf97e7bb",
+    "nameVi": "志继江东",
+    "nameCn": "志继江东",
+    "memberIds": [
+      "ton-kien",
+      "ton-sach",
+      "ton-quyen",
+      "ton-thuong-huong"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将造成伤害提升7%"
+  },
+  {
+    "id": "bond-e9aa81e9be",
+    "nameVi": "骁龙飞将",
+    "nameCn": "骁龙飞将",
+    "memberIds": [
+      "lu-bo",
+      "truong-lieu"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将倒戈提升10%"
+  },
+  {
+    "id": "bond-e7a78be6b3",
+    "nameVi": "秋波送情",
+    "nameCn": "秋波送情",
+    "memberIds": [
+      "lu-bo",
+      "dieu-thuyen"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将受到普通攻击伤害降低12%"
+  },
+  {
+    "id": "bond-e6b189e69c",
+    "nameVi": "汉末兴乱",
+    "nameCn": "汉末兴乱",
+    "memberIds": [
+      "dong-trac",
+      "lu-bo",
+      "ly-nho",
+      "hoa-hung"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将统率提升20点"
+  },
+  {
+    "id": "bond-e88081e5bd",
+    "nameVi": "老当益壮",
+    "nameCn": "老当益壮",
+    "memberIds": [
+      "trinh-pho",
+      "hoang-cai",
+      "hoang-trung"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将受到伤害降低5%"
+  },
+  {
+    "id": "bond-e4ba94e8b0",
+    "nameVi": "五谋臣",
+    "nameCn": "五谋臣",
+    "memberIds": [
+      "quach-gia",
+      "trinh-duc",
+      "tuan-uc",
+      "tuan-du",
+      "gia-hu"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将看破提升5%，受到伤害降低4%"
+  },
+  {
+    "id": "bond-e59b9be4b8",
+    "nameVi": "四世三公",
+    "nameCn": "四世三公",
+    "memberIds": [
+      "vien-thieu"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将受到谋略伤害降低3%，受到兵刃伤害降低3%"
+  },
+  {
+    "id": "bond-e4b9b1e4b8",
+    "nameVi": "乱世红颜",
+    "nameCn": "乱世红颜",
+    "memberIds": [
+      "dieu-thuyen",
+      "thai-van-co",
+      "trau-thi",
+      "chan-co",
+      "ton-thuong-huong"
+    ],
+    "minMembers": 2,
+    "effect": "战斗开始时，部队中缘分武将获得2层抵御"
+  },
+  {
+    "id": "bond-e4b889e588",
+    "nameVi": "三分天下",
+    "nameCn": "三分天下",
+    "memberIds": [
+      "tao-thao",
+      "luu-bi",
+      "ton-quyen"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将受到伤害降低6%"
+  },
+  {
+    "id": "bond-e8998ee58d",
+    "nameVi": "虎卫御侮",
+    "nameCn": "虎卫御侮",
+    "memberIds": [
+      "tao-thao",
+      "hua-chu",
+      "dien-vi"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将普通攻击伤害提升12%"
+  },
+  {
+    "id": "bond-e68a98e586",
+    "nameVi": "折冲左右",
+    "nameCn": "折冲左右",
+    "memberIds": [
+      "ton-quyen",
+      "cam-ninh",
+      "chu-thai"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将武力提升20点"
+  },
+  {
+    "id": "bond-e6b19fe8a1",
+    "nameVi": "江表虎臣",
+    "nameCn": "江表虎臣",
+    "memberIds": [
+      "hoang-cai",
+      "cam-ninh",
+      "tu-thinh",
+      "trinh-pho",
+      "chu-thai"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将统率提升10点，受到伤害降低3%"
+  },
+  {
+    "id": "bond-e590b4e5ae",
+    "nameVi": "吴宫冷闭",
+    "nameCn": "吴宫冷闭",
+    "memberIds": [
+      "tieu-kieu",
+      "dai-kieu"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将智力提升20点"
+  },
+  {
+    "id": "bond-e9a6a8e9a6",
+    "nameVi": "馨香俎豆",
+    "nameCn": "馨香俎豆",
+    "memberIds": [
+      "ton-sach",
+      "dai-kieu"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将统率提升20点"
+  },
+  {
+    "id": "bond-e7a59ee4ba",
+    "nameVi": "神亭酣战",
+    "nameCn": "神亭酣战",
+    "memberIds": [
+      "thai-su-tu",
+      "ton-sach"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将武力提升20点"
+  },
+  {
+    "id": "bond-e69bb9e9ad",
+    "nameVi": "曹魏宗将",
+    "nameCn": "曹魏宗将",
+    "memberIds": [
+      "ha-hau-don",
+      "ha-hau-uyen",
+      "tao-nhan",
+      "tao-chan"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将最高属性提升15点"
+  },
+  {
+    "id": "bond-e4ba94e5ad",
+    "nameVi": "五子良将",
+    "nameCn": "五子良将",
+    "memberIds": [
+      "vu-cam",
+      "truong-cap",
+      "tu-hoang",
+      "truong-lieu"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将破甲提升6%"
+  },
+  {
+    "id": "bond-e6b2b3e58c",
+    "nameVi": "河北庭将",
+    "nameCn": "河北庭将",
+    "memberIds": [
+      "nhan-luong",
+      "van-xu",
+      "truong-cap"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将武力提升20点"
+  },
+  {
+    "id": "bond-e5bcafe5bc",
+    "nameVi": "弯弓饮羽",
+    "nameCn": "弯弓饮羽",
+    "memberIds": [
+      "thai-su-tu",
+      "cam-ninh"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将普通攻击伤害提升8%"
+  },
+  {
+    "id": "bond-e5a3abe588",
+    "nameVi": "士别三日",
+    "nameCn": "士别三日",
+    "memberIds": [
+      "lu-mong",
+      "lo-tuc"
+    ],
+    "minMembers": 2,
+    "effect": "战斗第3回合开始时，部队中缘分武将受到主动战法伤害降低12%"
+  },
+  {
+    "id": "bond-e5a4bae5b0",
+    "nameVi": "夺射锦袍",
+    "nameCn": "夺射锦袍",
+    "memberIds": [
+      "tu-hoang",
+      "hua-chu"
+    ],
+    "minMembers": 2,
+    "effect": "部队中缘分武将破甲提升5%"
+  }
+]
