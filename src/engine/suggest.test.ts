@@ -332,6 +332,20 @@ describe('suggestTeamSets — nhánh cắt keepTop', () => {
     expect(total).toBeCloseTo(best, 5)
   })
 
+  it('ghim cờ keptTruncated: kept bị cắt NHƯNG vẫn có bộ disjoint trong kept (B&B thắng, không fallback) → approximate=true', () => {
+    // 11 tướng → C(11,3)=165 candidate. keepTop=40 → kept bị cắt (165>40),
+    // nhưng top-40 vẫn chứa cả tổ hợp từ "rest" nên B&B tìm được 2 đội rời nhau
+    // trong kept (KHÔNG rơi vào fallback). approximate PHẢI =true chỉ vì kept bị cắt.
+    // Test này FAIL nếu bỏ `keptTruncated` khỏi forceApprox (đã kiểm bằng mutation).
+    const data = synData([...stars, ...rest], 40)
+    const res = suggestTeamSets(inv, 2, data, data.config, { timeBudgetMs: 5000 })
+    expect(res.best.teams).toHaveLength(2)
+    expect(noSharedGenerals(res.best.teams)).toBe(true)
+    // leftover = đúng 11-6 = 5 tướng → xác nhận là bộ 2 đội đầy đủ, hợp lệ
+    expect(res.leftover).toHaveLength(5)
+    expect(res.approximate).toBe(true)
+  })
+
   it('CRITICAL 2: top-keepTop không chứa bộ disjoint → KHÔNG throw, trả bộ hợp lệ + approximate', () => {
     // Pool "đối nghịch": 5 tướng sao chồng lấn + chỉ 1 nhóm tướng khác đủ để lập đội 2.
     // keepTop=5 → top-5 combo đều nằm trong 5 tướng sao (không thể có 2 đội rời nhau trong top-5).
