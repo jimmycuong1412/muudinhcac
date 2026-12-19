@@ -209,7 +209,8 @@
 
 **Files:**
 - Create: `scripts/fetch-sgmdtx.mjs` (tải + cache HTML vào `scripts/.cache/`), `scripts/parse-sgmdtx.mjs`
-- Create: `data/tactics.json`, bổ sung chỉ số/chiến pháp tự mang/duyên vào `generals.json`
+- Create: `scripts/extract-images.mjs`, `data/image-map.json`, ảnh vào `public/img/generals/` và `public/img/formations/`
+- Create: `data/tactics.json`, bổ sung chỉ số/chiến pháp tự mang/duyên/**image** vào `generals.json`, **image** vào `formations.json`
 - Test: `scripts/parse-sgmdtx.test.mjs`
 
 **Interfaces:**
@@ -220,7 +221,8 @@
 - [ ] **Step 2:** Chạy — FAIL.
 - [ ] **Step 3:** Viết fetch (giới hạn 1 req/giây, cache), parser, ghép tên. Tên chiến pháp mặc định `needsReview=true`.
 - [ ] **Step 4:** Chạy — PASS; chạy fetch thật (một lần), kiểm tra vài mục.
-- [ ] **Step 5:** Commit: `feat(data): nhập chi tiết tướng và chiến pháp`.
+- [ ] **Step 5 (ảnh):** Viết `extract-images.mjs`: giải nén 22 ảnh từ `C:\Users\jimmy\Downloads\mdt_unpacked\word\media\image*.png`. Theo thứ tự trong document (image17 banner, image5/15/10/3/9/2/12/19 = 8 trận hình, 13 ảnh còn lại = chân dung tướng cốt lõi), **xem từng ảnh để gán** đúng ảnh→tướng và ảnh→trận hình; ghi `data/image-map.json` (image file → generalId/formationId). Chép ảnh vào `public/img/generals/<id>.png` và `public/img/formations/<id>.png`, nén chân dung >400KB về ~256px ngang. Gán trường `image` trong generals.json/formations.json; tướng không ảnh để `image=null`.
+- [ ] **Step 6:** Commit: `feat(data): nhập chi tiết tướng, chiến pháp và ảnh`.
 
 ---
 
@@ -271,9 +273,9 @@
 **Interfaces:**
 - Consumes: Task 12.
 
-- [ ] **Step 1:** Test (jsdom): render danh sách tướng; chọn tab S2 chỉ còn tướng S2; gõ tên không dấu "trieu van" lọc ra Triệu Vân.
+- [ ] **Step 1:** Test (jsdom): render danh sách tướng; chọn tab S2 chỉ còn tướng S2; gõ tên không dấu "trieu van" lọc ra Triệu Vân; tướng có `image` render `<img>`, tướng `image=null` render placeholder chữ cái đầu.
 - [ ] **Step 2:** Chạy — FAIL.
-- [ ] **Step 3:** Viết trang + bộ lọc (phe, binh chủng, tier, vai trò, phẩm chất, "chỉ cái tôi có"), tìm không dấu và theo tên Trung. Trang chi tiết theo mục 10. Hiện nhãn "cần soát"/"vai trò ước đoán".
+- [ ] **Step 3:** Viết trang + bộ lọc (phe, binh chủng, tier, vai trò, phẩm chất, "chỉ cái tôi có"), tìm không dấu và theo tên Trung. Trang chi tiết theo mục 10. Hiện nhãn "cần soát"/"vai trò ước đoán". **Mỗi thẻ và trang chi tiết hiện ảnh chân dung (`general.image`); nếu null thì component `GeneralAvatar` dựng placeholder chữ cái đầu trên nền màu theo phe.** Component ảnh này dùng lại ở ô ghép đội và kết quả gợi ý.
 - [ ] **Step 4:** Chạy — PASS.
 - [ ] **Step 5:** Commit: `feat(ui): trang tướng và chiến pháp`.
 
@@ -377,7 +379,7 @@
 
 - [ ] **Step 1:** Test: so 2 đội hiện điểm từng phần cạnh nhau; đội mẫu thiếu tướng so với kho hiện "thiếu: X".
 - [ ] **Step 2:** Chạy — FAIL.
-- [ ] **Step 3:** Viết các trang + điều hướng + chân trang ghi nguồn + dòng ghi chú "điểm theo meta, không phải sức mạnh thật".
+- [ ] **Step 3:** Viết các trang + điều hướng + chân trang ghi nguồn + dòng ghi chú "điểm theo meta, không phải sức mạnh thật". Trang Đội hình mẫu và phần chọn trận hình hiện **ảnh trận hình** (`formation.image`) khi có.
 - [ ] **Step 4:** Chạy — PASS; `npm run build` sạch.
 - [ ] **Step 5:** Commit: `feat(ui): so sánh, đội mẫu, điều hướng`.
 

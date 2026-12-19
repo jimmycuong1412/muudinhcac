@@ -51,7 +51,7 @@ Người dùng: thành viên một liên minh, chủ yếu xem trên điện tho
 
 | Nguồn | Dùng cho | Ghi chú |
 |---|---|---|
-| **File meta** `Meta List Game Mưu Định Thiên Hạ.docx` (của liên minh) | **Nguồn chính:** tier list theo vai trò, 11 đội hình mẫu, tướng cốt lõi (phe, binh chủng, vai trò), 8 trận hình và hiệu ứng, các nhận định meta S1 | Tên tiếng Việt trong file là **tên chuẩn** |
+| **File meta** `Meta List Game Mưu Định Thiên Hạ.docx` (của liên minh) | **Nguồn chính:** tier list theo vai trò, 11 đội hình mẫu, tướng cốt lõi (phe, binh chủng, vai trò), 8 trận hình và hiệu ứng, các nhận định meta S1, **và 22 ảnh nhúng** (chân dung tướng + ảnh trận hình) | Tên tiếng Việt trong file là **tên chuẩn** |
 | [sgmdtx.com](https://www.sgmdtx.com/) | Chi tiết tướng (chỉ số + hệ số tăng, chiến pháp tự mang, duyên phận, nhãn mùa) và chiến pháp (loại, tỉ lệ phát động, đặc tính, **binh chủng phù hợp**, hiệu ứng sơ/mãn cấp) | Nguồn phụ chính. ~150 tướng, ~190 chiến pháp. Trang HTML, mỗi mục một trang |
 | [sanmou-wiki](https://sanmou-wiki.vercel.app/) | Đối chiếu khi sgmdtx thiếu (có phẩm chất chiến pháp) | 114 tướng, 133 chiến pháp |
 
@@ -65,8 +65,9 @@ Những gì đã thấy trong tier list của file meta (bảng 4 cột: Tier ×
 3. **Ghép tên Trung → Việt:** script chuyển Hán-Việt tự động (张辽 → Trương Liêu, 雾笼山河 → Vụ Lung Sơn Hà), cộng một bảng sửa tay `names-override.json`. Tên tướng trong file meta luôn ưu tiên. Mục nào không chắc thì đánh dấu `needsReview`. Tên chiến pháp trong bản VN có thể không phải Hán-Việt thuần, nên **mọi tên chiến pháp mặc định là `needsReview`** cho tới khi có người trong liên minh đối chiếu với game. Web có ô tìm theo cả tên Trung để vẫn tìm được khi tên Việt chưa khớp.
 4. **Dịch mô tả hiệu ứng** (~190 chiến pháp × 2 cấp): Claude dịch trong bước làm dữ liệu, giữ nguyên mọi con số và %. Không cần API trả phí. Một script so số trong bản gốc với bản dịch và báo lỗi nếu lệch.
 5. **Mùa:** lấy theo nhãn S1/S2 của sgmdtx. Mọi tướng có tên trong file meta được coi là có ở S1. Liên minh sửa trường `season` trong JSON nếu thứ tự mùa của bản VN khác bản Trung.
-6. **File docx chỉ nhập một lần.** Sau lần nhập đầu, các file JSON là nguồn chuẩn. Muốn cập nhật meta thì sửa JSON, không chạy lại script nhập docx (để không ghi đè các chỗ đã sửa tay).
-7. Ghi nguồn (sgmdtx, sanmou-wiki, file meta liên minh) ở chân trang.
+6. **Ảnh nhúng:** script trích 22 ảnh từ `word/media/image*.png` vào `public/img/generals/` (chân dung tướng) và `public/img/formations/` (ảnh trận hình), đặt tên theo id. Theo thứ tự trong document, 9 ảnh đầu là 1 banner + 8 trận hình, 13 ảnh sau là chân dung tướng cốt lõi; implementer **xem từng ảnh để gán đúng** ảnh→tướng/trận hình (không gán mò), ghi bản đồ gán vào `data/image-map.json`. Ảnh lớn (>400 KB) được nén lại về bề ngang ~256px cho chân dung. Ảnh chỉ phủ các tướng cốt lõi, **không phủ hết tier list** → tướng không có ảnh dùng placeholder (xem §10).
+7. **File docx chỉ nhập một lần.** Sau lần nhập đầu, các file JSON là nguồn chuẩn. Muốn cập nhật meta thì sửa JSON, không chạy lại script nhập docx (để không ghi đè các chỗ đã sửa tay).
+8. Ghi nguồn (sgmdtx, sanmou-wiki, file meta liên minh) ở chân trang.
 
 ## 5. Mô hình dữ liệu game
 
@@ -85,6 +86,7 @@ Dữ liệu game là file JSON tĩnh trong `team-builder/data/`, đóng gói cù
 - `roleSource`: "meta" (lấy từ cột của tier list) | "suy ra" | "sửa tay"
   - Tướng không có trong tier list thì script **suy vai trò từ chiến pháp tự mang**: đặc tính Trị Liệu → Support; Phòng Ngự hoặc khiêu khích → Tank; còn lại → DPS. Những tướng này có `roleSource = "suy ra"` và `needsReview = true`. Trang chi tiết tướng ghi "vai trò ước đoán".
 - `note`: ghi chú vai trò từ file meta (nếu có)
+- `image`: đường dẫn ảnh chân dung (ví dụ `img/generals/gia-cat-luong.png`) hoặc null nếu chưa có ảnh
 - `needsReview`: boolean
 
 **tactics.json** — mỗi chiến pháp:
@@ -101,7 +103,7 @@ Dữ liệu game là file JSON tĩnh trong `team-builder/data/`, đóng gói cù
 
 **bonds.json**: `id`, `nameVi`, `memberIds`, `minMembers` (mặc định 2, theo file meta), `effect`.
 
-**formations.json**: 8 trận hình trong file meta. Mỗi trận có `frontSlots`, `backSlots`, tỉ lệ bị chọn làm mục tiêu của từng vị trí, buff hàng trước/sau, và `unlock` (mặc định / Điện Quân Vương 7 / 9). Riêng Hình Nhất Trận: 3 hàng trước.
+**formations.json**: 8 trận hình trong file meta. Mỗi trận có `frontSlots`, `backSlots`, tỉ lệ bị chọn làm mục tiêu của từng vị trí, buff hàng trước/sau, `unlock` (chuỗi rỗng/"mặc định" = không cần mở khoá; hoặc "Điện Quân Vương 7"/"9"), và `image` (ảnh minh hoạ trận hình). Riêng Hình Nhất Trận: 3 hàng trước.
 
 **lineups.json**: 11 đội hình mẫu trong file meta. Mỗi đội có `name`, `tier`, `generalIds`, `alternates` (các tướng thay thế, ví dụ "Hoàng Cái/Chu Thái"), `note`. File meta **chỉ ghi tên tướng**, không ghi chiến pháp, trận hình hay binh chủng. Vì vậy khi mở một đội mẫu trong trang Ghép đội, web điền 3 tướng kèm chiến pháp tự mang, còn các ô chiến pháp lắp thêm để trống. Trường tuỳ chọn `loadout` (trận hình, binh chủng, chiến pháp) để dành cho sau này, khi liên minh muốn ghi đầy đủ.
 
@@ -231,7 +233,7 @@ Web tiếng Việt, ưu tiên màn hình điện thoại. Thanh trên cùng có 
 **Chọn mùa:** hai chế độ **Mùa 1** và **Mùa 2**. Chế độ Mùa 2 gồm cả tướng và chiến pháp của S1, vì mùa sau vẫn dùng nội dung mùa trước. Chế độ đang chọn áp dụng cho ghép đội, chấm điểm và gợi ý.
 
 Các trang:
-1. **Tướng** — có tab **S1 / S2 / Tất cả** để xem riêng tướng ra ở từng mùa. Bộ lọc: phe, binh chủng, tier, vai trò, phẩm chất, "chỉ cái tôi có". Ô tìm tên không dấu, tìm được cả tên Trung. Trang chi tiết: chỉ số, chiến pháp tự mang, duyên phận, tier/vai trò, ghi chú meta, các đội mẫu có tướng này.
+1. **Tướng** — có tab **S1 / S2 / Tất cả** để xem riêng tướng ra ở từng mùa. Bộ lọc: phe, binh chủng, tier, vai trò, phẩm chất, "chỉ cái tôi có". Ô tìm tên không dấu, tìm được cả tên Trung. **Mỗi thẻ tướng hiện ảnh chân dung**; tướng chưa có ảnh hiện placeholder (chữ cái đầu tên trên nền màu theo phe). Trang chi tiết: ảnh lớn, chỉ số, chiến pháp tự mang, duyên phận, tier/vai trò, ghi chú meta, các đội mẫu có tướng này. Ảnh lắp ở khắp nơi hiện tướng (thẻ, ô ghép đội, kết quả gợi ý).
 2. **Chiến pháp** — có tab **S1 / S2 / Tất cả**. Lọc theo loại, đặc tính, binh chủng, "chỉ cái tôi có". Trang chi tiết: tỉ lệ phát động, hiệu ứng sơ/mãn cấp, binh chủng phù hợp.
 3. **Ghép đội** — chọn trận hình → đặt 3 tướng vào ô trước/sau → chọn binh chủng đội → lắp 2 chiến pháp cho mỗi tướng. Ô chọn chiến pháp mặc định chỉ hiện các chiến pháp hợp binh chủng đội và có trong kho (bỏ được bộ lọc). Điểm và cảnh báo cập nhật ngay khi đổi. Có nút "Chép link chia sẻ" và "Lưu vào bộ đội hình".
 4. **Bộ đội hình** — chọn số đội 1–5. Có hai cách điền: bấm **"Gợi ý từ kho"** (mục 9), hoặc tự ghép từng đội. Hiện điểm từng đội, tổng điểm, lỗi trùng tướng hoặc chiến pháp giữa các đội, và tướng còn dư. Khoá được từng đội trước khi gợi ý lại. Lưu được nhiều bộ, ví dụ "Bộ khai hoang", "Bộ PK".
@@ -298,6 +300,6 @@ Nguồn dữ liệu: chọn **file meta làm nguồn chính và sgmdtx làm ngu�
 - Thiết kế hình ảnh, màu, bố cục cụ thể (miễn là dùng tốt trên điện thoại).
 - Cách mã hoá link chia sẻ (miễn là link không quá dài để dán vào Zalo).
 - Cách tách HTML của sgmdtx, cấu trúc cache.
-- Có tải ảnh chân dung tướng hay không. Nếu có, chỉ dùng ảnh nhỏ, ghi nguồn, và đặt trong Pages (không gọi thẳng ảnh từ trang nguồn).
+- Cách dựng placeholder cho tướng chưa có ảnh (chữ cái đầu trên nền màu theo phe), kích thước ảnh hiển thị ở thẻ và trang chi tiết.
 - Chi tiết thuật toán gợi ý nhiều đội, miễn là đạt các test ở mục 11 và chạy trong giới hạn thời gian.
 - Cách đồng bộ kho giữa máy và server (lưu ngay khi đổi hay có nút "Lưu"), miễn là không mất dữ liệu khi mạng chập chờn.
