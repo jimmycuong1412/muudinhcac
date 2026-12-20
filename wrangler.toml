@@ -8,4 +8,4 @@ pages_build_output_dir = "./dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "team-builder"
-database_id = "<your-d1-database-id>"
+database_id = "02288fda-f8ff-46bf-8a76-2149806eac3e"
