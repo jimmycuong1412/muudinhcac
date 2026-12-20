@@ -8,8 +8,9 @@ import { GeneralDetail, findGeneral } from './ui/pages/GeneralDetail'
 import { Tactics } from './ui/pages/Tactics'
 import { TacticDetail, findTactic } from './ui/pages/TacticDetail'
 import { Builder, teamFromHash, emptyTeam } from './ui/pages/Builder'
+import { TeamSet } from './ui/pages/TeamSet'
 
-type Tab = 'generals' | 'tactics' | 'builder'
+type Tab = 'generals' | 'tactics' | 'builder' | 'teamset'
 
 /**
  * Điều hướng bằng state cục bộ. Link chia sẻ nằm ở phần `#` của URL (spec §10):
@@ -79,6 +80,12 @@ export default function App() {
           >
             Ghép đội
           </button>
+          <button
+            aria-current={tab === 'teamset' ? 'page' : undefined}
+            onClick={() => setTab('teamset')}
+          >
+            Bộ đội
+          </button>
         </nav>
       </header>
 
@@ -114,6 +121,20 @@ export default function App() {
             const cur = store.get().teamSet
             store.setTeamSet({ teams: [...cur.teams, t] })
             store.setCurrentTeam(t)
+          }}
+        />
+      )}
+
+      {tab === 'teamset' && (
+        <TeamSet
+          data={gameData}
+          seasonMode={seasonMode}
+          inventory={inventory}
+          inventoryTactics={inventoryTactics}
+          onOpenInBuilder={(t) => {
+            // Chuyển đội gợi ý sang Ghép đội: App giữ `team` nên sống qua đổi tab.
+            setTeam(t)
+            setTab('builder')
           }}
         />
       )}

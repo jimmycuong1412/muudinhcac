@@ -118,6 +118,26 @@ button:hover { border-color: var(--muted); }
 
 .tb-tactics { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
 .tb-self-tactic { font-size: 12px; color: var(--muted); }
+
+/* --- Trang Bộ đội hình (Task 18) --- */
+.tb-teamset-controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.tb-teamset-controls label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.tb-teamset-controls select {
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 8px; font-size: 13px;
+}
+.tb-teamset-teams { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.tb-team-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+.tb-team-locked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.tb-team-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.tb-team-actions { display: flex; gap: 6px; }
+.tb-team-actions button { font-size: 12px; padding: 4px 8px; }
+.tb-team-generals { display: flex; gap: 10px; flex-wrap: wrap; }
+.tb-team-general { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 60px; }
+.tb-team-general-name { font-size: 11px; text-align: center; color: var(--muted); }
+.tb-leftover-list { display: flex; gap: 10px; flex-wrap: wrap; }
+.tb-leftover-general { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 52px; font-size: 11px; color: var(--muted); text-align: center; }
+.tb-teamset-footnote { margin-top: 14px; }
 .tb-tactic-slot { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); }
 
 .tb-score { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; margin-top: 12px; }
