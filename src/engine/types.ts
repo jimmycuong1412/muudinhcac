@@ -74,6 +74,8 @@ export interface Formation {
   frontBuff: string
   backBuff: string
   unlock: string
+  /** Ảnh minh hoạ trận hình (ví dụ `img/formations/hinh-nhat.png`), hoặc null nếu chưa có. */
+  image?: string | null
 }
 
 export interface Lineup {
