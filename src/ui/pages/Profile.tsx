@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { General, Tactic } from '../../engine/types'
 import { generals as allGenerals, tactics as allTactics } from '../data'
 import { GeneralAvatar } from '../components/GeneralAvatar'
@@ -26,6 +26,10 @@ function formatRemaining(ms: number): string {
   return `Thử lại sau ${totalSec} giây`
 }
 
+function isUnauthorized(err: unknown): boolean {
+  return err instanceof api.ApiError && err.status === 401
+}
+
 export interface ProfileProps {
   store?: Store
   generals?: General[]
@@ -36,27 +40,21 @@ type Mode = 'login' | 'create'
 
 export function Profile({ store = sharedStore, generals = allGenerals, tactics = allTactics }: ProfileProps) {
   const [profile, setProfileState] = useState(() => store.get().profile)
-  const [missing, setMissing] = useState<string[]>(() => store.get().inventory)
-  const [missingTactics, setMissingTactics] = useState<string[]>([])
 
-  // Đồng bộ state cục bộ ↔ store.
-  useEffect(() => store.subscribe((s) => {
-    setProfileState(s.profile)
-    setMissing(s.inventory)
-  }), [store])
+  // Đồng bộ profile cục bộ ↔ store.
+  useEffect(() => store.subscribe((s) => setProfileState(s.profile)), [store])
 
   const loggedIn = profile != null
 
-  // Khi đã có token mà chưa có profile trong store → tự nạp /api/me.
+  // Khi đã có token mà chưa có profile trong store → tự nạp tên từ /api/me.
+  // (Kho do InventoryScreen tự nạp qua getInventory khi đã đăng nhập.)
   useEffect(() => {
     if (loggedIn) return
     if (!api.getToken()) return
     let alive = true
-    api.getMe().then((me) => {
-      if (!alive) return
+    Promise.resolve(api.getMe()).then((me) => {
+      if (!alive || !me) return
       store.setProfile({ id: me.name, name: me.name })
-      store.setInventory(me.inventory.generals)
-      setMissingTactics(me.inventory.tactics)
     }).catch(() => {
       /* token hỏng/hết hạn — bỏ qua, giữ màn đăng nhập */
     })
@@ -64,17 +62,7 @@ export function Profile({ store = sharedStore, generals = allGenerals, tactics =
   }, [loggedIn, store])
 
   if (loggedIn) {
-    return (
-      <InventoryScreen
-        store={store}
-        name={profile!.name}
-        generals={generals}
-        tactics={tactics}
-        missing={missing}
-        missingTactics={missingTactics}
-        setMissingTactics={setMissingTactics}
-      />
-    )
+    return <InventoryScreen store={store} name={profile!.name} generals={generals} tactics={tactics} />
   }
 
   return <AuthScreen store={store} />
@@ -94,14 +82,10 @@ function AuthScreen({ store }: { store: Store }) {
     setLockedMsg(null)
   }
 
-  async function afterAuth(name: string) {
-    store.setProfile({ id: name, name })
-    try {
-      const inv = await api.getInventory()
-      store.setInventory(inv.generals)
-    } catch {
-      store.setInventory([])
-    }
+  // Đăng nhập/tạo xong: set profile. Kho sẽ do InventoryScreen tự nạp (getInventory)
+  // để có một đường nạp duy nhất, đúng + đủ (cả generals LẪN tactics).
+  function afterAuth(authName: string) {
+    store.setProfile({ id: authName, name: authName })
   }
 
   async function onCreate(e: React.FormEvent) {
@@ -113,7 +97,7 @@ function AuthScreen({ store }: { store: Store }) {
     setBusy(true)
     try {
       const r = await api.createProfile({ name: name.trim(), pin })
-      await afterAuth(r.name)
+      afterAuth(r.name)
     } catch (err) {
       setError(err instanceof api.ApiError ? err.message : 'Không tạo được profile')
     } finally {
@@ -129,7 +113,7 @@ function AuthScreen({ store }: { store: Store }) {
     setBusy(true)
     try {
       const r = await api.login({ name: name.trim(), pin })
-      await afterAuth(r.name)
+      afterAuth(r.name)
     } catch (err) {
       if (err instanceof api.ApiError && err.status === 429 && err.locked) {
         setLockedMsg(formatRemaining(err.remainingMs ?? 0))
@@ -222,54 +206,110 @@ interface InventoryScreenProps {
   name: string
   generals: General[]
   tactics: Tactic[]
-  missing: string[]
-  missingTactics: string[]
-  setMissingTactics: (ids: string[]) => void
 }
 
-function InventoryScreen({
-  store,
-  name,
-  generals,
-  tactics,
-  missing,
-  missingTactics,
-  setMissingTactics,
-}: InventoryScreenProps) {
+type LoadState = 'loading' | 'ready' | 'error'
+
+function InventoryScreen({ store, name, generals, tactics }: InventoryScreenProps) {
   const [changingPin, setChangingPin] = useState(false)
+  const [missing, setMissing] = useState<string[]>(() => store.get().inventory)
+  const [missingTactics, setMissingTactics] = useState<string[]>(() => store.get().inventoryTactics)
+  const [loadState, setLoadState] = useState<LoadState>('loading')
+  const [saveError, setSaveError] = useState<string | null>(null)
+
+  // Hàng đợi PUT tuần tự: tránh race khi toggle nhanh (PUT sau không vượt PUT trước).
+  const chainRef = useRef<Promise<unknown>>(Promise.resolve())
+
+  // Nạp kho từ máy chủ (nguồn sự thật). Lỗi → loadState='error', CHẶN chỉnh sửa,
+  // KHÔNG mặc định "sở hữu tất cả" (tránh toggle kế tiếp ghi đè server — I2).
+  useEffect(() => {
+    let alive = true
+    setLoadState('loading')
+    api.getInventory()
+      .then((inv) => {
+        if (!alive) return
+        setMissing(inv.generals)
+        setMissingTactics(inv.tactics)
+        store.setInventory(inv.generals)
+        store.setInventoryTactics(inv.tactics)
+        setLoadState('ready')
+      })
+      .catch((err) => {
+        if (!alive) return
+        if (isUnauthorized(err)) {
+          // Hết phiên: đưa về màn đăng nhập.
+          clearSession()
+          return
+        }
+        setLoadState('error')
+      })
+    return () => { alive = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [store])
+
+  function clearSession() {
+    store.setProfile(null)
+    store.setInventory([])
+    store.setInventoryTactics([])
+  }
+
   const missingSet = useMemo(() => new Set(missing), [missing])
   const missingTacticSet = useMemo(() => new Set(missingTactics), [missingTactics])
+  const editable = loadState === 'ready'
 
-  /** Lưu kho (chiều THIẾU) lên máy chủ; giữ store đồng bộ. */
-  async function save(nextMissing: string[], nextMissingTactics: string[]) {
-    store.setInventory(nextMissing)
+  /**
+   * Lưu kho (chiều THIẾU) lên máy chủ. Luôn gửi CẢ generals LẪN tactics để không
+   * bao giờ ghi đè nhầm bên kia (I1). PUT xếp hàng tuần tự (I3). Lỗi → "chưa lưu
+   * được"; 401 → clear phiên về đăng nhập.
+   */
+  function save(nextMissing: string[], nextMissingTactics: string[]) {
+    // Cập nhật lạc quan state cục bộ + store.
+    setMissing(nextMissing)
     setMissingTactics(nextMissingTactics)
-    try {
-      await api.putInventory(nextMissing, nextMissingTactics)
-    } catch {
-      /* lỗi mạng — trạng thái cục bộ vẫn giữ; UI có thể thử lại lần sau */
-    }
+    store.setInventory(nextMissing)
+    store.setInventoryTactics(nextMissingTactics)
+    setSaveError(null)
+
+    chainRef.current = chainRef.current
+      .catch(() => {})
+      .then(() => api.putInventory(nextMissing, nextMissingTactics))
+      .then(() => {
+        setSaveError(null)
+      })
+      .catch((err) => {
+        if (isUnauthorized(err)) {
+          clearSession()
+          return
+        }
+        setSaveError('Chưa lưu được — kiểm tra kết nối rồi thử lại.')
+      })
   }
 
   // Checkbox CHECKED = SỞ HỮU (= không nằm trong danh sách THIẾU). Mặc định chọn hết.
   function toggleGeneral(id: string, owned: boolean) {
+    if (!editable) return
     const next = new Set(missing)
     if (owned) next.delete(id)   // đang có → vẫn có
     else next.add(id)            // bỏ chọn → THIẾU
-    void save([...next], missingTactics)
+    save([...next], missingTactics)
   }
   function toggleTactic(id: string, owned: boolean) {
+    if (!editable) return
     const next = new Set(missingTactics)
     if (owned) next.delete(id)
     else next.add(id)
-    void save(missing, [...next])
+    save(missing, [...next])
   }
 
   async function onLogout() {
-    await api.logout()
-    store.setProfile(null)
-    store.setInventory([])
-    setMissingTactics([])
+    // logout best-effort; DÙ máy chủ lỗi vẫn LUÔN xoá phiên cục bộ (I3).
+    try {
+      await api.logout()
+    } catch {
+      /* mạng lỗi — token cục bộ đã được client xoá trong finally của logout() */
+    } finally {
+      clearSession()
+    }
   }
 
   return (
@@ -284,6 +324,13 @@ function InventoryScreen({
 
       {changingPin && <ChangePinForm onDone={() => setChangingPin(false)} />}
 
+      {loadState === 'error' && (
+        <p role="alert" className="tb-error">
+          Không tải được kho. Tải lại trang để thử lại — tạm khoá chỉnh sửa để tránh ghi đè dữ liệu.
+        </p>
+      )}
+      {saveError && <p role="alert" className="tb-error">{saveError}</p>}
+
       <p className="tb-hint">Mặc định chọn hết — bỏ chọn những cái bạn KHÔNG có.</p>
 
       <h3>Tướng</h3>
@@ -296,6 +343,7 @@ function InventoryScreen({
                 <input
                   type="checkbox"
                   checked={owned}
+                  disabled={!editable}
                   onChange={(e) => toggleGeneral(g.id, e.target.checked)}
                 />
                 <GeneralAvatar general={g} size={40} />
@@ -316,6 +364,7 @@ function InventoryScreen({
                 <input
                   type="checkbox"
                   checked={owned}
+                  disabled={!editable}
                   onChange={(e) => toggleTactic(t.id, e.target.checked)}
                 />
                 <span className="tb-inv-name">{t.nameVi}</span>

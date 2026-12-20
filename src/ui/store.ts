@@ -13,8 +13,10 @@ export interface Profile {
 export interface UiState {
   seasonMode: SeasonMode
   profile: Profile | null
-  /** Id tướng/chiến pháp profile KHÔNG có (spec §8: mặc định chọn hết, người dùng bỏ cái thiếu). */
+  /** Id tướng profile KHÔNG có (spec §8: mặc định chọn hết, người dùng bỏ cái thiếu). */
   inventory: string[]
+  /** Id chiến pháp profile KHÔNG có (chiều THIẾU, song song với `inventory`). */
+  inventoryTactics: string[]
   currentTeam: Team | null
   teamSet: TeamSet
 }
@@ -23,6 +25,7 @@ export const initialState: UiState = {
   seasonMode: 1,
   profile: null,
   inventory: [],
+  inventoryTactics: [],
   currentTeam: null,
   teamSet: { teams: [] },
 }
@@ -77,6 +80,7 @@ export interface Store {
   setSeasonMode(m: SeasonMode): void
   setProfile(p: Profile | null): void
   setInventory(missingIds: string[]): void
+  setInventoryTactics(missingIds: string[]): void
   setCurrentTeam(t: Team | null): void
   setTeamSet(ts: TeamSet): void
 }
@@ -96,6 +100,7 @@ export function createStore(init: Partial<UiState> = {}): Store {
     setSeasonMode: (seasonMode) => set({ seasonMode }),
     setProfile: (profile) => set({ profile }),
     setInventory: (inventory) => set({ inventory: [...inventory] }),
+    setInventoryTactics: (inventoryTactics) => set({ inventoryTactics: [...inventoryTactics] }),
     setCurrentTeam: (currentTeam) => set({ currentTeam }),
     setTeamSet: (teamSet) => set({ teamSet }),
   }

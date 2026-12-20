@@ -93,18 +93,15 @@ describe('Profile page', () => {
   it('(2) màn kho mặc định chọn hết; bỏ 1 tướng thì putInventory nhận đúng id đó trong danh sách THIẾU', async () => {
     const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo' }, inventory: [] })
     vi.mocked(api.getToken).mockReturnValue('tok')
-    vi.mocked(api.getMe).mockResolvedValue({
-      name: 'Tào Tháo',
-      inventory: { generals: [], tactics: [] },
-      teamSets: [],
-    })
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
     vi.mocked(api.putInventory).mockResolvedValue({ generals: ['quan-vu'], tactics: [] })
 
     render(<Profile store={store} generals={generals} tactics={[]} />)
 
-    // Chờ màn kho hiện.
+    // Chờ màn kho hiện + nạp kho xong (checkbox bật = owned).
     const row = await screen.findByTestId('inv-general-quan-vu')
     const checkbox = within(row).getByRole('checkbox') as HTMLInputElement
+    await waitFor(() => expect(checkbox.disabled).toBe(false))
     // Mặc định chọn hết = owned = checked.
     expect(checkbox.checked).toBe(true)
 
@@ -136,5 +133,108 @@ describe('Profile page', () => {
 
     // Hiện thời gian còn lại (5 phút).
     expect(await findByText(/5 phút|thử lại sau/i)).toBeInTheDocument()
+  })
+
+  it('(M1) nạp kho ban đầu có quan-vu THIẾU → ô quan-vu bỏ tích; PUT đúng danh sách thiếu', async () => {
+    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo' } })
+    vi.mocked(api.getToken).mockReturnValue('tok')
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: ['quan-vu'], tactics: [] })
+    vi.mocked(api.putInventory).mockResolvedValue({ generals: ['quan-vu', 'trieu-van'], tactics: [] })
+
+    render(<Profile store={store} generals={generals} tactics={[]} />)
+
+    // Nạp server: quan-vu THIẾU → KHÔNG tích; trieu-van có → tích.
+    const quanVu = await screen.findByTestId('inv-general-quan-vu')
+    await waitFor(() => {
+      expect((within(quanVu).getByRole('checkbox') as HTMLInputElement).checked).toBe(false)
+    })
+    const trieuVan = screen.getByTestId('inv-general-trieu-van')
+    expect((within(trieuVan).getByRole('checkbox') as HTMLInputElement).checked).toBe(true)
+
+    // Bỏ tích trieu-van → danh sách THIẾU = cả hai, gửi CHÍNH XÁC (không nuốt quan-vu).
+    fireEvent.click(within(trieuVan).getByRole('checkbox'))
+    await waitFor(() => {
+      expect(api.putInventory).toHaveBeenCalled()
+    })
+    const [missingGenerals, missingTactics] = vi.mocked(api.putInventory).mock.calls.at(-1)!
+    expect([...missingGenerals].sort()).toEqual(['quan-vu', 'trieu-van'])
+    expect(missingTactics ?? []).toEqual([])
+  })
+
+  it('(I1) tactic THIẾU từ server được giữ; toggle general KHÔNG ghi đè tactics', async () => {
+    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo' } })
+    const tactics = [{ id: 'hoa-công', nameVi: 'Hoả Công' }] as unknown as Parameters<typeof Profile>[0]['tactics']
+    vi.mocked(api.getToken).mockReturnValue('tok')
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: ['hoa-công'] })
+    vi.mocked(api.putInventory).mockResolvedValue({ generals: ['quan-vu'], tactics: ['hoa-công'] })
+
+    render(<Profile store={store} generals={generals} tactics={tactics} />)
+
+    // Chờ nạp xong: tactic THIẾU không tích.
+    const tacticRow = await screen.findByTestId('inv-tactic-hoa-công')
+    await waitFor(() => {
+      expect((within(tacticRow).getByRole('checkbox') as HTMLInputElement).checked).toBe(false)
+    })
+
+    // Toggle 1 general → PUT phải GIỮ tactic THIẾU, không gửi [].
+    fireEvent.click(within(screen.getByTestId('inv-general-quan-vu')).getByRole('checkbox'))
+    await waitFor(() => {
+      expect(api.putInventory).toHaveBeenCalled()
+    })
+    const [, missingTactics] = vi.mocked(api.putInventory).mock.calls.at(-1)!
+    expect(missingTactics).toEqual(['hoa-công'])
+  })
+
+  it('(I2) getInventory lỗi → báo lỗi + CHẶN chỉnh sửa, KHÔNG mặc định rỗng', async () => {
+    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo' } })
+    vi.mocked(api.getToken).mockReturnValue('tok')
+    vi.mocked(api.getInventory).mockRejectedValue(new ApiError('Lỗi mạng', 500))
+
+    render(<Profile store={store} generals={generals} tactics={[]} />)
+
+    // Hiện lỗi tải kho.
+    expect(await screen.findByText(/không tải được kho|thử lại/i)).toBeInTheDocument()
+    // Checkbox bị vô hiệu hoá → không cho chỉnh (tránh PUT đè server).
+    const quanVu = screen.getByTestId('inv-general-quan-vu')
+    expect((within(quanVu).getByRole('checkbox') as HTMLInputElement).disabled).toBe(true)
+    // Dù có click cũng KHÔNG gọi putInventory.
+    fireEvent.click(within(quanVu).getByRole('checkbox'))
+    expect(api.putInventory).not.toHaveBeenCalled()
+  })
+
+  it('(I3) save lỗi → hiện "chưa lưu được"; logout lỗi vẫn clear phiên về màn đăng nhập', async () => {
+    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo' } })
+    vi.mocked(api.getToken).mockReturnValue('tok')
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
+    vi.mocked(api.putInventory).mockRejectedValue(new ApiError('Lỗi mạng', 500))
+    vi.mocked(api.logout).mockRejectedValue(new ApiError('Lỗi mạng', 500))
+
+    render(<Profile store={store} generals={generals} tactics={[]} />)
+
+    const quanVu = await screen.findByTestId('inv-general-quan-vu')
+    fireEvent.click(within(quanVu).getByRole('checkbox'))
+    // Báo chưa lưu được.
+    expect(await screen.findByText(/chưa lưu được/i)).toBeInTheDocument()
+
+    // Logout lỗi mạng → vẫn về màn đăng nhập (clear local state).
+    fireEvent.click(screen.getByRole('button', { name: /đăng xuất/i }))
+    await waitFor(() => {
+      expect(store.get().profile).toBeNull()
+    })
+  })
+
+  it('(I3b) save 401 (hết phiên) → clear session, quay về màn đăng nhập', async () => {
+    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo' } })
+    vi.mocked(api.getToken).mockReturnValue('tok')
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
+    vi.mocked(api.putInventory).mockRejectedValue(new ApiError('Hết phiên', 401))
+
+    render(<Profile store={store} generals={generals} tactics={[]} />)
+
+    const quanVu = await screen.findByTestId('inv-general-quan-vu')
+    fireEvent.click(within(quanVu).getByRole('checkbox'))
+    await waitFor(() => {
+      expect(store.get().profile).toBeNull()
+    })
   })
 })
