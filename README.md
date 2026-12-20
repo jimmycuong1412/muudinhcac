@@ -109,18 +109,19 @@ lại đơn giản và trung thực nhất là **xoá profile** để người d
 đội đã lưu sẽ mất — họ dựng lại từ đầu).
 
 `name_key` là tên đã chuẩn hoá: **chữ thường, bỏ dấu, `đ`→`d`** (ví dụ tên hiển thị
-`JimmyĐ` → `name_key` = `jimmyd`). Dùng đúng dạng đó trong câu lệnh.
+`JimmyĐ` → `name_key` = `jimmyd`). Trong các câu lệnh dưới, **thay `jimmyd` bằng `name_key`
+thật của người dùng** (chuẩn hoá tên hiển thị của họ theo đúng quy tắc trên).
 
 **Xoá profile (khuyến nghị):** `ON DELETE CASCADE` sẽ xoá luôn mọi phiên của profile.
 ```bash
 npx wrangler d1 execute team-builder --remote \
-  --command "DELETE FROM profiles WHERE name_key = 'jimmyc';"
+  --command "DELETE FROM profiles WHERE name_key = 'jimmyd';"
 ```
 
 **Chỉ gỡ khoá 15-phút** (profile vẫn còn, dùng khi người dùng bị khoá chứ không quên mã):
 ```bash
 npx wrangler d1 execute team-builder --remote \
-  --command "UPDATE profiles SET failed_count = 0, locked_until = NULL WHERE name_key = 'jimmyc';"
+  --command "UPDATE profiles SET failed_count = 0, locked_until = NULL WHERE name_key = 'jimmyd';"
 ```
 
 > Không có cách đặt một passkey "đã biết" bằng SQL thuần, vì `pin_hash`/`pin_salt` là
