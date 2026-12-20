@@ -105,3 +105,23 @@ export async function deleteSession(db: D1Database, tokenHash: string): Promise<
 export async function deleteSessionByToken(db: D1Database, token: string): Promise<void> {
   await deleteSession(db, await hashToken(token));
 }
+
+/**
+ * Thu hồi MỌI phiên của một profile TRỪ phiên đang giữ `keepTokenHash` (I2).
+ * Dùng khi đổi passkey: token cũ (có thể đã lộ) phải chết ngay, nhưng phiên hiện
+ * tại được giữ để người dùng không bị đá ra. Truyền keepTokenHash = null để xoá hết.
+ */
+export async function revokeOtherSessions(
+  db: D1Database,
+  profileId: string,
+  keepTokenHash: string | null,
+): Promise<void> {
+  if (keepTokenHash == null) {
+    await db.prepare('DELETE FROM sessions WHERE profile_id = ?1').bind(profileId).run();
+    return;
+  }
+  await db
+    .prepare('DELETE FROM sessions WHERE profile_id = ?1 AND token_hash != ?2')
+    .bind(profileId, keepTokenHash)
+    .run();
+}

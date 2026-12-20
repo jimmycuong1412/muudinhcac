@@ -330,6 +330,40 @@ describe('đổi passkey', () => {
     const res = await call(pinHandler, jsonReq('http://x/api/me/pin', 'POST', { oldPin: '1234', newPin: '12' }, token));
     expect(res.status).toBe(400);
   });
+
+  it('I1: sai oldPin 5 lần → bị khoá (429), không còn là pin-oracle vô hạn', async () => {
+    const token = await createProfile('OracleGuard', '1234');
+    for (let i = 0; i < 4; i++) {
+      const r = await call(pinHandler, jsonReq('http://x/api/me/pin', 'POST', { oldPin: '0000', newPin: '5678' }, token));
+      expect(r.status).toBe(401); // 4 lần đầu: sai pin
+    }
+    // Lần thứ 5 sai → đạt ngưỡng khoá → 429.
+    const fifth = await call(pinHandler, jsonReq('http://x/api/me/pin', 'POST', { oldPin: '0000', newPin: '5678' }, token));
+    expect(fifth.status).toBe(429);
+    // Khi đã khoá, kể cả oldPin ĐÚNG cũng bị chặn (isLocked trước verifyPin).
+    const whileLocked = await call(pinHandler, jsonReq('http://x/api/me/pin', 'POST', { oldPin: '1234', newPin: '5678' }, token));
+    expect(whileLocked.status).toBe(429);
+    const data = (await whileLocked.json()) as { locked: boolean };
+    expect(data.locked).toBe(true);
+  });
+
+  it('I2: đổi pin thành công → phiên KHÁC bị thu hồi, phiên hiện tại vẫn sống', async () => {
+    await createProfile('MultiSession', '1234');
+    // Hai phiên độc lập của cùng profile (hai lần login).
+    const s1 = ((await (await call(loginHandler, jsonReq('http://x/api/login', 'POST', { name: 'MultiSession', pin: '1234' }))).json()) as { token: string }).token;
+    const s2 = ((await (await call(loginHandler, jsonReq('http://x/api/login', 'POST', { name: 'MultiSession', pin: '1234' }))).json()) as { token: string }).token;
+
+    // Dùng s1 để đổi pin.
+    const change = await call(pinHandler, jsonReq('http://x/api/me/pin', 'POST', { oldPin: '1234', newPin: '5678' }, s1));
+    expect(change.status).toBe(200);
+
+    // s1 (phiên hiện tại) vẫn dùng được.
+    const meS1 = await call(meGet, jsonReq('http://x/api/me', 'GET', undefined, s1));
+    expect(meS1.status).toBe(200);
+    // s2 (phiên khác) bị thu hồi → 401.
+    const meS2 = await call(meGet, jsonReq('http://x/api/me', 'GET', undefined, s2));
+    expect(meS2.status).toBe(401);
+  });
 });
 
 // ---------------------------------------------------------------------------

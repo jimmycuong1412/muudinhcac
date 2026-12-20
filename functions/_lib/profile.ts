@@ -145,11 +145,19 @@ export async function findById(db: D1Database, id: string): Promise<ProfileRow |
 /**
  * Ghi nhận một lần sai passkey: tăng failed_count. Khi đạt LOCKOUT_MAX_FAILS,
  * đặt locked_until = now + LOCKOUT_MS. Làm trong MỘT câu UPDATE để tránh đua.
+ *
+ * Chống TOCTOU (I3): câu UPDATE tự atomic quyết định đặt khoá dựa trên failed_count
+ * MỚI, nên nhiều request song song không vượt được giới hạn — lần ghi đẩy count đạt
+ * ngưỡng sẽ đặt khoá, kể cả khi tất cả đã qua isLocked ở ứng dụng. RETURNING trả
+ * trạng thái sau cập nhật để caller không phải đọc lại (và quyết định atomic hơn).
  */
-export async function recordFailedAttempt(db: D1Database, id: string): Promise<void> {
+export async function recordFailedAttempt(
+  db: D1Database,
+  id: string,
+): Promise<{ failed_count: number; locked_until: number | null }> {
   const now = Date.now();
   const lockedUntil = now + LOCKOUT_MS;
-  await db
+  const row = await db
     .prepare(
       `UPDATE profiles
          SET failed_count = failed_count + 1,
@@ -158,10 +166,12 @@ export async function recordFailedAttempt(db: D1Database, id: string): Promise<v
                ELSE locked_until
              END,
              updated_at = ?4
-       WHERE id = ?1`,
+       WHERE id = ?1
+       RETURNING failed_count, locked_until`,
     )
     .bind(id, LOCKOUT_MAX_FAILS, lockedUntil, now)
-    .run();
+    .first<{ failed_count: number; locked_until: number | null }>();
+  return row ?? { failed_count: 0, locked_until: null };
 }
 
 /**
