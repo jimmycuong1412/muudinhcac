@@ -164,6 +164,59 @@ export async function recordFailedAttempt(db: D1Database, id: string): Promise<v
     .run();
 }
 
+/**
+ * Cập nhật kho SỞ HỮU (owned_generals / owned_tactics). Lưu JSON mảng id.
+ * Dữ liệu đã được tầng API lọc id rác + quy đổi polarity trước khi gọi.
+ */
+export async function updateInventory(
+  db: D1Database,
+  id: string,
+  ownedGenerals: string[],
+  ownedTactics: string[],
+): Promise<void> {
+  const now = Date.now();
+  await db
+    .prepare(
+      `UPDATE profiles
+         SET owned_generals = ?2, owned_tactics = ?3, updated_at = ?4
+       WHERE id = ?1`,
+    )
+    .bind(id, JSON.stringify(ownedGenerals), JSON.stringify(ownedTactics), now)
+    .run();
+}
+
+/** Cập nhật các bộ đội hình đã lưu (JSON). Giới hạn kích thước kiểm ở tầng API. */
+export async function updateTeamSets(
+  db: D1Database,
+  id: string,
+  teamSetsJson: string,
+): Promise<void> {
+  const now = Date.now();
+  await db
+    .prepare('UPDATE profiles SET team_sets = ?2, updated_at = ?3 WHERE id = ?1')
+    .bind(id, teamSetsJson, now)
+    .run();
+}
+
+/** Đổi passkey: ghi salt + hash mới (tầng API đã xác minh pin cũ). */
+export async function updatePin(
+  db: D1Database,
+  id: string,
+  pinSaltHex: string,
+  pinHash: string,
+): Promise<void> {
+  const now = Date.now();
+  await db
+    .prepare('UPDATE profiles SET pin_salt = ?2, pin_hash = ?3, updated_at = ?4 WHERE id = ?1')
+    .bind(id, pinSaltHex, pinHash, now)
+    .run();
+}
+
+/** Xoá profile (CASCADE xoá mọi phiên nhờ FK ON DELETE CASCADE). */
+export async function deleteProfile(db: D1Database, id: string): Promise<void> {
+  await db.prepare('DELETE FROM profiles WHERE id = ?1').bind(id).run();
+}
+
 /** Vào đúng: đưa bộ đếm sai về 0 và gỡ khoá. */
 export async function resetFailedAttempts(db: D1Database, id: string): Promise<void> {
   const now = Date.now();
