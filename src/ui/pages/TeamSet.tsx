@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { GameData, General } from '../../engine/types'
 import type { Team } from '../../engine/team'
 import type { TeamSet as TeamSetType } from '../../engine/teamset'
@@ -111,6 +111,13 @@ export function TeamSet({
     () => filterByInventory(filterBySeason(data.generals, seasonMode), inventory).map((g) => g.id),
     [data.generals, seasonMode, inventory],
   )
+
+  // M3: khi k / mùa / kho đổi, pool khả dụng đổi theo → đội đã khoá có thể chứa
+  // tướng không còn khả dụng (hoặc k nhỏ hơn số đội khoá). XOÁ khoá để không gợi
+  // ý sai (truyền locked chứa tướng ngoài pool). Cách gọn & đúng nhất.
+  useEffect(() => {
+    setLockedTeams([])
+  }, [k, seasonMode, inventory])
 
   const runSuggest = async (locked: Team[]) => {
     const myRun = ++runIdRef.current

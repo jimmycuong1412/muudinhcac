@@ -224,4 +224,119 @@ describe('TeamSet page (Bộ đội hình)', () => {
     // Không trắng trang — tiêu đề vẫn còn.
     expect(screen.getByRole('heading', { name: /bộ đội hình/i })).toBeInTheDocument()
   })
+
+  it('(M1) polarity: tướng trong missing list KHÔNG xuất hiện ở đội gợi ý lẫn leftover', async () => {
+    // 'a' nằm trong danh sách MISSING → phải bị loại khỏi tướng KHẢ DỤNG.
+    // Spy ghi lại `inventory` (chiều KHẢ DỤNG) mà page gửi xuống suggest.
+    let sentInventory: string[] = []
+    const spySuggest: SuggestFn = async (req) => {
+      sentInventory = req.inventory
+      return suggestTeamSets(req.inventory, req.k, data, req.config, {
+        locked: req.locked,
+        timeBudgetMs: req.timeBudgetMs,
+      })
+    }
+
+    render(
+      <TeamSet data={data} seasonMode={1} inventory={['a']} inventoryTactics={[]} suggest={spySuggest} />,
+    )
+
+    fireEvent.change(screen.getByLabelText(/số đội/i), { target: { value: '2' } })
+    fireEvent.click(screen.getByRole('button', { name: /gợi ý/i }))
+    await screen.findByTestId('suggested-team-0')
+
+    // 1) Chiều đã đổi: 'a' (MISSING) KHÔNG nằm trong inventory gửi xuống engine;
+    //    các tướng còn lại thì CÓ. Lật filterByInventory → assert này đỏ.
+    expect(sentInventory).not.toContain('a')
+    expect(sentInventory).toEqual(expect.arrayContaining(['b', 'c', 'd', 'e', 'f', 'g']))
+
+    // 2) 'a' không xuất hiện trong bất kỳ đội gợi ý nào…
+    const inTeams = renderedTeamGeneralIds().flat()
+    expect(inTeams).not.toContain('a')
+    // …cũng không trong danh sách tướng dư (leftover chỉ gồm tướng khả dụng).
+    const leftoverIds = screen
+      .getByTestId('leftover')
+      .querySelectorAll('[data-testid="leftover-general"]')
+    const leftoverGeneralIds = Array.from(leftoverIds).map((el) => el.getAttribute('data-general-id'))
+    expect(leftoverGeneralIds).not.toContain('a')
+  })
+
+  it('(M3) đổi k sau khi khoá → xoá khoá (không truyền locked ngoài pool)', async () => {
+    const calls: Array<{ k: number; locked?: Team[] }> = []
+    const spySuggest: SuggestFn = async (req) => {
+      calls.push({ k: req.k, locked: req.locked })
+      return suggestTeamSets(req.inventory, req.k, data, req.config, {
+        locked: req.locked,
+        timeBudgetMs: req.timeBudgetMs,
+      })
+    }
+
+    render(
+      <TeamSet data={data} seasonMode={1} inventory={[]} inventoryTactics={[]} suggest={spySuggest} />,
+    )
+
+    fireEvent.change(screen.getByLabelText(/số đội/i), { target: { value: '2' } })
+    fireEvent.click(screen.getByRole('button', { name: /gợi ý/i }))
+    await screen.findByTestId('suggested-team-0')
+
+    // Khoá đội 0.
+    const team0 = screen.getByTestId('suggested-team-0')
+    fireEvent.click(within(team0).getByRole('button', { name: /khoá/i }))
+    expect(within(team0).getByRole('button', { name: /mở khoá/i })).toBeInTheDocument()
+
+    // Đổi k (1) → khoá PHẢI bị xoá.
+    fireEvent.change(screen.getByLabelText(/số đội/i), { target: { value: '1' } })
+    // Gợi ý lại: lần gọi mới KHÔNG được truyền đội khoá cũ.
+    fireEvent.click(screen.getByRole('button', { name: /gợi ý/i }))
+    await screen.findByTestId('suggested-team-0')
+
+    const last = calls[calls.length - 1]
+    expect(last.k).toBe(1)
+    expect(last.locked ?? []).toHaveLength(0)
+  })
+
+  it('(M2) approximate:true → hiện nhãn "gần đúng"', async () => {
+    const approxSuggest: SuggestFn = async () => ({
+      best: { teams: [] },
+      alternatives: [],
+      leftover: [],
+      maxTeams: 0,
+      approximate: true,
+    })
+
+    render(
+      <TeamSet data={data} seasonMode={1} inventory={[]} inventoryTactics={[]} suggest={approxSuggest} />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: /gợi ý/i }))
+    const label = await screen.findByTestId('approximate-label')
+    expect(label.textContent).toMatch(/gần đúng/i)
+  })
+
+  it('(M2) mở đội sang Ghép đội → gọi onOpenInBuilder với đúng đội', async () => {
+    const opened: Team[] = []
+    render(
+      <TeamSet
+        data={data}
+        seasonMode={1}
+        inventory={[]}
+        inventoryTactics={[]}
+        suggest={fakeSuggest}
+        onOpenInBuilder={(t) => opened.push(t)}
+      />,
+    )
+
+    fireEvent.change(screen.getByLabelText(/số đội/i), { target: { value: '2' } })
+    fireEvent.click(screen.getByRole('button', { name: /gợi ý/i }))
+    await screen.findByTestId('suggested-team-0')
+
+    const team0 = screen.getByTestId('suggested-team-0')
+    const team0Ids = within(team0)
+      .getAllByTestId('team-general')
+      .map((g) => g.getAttribute('data-general-id'))
+
+    fireEvent.click(within(team0).getByRole('button', { name: /mở trong ghép đội/i }))
+
+    expect(opened).toHaveLength(1)
+    expect(opened[0].slots.map((s) => s.generalId)).toEqual(team0Ids)
+  })
 })
