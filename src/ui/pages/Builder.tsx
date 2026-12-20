@@ -23,7 +23,7 @@ import {
  * ======================================================================== */
 
 /** Đội rỗng mặc định (chưa chọn gì) — trận hình đầu, binh chủng Kỵ. */
-function emptyTeam(data: GameData): Team {
+export function emptyTeam(data: GameData): Team {
   const formationId = data.formations[0]?.id ?? ''
   const blank = (): Slot => ({ generalId: '', row: 'front', tacticIds: [undefined, undefined] })
   return { formationId, troopType: 'Kỵ', slots: [blank(), blank(), blank()] }
@@ -53,6 +53,15 @@ export interface BuilderProps {
   inventoryTactics?: string[]
   /** Lưu đội hiện tại vào bộ đội hình (store). */
   onSaveToSet?: (team: Team) => void
+  /**
+   * Chế độ controlled: đội do component cha giữ (ví dụ App), nên state SỐNG QUA
+   * việc đổi tab (Builder có thể unmount mà không mất đội). Khi truyền `team` thì
+   * cũng nên truyền `onTeamChange`. Không truyền → Builder tự giữ state (uncontrolled).
+   */
+  team?: Team
+  onTeamChange?: (team: Team) => void
+  /** Thông báo lỗi link (khi cha tự giải mã hash); hiện banner "link không hợp lệ". */
+  hashError?: string | null
 }
 
 export function Builder({
@@ -63,9 +72,14 @@ export function Builder({
   inventory = [],
   inventoryTactics = [],
   onSaveToSet,
+  team: controlledTeam,
+  onTeamChange,
+  hashError: hashErrorProp,
 }: BuilderProps) {
   // Giải mã hash một lần; nếu hỏng thì giữ thông báo lỗi và dùng đội rỗng.
-  const [{ team0, hashError }] = useState(() => {
+  // Khi controlled (cha giữ team), cha đã giải mã rồi → chỉ cần lỗi từ prop.
+  const [{ team0, hashError: innerHashError }] = useState(() => {
+    if (controlledTeam !== undefined) return { team0: controlledTeam, hashError: null as string | null }
     if (initialTeam) return { team0: initialTeam, hashError: null as string | null }
     if (initialHash) {
       try {
@@ -77,8 +91,17 @@ export function Builder({
     }
     return { team0: emptyTeam(data), hashError: null }
   })
+  const hashError = hashErrorProp ?? innerHashError
 
-  const [team, setTeam] = useState<Team>(team0)
+  // State uncontrolled dùng khi cha không giữ `team`.
+  const [innerTeam, setInnerTeam] = useState<Team>(team0)
+  const controlled = controlledTeam !== undefined
+  const team = controlled ? controlledTeam : innerTeam
+  const setTeam = (next: Team) => {
+    if (!controlled) setInnerTeam(next)
+    onTeamChange?.(next)
+  }
+
   const [linkMsg, setLinkMsg] = useState<string | null>(null)
   const [savedMsg, setSavedMsg] = useState<string | null>(null)
 

@@ -7,34 +7,41 @@ import { Generals } from './ui/pages/Generals'
 import { GeneralDetail, findGeneral } from './ui/pages/GeneralDetail'
 import { Tactics } from './ui/pages/Tactics'
 import { TacticDetail, findTactic } from './ui/pages/TacticDetail'
-import { Builder, teamFromHash } from './ui/pages/Builder'
+import { Builder, teamFromHash, emptyTeam } from './ui/pages/Builder'
 
 type Tab = 'generals' | 'tactics' | 'builder'
 
 /**
  * Điều hướng bằng state cục bộ. Link chia sẻ nằm ở phần `#` của URL (spec §10):
  * mở trang với hash "#t1...." sẽ mở thẳng trang Ghép đội với đội đã giải mã.
- * Hash hỏng không làm trắng trang — Builder bắt lỗi và báo "link không hợp lệ".
+ * Hash hỏng không làm trắng trang — báo "link không hợp lệ". Giải mã hash MỘT LẦN
+ * lúc mount (không chạy lại mỗi render), kết quả giữ trong state của App.
  */
-function initialFromHash(): { tab: Tab; team: Team | null } {
+function initialFromHash(): { tab: Tab; team: Team; hashError: string | null } {
   const hash = typeof window !== 'undefined' ? window.location.hash : ''
   if (hash.replace(/^#/, '').startsWith('t1.')) {
     try {
-      return { tab: 'builder', team: teamFromHash(hash, gameData) }
-    } catch {
-      // Hash hỏng: vẫn mở trang Ghép đội để báo lỗi (Builder đọc lại hash).
-      return { tab: 'builder', team: null }
+      const team = teamFromHash(hash, gameData)
+      return { tab: 'builder', team: team ?? emptyTeam(gameData), hashError: null }
+    } catch (e) {
+      return {
+        tab: 'builder',
+        team: emptyTeam(gameData),
+        hashError: e instanceof Error ? e.message : String(e),
+      }
     }
   }
-  return { tab: 'generals', team: null }
+  return { tab: 'generals', team: emptyTeam(gameData), hashError: null }
 }
 
 export default function App() {
-  const boot = initialFromHash()
+  // Giải mã hash đúng một lần lúc mount.
+  const [boot] = useState(() => initialFromHash())
   const [tab, setTab] = useState<Tab>(boot.tab)
   const [generalId, setGeneralId] = useState<string | null>(null)
   const [tacticId, setTacticId] = useState<string | null>(null)
-  const initialHash = typeof window !== 'undefined' ? window.location.hash : ''
+  // Đội Ghép đội do App giữ → state sống qua việc đổi tab (I1).
+  const [team, setTeam] = useState<Team>(boot.team)
 
   const inventory = store.get().inventory
   const inventoryTactics = store.get().inventoryTactics
@@ -96,16 +103,17 @@ export default function App() {
       {tab === 'builder' && (
         <Builder
           data={gameData}
-          initialTeam={boot.team ?? undefined}
-          initialHash={initialHash}
+          team={team}
+          onTeamChange={setTeam}
+          hashError={boot.hashError}
           seasonMode={seasonMode}
           inventory={inventory}
           inventoryTactics={inventoryTactics}
-          onSaveToSet={(team) => {
+          onSaveToSet={(t) => {
             // Lưu ở tầng store (phiên hiện tại). Đồng bộ D1 team-sets để dành Task 15.
             const cur = store.get().teamSet
-            store.setTeamSet({ teams: [...cur.teams, team] })
-            store.setCurrentTeam(team)
+            store.setTeamSet({ teams: [...cur.teams, t] })
+            store.setCurrentTeam(t)
           }}
         />
       )}

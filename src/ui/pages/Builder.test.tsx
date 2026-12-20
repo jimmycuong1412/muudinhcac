@@ -6,6 +6,7 @@ import type { Team } from '../../engine/team'
 import { encodeTeam, decodeTeam } from '../../engine/share'
 import { scoreTeam } from '../../engine/score'
 import { Builder, teamFromHash } from './Builder'
+import App from '../../App'
 
 afterEach(cleanup)
 
@@ -178,6 +179,27 @@ describe('Builder page', () => {
     expect(copied).toBe('#' + encodeTeam(team))
     // Giải mã lại ra đúng đội.
     expect(decodeTeam(copied.slice(1), data)).toEqual(team)
+  })
+
+  it('(4) state Ghép đội sống qua việc đổi tab (App giữ team)', () => {
+    // Đảm bảo không có hash đội (jsdom mặc định là rỗng).
+    window.location.hash = ''
+    render(<App />)
+
+    // Vào tab Ghép đội.
+    fireEvent.click(screen.getByRole('button', { name: 'Ghép đội' }))
+    // Đổi binh chủng đội sang "Cung" (mặc định là Kỵ).
+    const cung = screen.getByRole('button', { name: 'Cung', pressed: false })
+    fireEvent.click(cung)
+    expect(screen.getByRole('button', { name: 'Cung' })).toHaveAttribute('aria-pressed', 'true')
+
+    // Sang tab Tướng rồi quay lại Ghép đội.
+    fireEvent.click(screen.getByRole('button', { name: 'Tướng' }))
+    expect(screen.queryByText('Ghép đội', { selector: 'h2' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Ghép đội' }))
+
+    // Binh chủng vẫn là "Cung" → đội không bị mất.
+    expect(screen.getByRole('button', { name: 'Cung' })).toHaveAttribute('aria-pressed', 'true')
   })
 
   it('teamFromHash: hash rỗng → null; hash hỏng → ném để UI bắt', () => {
