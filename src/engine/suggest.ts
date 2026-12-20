@@ -1,5 +1,5 @@
 import type { Config, GameData, General, TroopType } from './types'
-import type { Team, Slot } from './team'
+import { isPlayable, type Team, type Slot } from './team'
 import type { TeamSet } from './teamset'
 import { scoreTeam } from './score'
 
@@ -100,7 +100,10 @@ export function suggestTeamSets(
   for (const id of inventory) {
     if (lockedIds.has(id)) continue
     if (seen.has(id)) continue
-    if (!data.byId.generals.has(id)) continue
+    const g = data.byId.generals.get(id)
+    if (!g) continue
+    // Tướng stub (chưa có chỉ số thật) không được gợi ý — lọc TRƯỚC khi tính maxTeams/B&B.
+    if (!isPlayable(g)) continue
     seen.add(id)
     pool.push(id)
   }

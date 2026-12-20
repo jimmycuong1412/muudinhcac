@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { suggestTeamSets } from './suggest'
 import { scoreTeam } from './score'
+import { isPlayable } from './team'
 import { miniConfig, miniData } from './fixtures/mini-data'
 import type { Team } from './team'
 import type { GameData, TroopType } from './types'
@@ -359,5 +360,39 @@ describe('suggestTeamSets — nhánh cắt keepTop', () => {
     expect(res.best.teams).toHaveLength(2)
     expect(noSharedGenerals(res.best.teams)).toBe(true)
     expect(res.approximate).toBe(true)
+  })
+})
+
+describe('suggestTeamSets — loại tướng chưa có dữ liệu (stub)', () => {
+  const real = DATA.byId.generals.get('thuc-t1-a')!
+  const zero = { base: 0, growth: 0 }
+  // Tướng stub: chỉ số 0 nhưng meta giả "T0" để nếu không lọc sẽ bị đẩy vào đội mạnh.
+  const stub = {
+    ...real,
+    id: 'stub-x',
+    nameVi: 'Stub X',
+    tier: 'T0' as const,
+    role: 'DPS' as const,
+    stats: { voLuc: zero, triLuc: zero, thongSoai: zero, tocDo: zero },
+    needsReview: true,
+  }
+  const gmap = new Map(DATA.byId.generals)
+  gmap.set(stub.id, stub)
+  const data: GameData = { ...DATA, byId: { ...DATA.byId, generals: gmap } }
+
+  it('isPlayable: false cho tướng 4 chỉ số gốc = 0, true cho tướng thật', () => {
+    expect(isPlayable(stub)).toBe(false)
+    expect(isPlayable(real)).toBe(true)
+    // needsReview một mình KHÔNG loại tướng có chỉ số thật
+    expect(isPlayable({ ...real, needsReview: true })).toBe(true)
+  })
+
+  it('không bao giờ gợi ý tướng stub dù nằm trong kho', () => {
+    const inv = ['stub-x', 'thuc-t1-a', 'thuc-t1-b', 'thuc-t1-c', 'quan-t1-a', 'quan-t1-b', 'quan-t1-c']
+    const res = suggestTeamSets(inv, 2, data, CONFIG)
+    const ids = [res.best, ...res.alternatives].flatMap((ts) => ts.teams.flatMap((t) => t.slots.map((s) => s.generalId)))
+    expect(ids).not.toContain('stub-x')
+    expect(res.maxTeams).toBe(2) // 6 tướng chơi được → 2 đội; stub không được tính
+    expect(res.leftover).not.toContain('stub-x')
   })
 })

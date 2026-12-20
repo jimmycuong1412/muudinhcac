@@ -28,3 +28,13 @@ export function activeBonds(team: Team, data: GameData): Bond[] {
     (b) => b.memberIds.filter((m) => ids.has(m)).length >= b.minMembers,
   )
 }
+
+/**
+ * Tướng "chưa chơi được" (stub/placeholder): chưa có chỉ số thật — cả 4 chỉ số
+ * gốc (võ lực/trí lực/thống soái/tốc độ) đều bằng 0. Không dựa vào `needsReview`
+ * vì nhiều tướng đã có chỉ số thật vẫn cần rà soát tên/dịch.
+ */
+export function isPlayable(g: General): boolean {
+  const s = g.stats
+  return !(s.voLuc.base === 0 && s.triLuc.base === 0 && s.thongSoai.base === 0 && s.tocDo.base === 0)
+}
