@@ -108,7 +108,7 @@ export function TacticSlot({ slotIndex, tacticNo, tactic, candidates, onPick }: 
 
 /* ---- Bảng điểm ----------------------------------------------------------- */
 
-const PART_LABELS: Record<keyof ScoreResult['parts'], string> = {
+export const PART_LABELS: Record<keyof ScoreResult['parts'], string> = {
   power: 'Sức mạnh tướng',
   role: 'Độ phủ vai trò',
   synergy: 'Gắn kết',

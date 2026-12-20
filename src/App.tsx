@@ -1,16 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './ui/ui.css'
-import { store } from './ui/store'
+import { store, type SeasonMode } from './ui/store'
 import { gameData } from './ui/data'
-import type { Team } from './engine/team'
+import type { Team, Slot } from './engine/team'
+import { Nav, type NavTab } from './ui/Nav'
+import { Footer } from './ui/Footer'
 import { Generals } from './ui/pages/Generals'
 import { GeneralDetail, findGeneral } from './ui/pages/GeneralDetail'
 import { Tactics } from './ui/pages/Tactics'
 import { TacticDetail, findTactic } from './ui/pages/TacticDetail'
 import { Builder, teamFromHash, emptyTeam } from './ui/pages/Builder'
 import { TeamSet } from './ui/pages/TeamSet'
+import { Compare, type CompareCandidate } from './ui/pages/Compare'
+import { Lineups } from './ui/pages/Lineups'
+import { Profile } from './ui/pages/Profile'
 
-type Tab = 'generals' | 'tactics' | 'builder' | 'teamset'
+type Tab = NavTab
 
 /**
  * Điều hướng bằng state cục bộ. Link chia sẻ nằm ở phần `#` của URL (spec §10):
@@ -35,6 +40,22 @@ function initialFromHash(): { tab: Tab; team: Team; hashError: string | null } {
   return { tab: 'generals', team: emptyTeam(gameData), hashError: null }
 }
 
+/** Dựng một đội từ danh sách tướng (3 tướng đầu): 1–2 hàng trước, 3 hàng sau. */
+function teamFromGeneralIds(generalIds: string[]): Team {
+  const base = emptyTeam(gameData)
+  const blank = (generalId: string, row: 'front' | 'back'): Slot => ({
+    generalId,
+    row,
+    tacticIds: [undefined, undefined],
+  })
+  const ids = generalIds.slice(0, 3)
+  const rows: ('front' | 'back')[] = ['front', 'front', 'back']
+  const slots = base.slots.map((s, i) =>
+    ids[i] ? blank(ids[i], rows[i]) : s,
+  ) as [Slot, Slot, Slot]
+  return { ...base, slots }
+}
+
 export default function App() {
   // Giải mã hash đúng một lần lúc mount.
   const [boot] = useState(() => initialFromHash())
@@ -44,50 +65,38 @@ export default function App() {
   // Đội Ghép đội do App giữ → state sống qua việc đổi tab (I1).
   const [team, setTeam] = useState<Team>(boot.team)
 
-  const inventory = store.get().inventory
-  const inventoryTactics = store.get().inventoryTactics
-  const seasonMode = store.get().seasonMode
+  // Trạng thái store phản ứng: mùa / profile / kho / bộ đội đổi → App render lại,
+  // nên Nav (chọn mùa, ô profile) và trang So sánh (bộ đội) luôn cập nhật.
+  const [snapshot, setSnapshot] = useState(() => store.get())
+  useEffect(() => store.subscribe(setSnapshot), [])
+
+  const { inventory, inventoryTactics, seasonMode, profile, teamSet } = snapshot
 
   const selectedGeneral = generalId ? findGeneral(generalId) : undefined
   const selectedTactic = tacticId ? findTactic(tacticId) : undefined
 
+  // Chọn một tab từ Nav: reset các màn chi tiết để không kẹt ở trang con.
+  const selectTab = (next: Tab) => {
+    setTab(next)
+    if (next === 'generals') setGeneralId(null)
+    if (next === 'tactics') setTacticId(null)
+  }
+
+  // Các đội ứng viên cho trang So sánh: lấy từ bộ đội đã lưu (store).
+  const compareCandidates: CompareCandidate[] = teamSet.teams.map((t, i) => ({
+    label: `Đội ${i + 1}`,
+    team: t,
+  }))
+
   return (
     <main className="tb-app">
-      <header className="tb-topbar">
-        <strong>Xếp đội Tam Quốc</strong>
-        <nav className="tb-nav">
-          <button
-            aria-current={tab === 'generals' ? 'page' : undefined}
-            onClick={() => {
-              setTab('generals')
-              setGeneralId(null)
-            }}
-          >
-            Tướng
-          </button>
-          <button
-            aria-current={tab === 'tactics' ? 'page' : undefined}
-            onClick={() => {
-              setTab('tactics')
-              setTacticId(null)
-            }}
-          >
-            Chiến pháp
-          </button>
-          <button
-            aria-current={tab === 'builder' ? 'page' : undefined}
-            onClick={() => setTab('builder')}
-          >
-            Ghép đội
-          </button>
-          <button
-            aria-current={tab === 'teamset' ? 'page' : undefined}
-            onClick={() => setTab('teamset')}
-          >
-            Bộ đội
-          </button>
-        </nav>
-      </header>
+      <Nav
+        tab={tab}
+        onSelectTab={selectTab}
+        seasonMode={seasonMode}
+        onSeasonChange={(m: SeasonMode) => store.setSeasonMode(m)}
+        profileName={profile?.name ?? null}
+      />
 
       {tab === 'generals' &&
         (selectedGeneral ? (
@@ -138,6 +147,27 @@ export default function App() {
           }}
         />
       )}
+
+      {tab === 'compare' && (
+        <Compare teams={compareCandidates} data={gameData} config={gameData.config} />
+      )}
+
+      {tab === 'lineups' && (
+        <Lineups
+          data={gameData}
+          inventory={inventory}
+          onOpenInBuilder={(generalIds) => {
+            // Điền 3 tướng đầu của đội mẫu vào Ghép đội (spec §8: điền tướng,
+            // ô chiến pháp lắp thêm để trống).
+            setTeam(teamFromGeneralIds(generalIds))
+            setTab('builder')
+          }}
+        />
+      )}
+
+      {tab === 'profile' && <Profile store={store} />}
+
+      <Footer />
     </main>
   )
 }

@@ -158,3 +158,36 @@ button:hover { border-color: var(--muted); }
 .tb-level-hint { background: var(--panel-2); color: var(--muted); border-color: var(--border); }
 
 .tb-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+/* --- Thanh trên: chọn mùa + ô profile (Task 19) --- */
+.tb-topbar-right { display: flex; align-items: center; gap: 12px; margin-left: auto; flex-wrap: wrap; }
+.tb-season-picker { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.tb-profile-slot .tb-profile-name { font-weight: 700; }
+
+/* --- Trang So sánh (Task 19) --- */
+.tb-compare-pickers { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0 12px; }
+.tb-compare-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tb-compare-col { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.tb-compare-name { margin: 0 0 8px; font-size: 15px; }
+.tb-compare-generals { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.tb-compare-general { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; width: 52px; text-align: center; }
+.tb-compare-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.tb-compare-parts { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.tb-compare-parts li { display: flex; justify-content: space-between; font-size: 13px; }
+
+/* --- Trang Đội hình mẫu (Task 19) --- */
+.tb-lineups-list { display: grid; gap: 12px; }
+.tb-lineup-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.tb-lineup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tb-lineup-title { display: flex; align-items: center; gap: 8px; }
+.tb-lineup-formation-img { display: block; border-radius: 6px; margin: 8px 0; }
+.tb-lineup-generals { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.tb-lineup-general { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; width: 56px; text-align: center; }
+.tb-lineup-general-missing { opacity: 0.5; }
+.tb-lineup-missing { color: #ffb4b4; font-size: 13px; margin: 4px 0; }
+.tb-lineup-note { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+
+/* --- Chân trang (Task 19) --- */
+.tb-footer { margin-top: 24px; padding: 12px 4px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+.tb-footer p { margin: 4px 0; }
+.tb-footer-disclaimer { font-style: italic; }
