@@ -2,8 +2,10 @@ name = "team-builder"
 compatibility_date = "2026-12-01"
 pages_build_output_dir = "./dist"
 
+# D1 binding: khớp với env.DB mà functions/ dùng (functions/_lib/auth.ts, profile.ts).
+# Chủ liên minh thay database_id bằng id THẬT sau khi chạy:  wrangler d1 create team-builder
+# (xem README mục "Triển khai lên Cloudflare"). KHÔNG commit id thật nếu không muốn.
 [[d1_databases]]
 binding = "DB"
 database_name = "team-builder"
-# The alliance owner fills in the real D1 database id (wrangler d1 create team-builder).
-database_id = "PLACEHOLDER_DB_ID"
+database_id = "<your-d1-database-id>"
