@@ -1,0 +1,1410 @@
+[
+  {
+    "id": "1-set-1",
+    "season": 1,
+    "nameVi": "Lữ Bố",
+    "phaseVi": "",
+    "teams": [
+      {
+        "nameVi": "Đội 1",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "luu-bi",
+            "generalNameVi": "Lưu Bị",
+            "tactic1Vi": "Né Tránh Nhuệ Khí",
+            "tactic2Vi": "Chí Lớn Vượt Khó"
+          },
+          {
+            "generalId": "truong-phi",
+            "generalNameVi": "Trương Phi",
+            "tactic1Vi": "Khinh Trang Chi Viện",
+            "tactic2Vi": "Nước Dìm Bảy Quân"
+          },
+          {
+            "generalId": "hoang-trung",
+            "generalNameVi": "Hoàng Trung",
+            "tactic1Vi": "Không Thể Ngăn Chặn",
+            "tactic2Vi": "Binh Quý Thần Tốc"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 2",
+        "formationVi": "Cánh Nhạn",
+        "members": [
+          {
+            "generalId": "gia-cat-luong",
+            "generalNameVi": "Gia Cát Lượng",
+            "tactic1Vi": "Hiền Tài Phò Tá",
+            "tactic2Vi": "Nói Cười Diệt Địch"
+          },
+          {
+            "generalId": "dai-kieu",
+            "generalNameVi": "Đại Kiều",
+            "tactic1Vi": "Bóc Lột Tàn Nhẫn",
+            "tactic2Vi": "Chặn Đường Lương Địch"
+          },
+          {
+            "generalId": "hoang-cai",
+            "generalNameVi": "Hoàng Cái",
+            "tactic1Vi": "Thần Linh Giúp Sức",
+            "tactic2Vi": "Vạch Đường Chỉ Lối"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 3",
+        "formationVi": "Vuông Tròn",
+        "members": [
+          {
+            "generalId": "tao-thao",
+            "generalNameVi": "Tào Tháo",
+            "tactic1Vi": "Mặc Giáp Cầm Binh",
+            "tactic2Vi": "Xả Thân Vì Nghĩa"
+          },
+          {
+            "generalId": "dieu-thuyen",
+            "generalNameVi": "Điêu Thuyền",
+            "tactic1Vi": "Bách Chiến Bất Bại",
+            "tactic2Vi": "Hết Lòng Tương Trợ"
+          },
+          {
+            "generalId": "lu-bo",
+            "generalNameVi": "Lữ Bố",
+            "tactic1Vi": "Bắn Kích Viên Môn",
+            "tactic2Vi": "Dũng Quán Tam Quân"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 4",
+        "formationVi": "Cánh Nhạn",
+        "members": [
+          {
+            "generalId": "chu-du",
+            "generalNameVi": "Chu Du",
+            "tactic1Vi": "Lửa Rực Đốt Doanh",
+            "tactic2Vi": "Cuồng Phong Nổi Lên"
+          },
+          {
+            "generalId": "ton-quyen",
+            "generalNameVi": "Tôn Quyền",
+            "tactic1Vi": "Một Kế Quyết Thắng",
+            "tactic2Vi": "Kỳ Môn Độn Giáp"
+          },
+          {
+            "generalId": "tieu-kieu",
+            "generalNameVi": "Tiểu Kiều",
+            "tactic1Vi": "Thúc Thủ Vô Sách",
+            "tactic2Vi": "Liệu Sự Như Thần"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 5",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "ha-hau-don",
+            "generalNameVi": "Hạ Hầu Đôn",
+            "tactic1Vi": "Vững Như Bàn Thạch",
+            "tactic2Vi": "Như Gió Xuân"
+          },
+          {
+            "generalId": "dang-ngai",
+            "generalNameVi": "Đặng Ngải",
+            "tactic1Vi": "Dồn Sức Chờ",
+            "tactic2Vi": "Gió Lành Trừ Bệnh"
+          },
+          {
+            "generalId": "quan-vu",
+            "generalNameVi": "Quan Vũ",
+            "tactic1Vi": "Bát Chiến",
+            "tactic2Vi": "Uy Danh Hiển Hách"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1-set-2",
+    "season": 1,
+    "nameVi": "Cổ điển",
+    "phaseVi": "",
+    "teams": [
+      {
+        "nameVi": "Đội 1",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "luu-bi",
+            "generalNameVi": "Lưu Bị",
+            "tactic1Vi": "Né Tránh Nhuệ Khí",
+            "tactic2Vi": "Chí Lớn Vượt Khó"
+          },
+          {
+            "generalId": "truong-phi",
+            "generalNameVi": "Trương Phi",
+            "tactic1Vi": "Khinh Trang Chi Viện",
+            "tactic2Vi": "Nước Dìm Bảy Quân"
+          },
+          {
+            "generalId": "hoang-trung",
+            "generalNameVi": "Hoàng Trung",
+            "tactic1Vi": "Không Thể Ngăn Chặn",
+            "tactic2Vi": "Binh Quý Thần Tốc"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 2",
+        "formationVi": "Cánh Nhạn",
+        "members": [
+          {
+            "generalId": "gia-cat-luong",
+            "generalNameVi": "Gia Cát Lượng",
+            "tactic1Vi": "Hiền Tài Phò Tá",
+            "tactic2Vi": "Nói Cười Diệt Địch"
+          },
+          {
+            "generalId": "dai-kieu",
+            "generalNameVi": "Đại Kiều",
+            "tactic1Vi": "Bóc Lột Tàn Nhẫn",
+            "tactic2Vi": "Chặn Đường Lương Địch"
+          },
+          {
+            "generalId": "hoang-cai",
+            "generalNameVi": "Hoàng Cái",
+            "tactic1Vi": "Thần Linh Giúp Sức",
+            "tactic2Vi": "Vạch Đường Chỉ Lối"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 3",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "dieu-thuyen",
+            "generalNameVi": "Điêu Thuyền",
+            "tactic1Vi": "Bách Chiến Bất Bại",
+            "tactic2Vi": "Hết Lòng Tương Trợ"
+          },
+          {
+            "generalId": "thai-van-co",
+            "generalNameVi": "Thái Văn Cơ",
+            "tactic1Vi": "Gió Lành Trừ Bệnh",
+            "tactic2Vi": "Một Kế Quyết Thắng"
+          },
+          {
+            "generalId": "truong-luong",
+            "generalNameVi": "Trương Lương",
+            "tactic1Vi": "Thế Chẻ Tre",
+            "tactic2Vi": "Bát Chiến"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 4",
+        "formationVi": "Cánh Nhạn",
+        "members": [
+          {
+            "generalId": "chu-du",
+            "generalNameVi": "Chu Du",
+            "tactic1Vi": "Lửa Rực Đốt Doanh",
+            "tactic2Vi": "Cuồng Phong Nổi Lên"
+          },
+          {
+            "generalId": "ton-quyen",
+            "generalNameVi": "Tôn Quyền",
+            "tactic1Vi": "Tật Hành Trắc Kích",
+            "tactic2Vi": "Kỳ Môn Độn Giáp"
+          },
+          {
+            "generalId": "tieu-kieu",
+            "generalNameVi": "Tiểu Kiều",
+            "tactic1Vi": "Khuất Nhân Chi Binh",
+            "tactic2Vi": "Liệu Sự Như Thần"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 5",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "tao-thao",
+            "generalNameVi": "Tào Tháo",
+            "tactic1Vi": "Đúc Giáp Hạ Khiên",
+            "tactic2Vi": "Dồn Sức Chờ"
+          },
+          {
+            "generalId": "tuan-uc",
+            "generalNameVi": "Tuân Úc",
+            "tactic1Vi": "Thanh Nang Cấp Cứu",
+            "tactic2Vi": "Thúc Thủ Vô Sách"
+          },
+          {
+            "generalId": "quach-gia",
+            "generalNameVi": "Quách Gia",
+            "tactic1Vi": "Văn Võ Song Toàn",
+            "tactic2Vi": "Đánh Bất Ngờ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1-set-3",
+    "season": 1,
+    "nameVi": "Huyền Lương",
+    "phaseVi": "",
+    "teams": [
+      {
+        "nameVi": "Đội 1",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "dieu-thuyen",
+            "generalNameVi": "Điêu Thuyền",
+            "tactic1Vi": "Bách Chiến Bất Bại",
+            "tactic2Vi": "Hết Lòng Tương Trợ"
+          },
+          {
+            "generalId": "truong-luong",
+            "generalNameVi": "Trương Lương",
+            "tactic1Vi": "Bát Chiến",
+            "tactic2Vi": "Nước Dìm Bảy Quân"
+          },
+          {
+            "generalId": "luu-bi",
+            "generalNameVi": "Lưu Bị",
+            "tactic1Vi": "Né Tránh Nhuệ Khí",
+            "tactic2Vi": "Một Kế Quyết Thắng"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 2",
+        "formationVi": "Cánh Nhạn",
+        "members": [
+          {
+            "generalId": "gia-cat-luong",
+            "generalNameVi": "Gia Cát Lượng",
+            "tactic1Vi": "Hiền Tài Phò Tá",
+            "tactic2Vi": "Nói Cười Diệt Địch"
+          },
+          {
+            "generalId": "dai-kieu",
+            "generalNameVi": "Đại Kiều",
+            "tactic1Vi": "Bóc Lột Tàn Nhẫn",
+            "tactic2Vi": "Chặn Đường Lương Địch"
+          },
+          {
+            "generalId": "hoang-cai",
+            "generalNameVi": "Hoàng Cái",
+            "tactic1Vi": "Thần Linh Giúp Sức",
+            "tactic2Vi": "Vạch Đường Chỉ Lối"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 3",
+        "formationVi": "Vuông Tròn",
+        "members": [
+          {
+            "generalId": "tu-thinh",
+            "generalNameVi": "Từ Thịnh",
+            "tactic1Vi": "Cuồng Phong Nổi Lên",
+            "tactic2Vi": "Khinh Trang Chi Viện"
+          },
+          {
+            "generalId": "chan-lac",
+            "generalNameVi": "Chân Lạc",
+            "tactic1Vi": "Chí Lớn Vượt Khó",
+            "tactic2Vi": "Thu Quân Nghỉ Ngơi"
+          },
+          {
+            "generalId": "ton-thuong-huong",
+            "generalNameVi": "Tôn Thượng Hương",
+            "tactic1Vi": "Không Thể Ngăn Chặn",
+            "tactic2Vi": "Binh Quý Thần Tốc"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 4",
+        "formationVi": "Cánh Nhạn",
+        "members": [
+          {
+            "generalId": "chu-du",
+            "generalNameVi": "Chu Du",
+            "tactic1Vi": "Lửa Rực Đốt Doanh",
+            "tactic2Vi": "Sét Đánh Trên Đầu"
+          },
+          {
+            "generalId": "ton-quyen",
+            "generalNameVi": "Tôn Quyền",
+            "tactic1Vi": "Tật Hành Trắc Kích",
+            "tactic2Vi": "Kỳ Môn Độn Giáp"
+          },
+          {
+            "generalId": "tieu-kieu",
+            "generalNameVi": "Tiểu Kiều",
+            "tactic1Vi": "Khuất Nhân Chi Binh",
+            "tactic2Vi": "Thúc Thủ Vô Sách"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 5",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "tao-thao",
+            "generalNameVi": "Tào Tháo",
+            "tactic1Vi": "Đúc Giáp Hạ Khiên",
+            "tactic2Vi": "Dồn Sức Chờ"
+          },
+          {
+            "generalId": "tuan-uc",
+            "generalNameVi": "Tuân Úc",
+            "tactic1Vi": "Thanh Nang Cấp Cứu",
+            "tactic2Vi": "Liệu Sự Như Thần"
+          },
+          {
+            "generalId": "quach-gia",
+            "generalNameVi": "Quách Gia",
+            "tactic1Vi": "Văn Võ Song Toàn",
+            "tactic2Vi": "Đánh Bất Ngờ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2-set-1",
+    "season": 2,
+    "nameVi": "Chu Du ≥ 3 đỏ",
+    "phaseVi": "S2 đầu mùa",
+    "teams": [
+      {
+        "nameVi": "Đội 1",
+        "formationVi": "Cánh Nhạn",
+        "members": [
+          {
+            "generalId": "chu-du",
+            "generalNameVi": "Chu Du",
+            "tactic1Vi": "Càng Thắng Càng Mạnh",
+            "tactic2Vi": "Hiền Tài Phò Tá"
+          },
+          {
+            "generalId": "hoang-cai",
+            "generalNameVi": "Hoàng Cái",
+            "tactic1Vi": "Thần Linh Giúp Sức",
+            "tactic2Vi": "Vạch Đường Chỉ Lối"
+          },
+          {
+            "generalId": "tu-thinh",
+            "generalNameVi": "Từ Thịnh",
+            "tactic1Vi": "Né Tránh Nhuệ Khí / Đúc Giáp Hạ Khiên",
+            "tactic2Vi": "Vững Như Thành Đồng"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 2",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "tao-thao",
+            "generalNameVi": "Tào Tháo",
+            "tactic1Vi": "Né Tránh Nhuệ Khí",
+            "tactic2Vi": "Thanh Nang Cấp Cứu"
+          },
+          {
+            "generalId": "luc-ton",
+            "generalNameVi": "Lục Tốn",
+            "tactic1Vi": "Giấu Mình Chờ Thời",
+            "tactic2Vi": "Đánh Bất Ngờ"
+          },
+          {
+            "generalId": "tuan-uc",
+            "generalNameVi": "Tuân Úc",
+            "tactic1Vi": "Lửa Rực Đốt Doanh",
+            "tactic2Vi": "Gió Lành Trừ Bệnh"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 3",
+        "formationVi": "Vuông Tròn",
+        "members": [
+          {
+            "generalId": "chan-lac",
+            "generalNameVi": "Chân Lạc",
+            "tactic1Vi": "Khinh Trang Chi Viện",
+            "tactic2Vi": "Thừa Cơ Lẻn Vào"
+          },
+          {
+            "generalId": "tieu-kieu",
+            "generalNameVi": "Tiểu Kiều",
+            "tactic1Vi": "Liệu Sự Như Thần",
+            "tactic2Vi": "Chí Lớn Vượt Khó"
+          },
+          {
+            "generalId": "ton-thuong-huong",
+            "generalNameVi": "Tôn Thượng Hương",
+            "tactic1Vi": "Không Thể Ngăn Chặn",
+            "tactic2Vi": "Binh Quý Thần Tốc"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 4",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "hoang-nguyet-anh",
+            "generalNameVi": "Hoàng Nguyệt Anh",
+            "tactic1Vi": "Mặc Giáp Cầm Binh",
+            "tactic2Vi": "Xả Thân Vì Nghĩa"
+          },
+          {
+            "generalId": "ma-sieu",
+            "generalNameVi": "Mã Siêu",
+            "tactic1Vi": "Vượt Khó Diệt Địch",
+            "tactic2Vi": "Thế Chẻ Tre"
+          },
+          {
+            "generalId": "ma-van-loc",
+            "generalNameVi": "Mã Vân Lộc",
+            "tactic1Vi": "Dáng Vẻ Dũng Mãnh",
+            "tactic2Vi": "Thiết Kỵ Càn Quét"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 5",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "ha-hau-don",
+            "generalNameVi": "Hạ Hầu Đôn",
+            "tactic1Vi": "Vững Như Bàn Thạch",
+            "tactic2Vi": "Hết Lòng Tương Trợ"
+          },
+          {
+            "generalId": "dang-ngai",
+            "generalNameVi": "Đặng Ngải",
+            "tactic1Vi": "Dồn Sức Chờ",
+            "tactic2Vi": "Vịnh Ca Thưởng Tửu"
+          },
+          {
+            "generalId": "quan-vu",
+            "generalNameVi": "Quan Vũ",
+            "tactic1Vi": "Bát Chiến",
+            "tactic2Vi": "Nước Dìm Bảy Quân"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2-set-2",
+    "season": 2,
+    "nameVi": "Chu Du < 3 đỏ",
+    "phaseVi": "S2 đầu mùa",
+    "teams": [
+      {
+        "nameVi": "Đội 1",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "tao-thao",
+            "generalNameVi": "Tào Tháo",
+            "tactic1Vi": "Né Tránh Nhuệ Khí",
+            "tactic2Vi": "Thanh Nang Cấp Cứu"
+          },
+          {
+            "generalId": "vien-thieu",
+            "generalNameVi": "Viên Thiệu",
+            "tactic1Vi": "Vạch Đường Chỉ Lối",
+            "tactic2Vi": "Mặc Giáp Cầm Binh"
+          },
+          {
+            "generalId": "ma-sieu",
+            "generalNameVi": "Mã Siêu",
+            "tactic1Vi": "Vượt Khó Diệt Địch",
+            "tactic2Vi": "Càng Thắng Càng Mạnh"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 2",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "tu-thinh",
+            "generalNameVi": "Từ Thịnh",
+            "tactic1Vi": "Vững Như Thành Đồng",
+            "tactic2Vi": "Hết Lòng Tương Trợ"
+          },
+          {
+            "generalId": "luc-ton",
+            "generalNameVi": "Lục Tốn",
+            "tactic1Vi": "Giấu Mình Chờ Thời",
+            "tactic2Vi": "Đánh Bất Ngờ"
+          },
+          {
+            "generalId": "tuan-uc",
+            "generalNameVi": "Tuân Úc",
+            "tactic1Vi": "Lửa Rực Đốt Doanh",
+            "tactic2Vi": "Gió Lành Trừ Bệnh"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 3",
+        "formationVi": "Vuông Tròn",
+        "members": [
+          {
+            "generalId": "chan-lac",
+            "generalNameVi": "Chân Lạc",
+            "tactic1Vi": "Khinh Trang Chi Viện",
+            "tactic2Vi": "Thừa Cơ Lẻn Vào"
+          },
+          {
+            "generalId": "tieu-kieu",
+            "generalNameVi": "Tiểu Kiều",
+            "tactic1Vi": "Liệu Sự Như Thần",
+            "tactic2Vi": "Chí Lớn Vượt Khó"
+          },
+          {
+            "generalId": "ton-thuong-huong",
+            "generalNameVi": "Tôn Thượng Hương",
+            "tactic1Vi": "Không Thể Ngăn Chặn",
+            "tactic2Vi": "Binh Quý Thần Tốc"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 4",
+        "formationVi": "Hình Chóp",
+        "members": [
+          {
+            "generalId": "luu-bi",
+            "generalNameVi": "Lưu Bị",
+            "tactic1Vi": "Lấy Tĩnh Chế Động",
+            "tactic2Vi": "Kỳ Chính Tương Sinh"
+          },
+          {
+            "generalId": "trieu-van",
+            "generalNameVi": "Triệu Vân",
+            "tactic1Vi": "Thế Chẻ Tre",
+            "tactic2Vi": "Uy Danh Hiển Hách"
+          },
+          {
+            "generalId": "dieu-thuyen",
+            "generalNameVi": "Điêu Thuyền",
+            "tactic1Vi": "Bách Chiến Bất Bại",
+            "tactic2Vi": "Chặn Đường Lương Địch"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 5",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "ha-hau-don",
+            "generalNameVi": "Hạ Hầu Đôn",
+            "tactic1Vi": "Vững Như Bàn Thạch",
+            "tactic2Vi": "Bóc Lột Tàn Nhẫn"
+          },
+          {
+            "generalId": "dang-ngai",
+            "generalNameVi": "Đặng Ngải",
+            "tactic1Vi": "Dồn Sức Chờ",
+            "tactic2Vi": "Vịnh Ca Thưởng Tửu"
+          },
+          {
+            "generalId": "quan-vu",
+            "generalNameVi": "Quan Vũ",
+            "tactic1Vi": "Bát Chiến",
+            "tactic2Vi": "Nước Dìm Bảy Quân"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2-set-3",
+    "season": 2,
+    "nameVi": "Lữ Bố",
+    "phaseVi": "S2 đầu mùa",
+    "teams": [
+      {
+        "nameVi": "Đội 1",
+        "formationVi": "Cánh Nhạn",
+        "members": [
+          {
+            "generalId": "chu-du",
+            "generalNameVi": "Chu Du",
+            "tactic1Vi": "Càng Thắng Càng Mạnh",
+            "tactic2Vi": "Hiền Tài Phò Tá"
+          },
+          {
+            "generalId": "hoang-cai",
+            "generalNameVi": "Hoàng Cái",
+            "tactic1Vi": "Thần Linh Giúp Sức",
+            "tactic2Vi": "Vạch Đường Chỉ Lối"
+          },
+          {
+            "generalId": "tu-thinh",
+            "generalNameVi": "Từ Thịnh",
+            "tactic1Vi": "Né Tránh Nhuệ Khí / Đúc Giáp Hạ Khiên",
+            "tactic2Vi": "Vững Như Thành Đồng"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 2",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "tao-thao",
+            "generalNameVi": "Tào Tháo",
+            "tactic1Vi": "Mặc Giáp Cầm Binh",
+            "tactic2Vi": "Xả Thân Vì Nghĩa"
+          },
+          {
+            "generalId": "tran-cung",
+            "generalNameVi": "Trần Cung",
+            "tactic1Vi": "Né Tránh Nhuệ Khí",
+            "tactic2Vi": "Chí Lớn Vượt Khó"
+          },
+          {
+            "generalId": "lu-bo",
+            "generalNameVi": "Lữ Bố",
+            "tactic1Vi": "Bắn Kích Viên Môn",
+            "tactic2Vi": "Binh Quý Thần Tốc"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 3",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "ha-hau-don",
+            "generalNameVi": "Hạ Hầu Đôn",
+            "tactic1Vi": "Vững Như Bàn Thạch",
+            "tactic2Vi": "Hết Lòng Tương Trợ"
+          },
+          {
+            "generalId": "dang-ngai",
+            "generalNameVi": "Đặng Ngải",
+            "tactic1Vi": "Dồn Sức Chờ",
+            "tactic2Vi": "Thanh Nang Cấp Cứu"
+          },
+          {
+            "generalId": "quan-vu",
+            "generalNameVi": "Quan Vũ",
+            "tactic1Vi": "Bát Chiến",
+            "tactic2Vi": "Nước Dìm Bảy Quân"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 4",
+        "formationVi": "Hình Chóp",
+        "members": [
+          {
+            "generalId": "luu-bi",
+            "generalNameVi": "Lưu Bị",
+            "tactic1Vi": "Lấy Tĩnh Chế Động",
+            "tactic2Vi": "Kỳ Chính Tương Sinh"
+          },
+          {
+            "generalId": "trieu-van",
+            "generalNameVi": "Triệu Vân",
+            "tactic1Vi": "Thế Chẻ Tre",
+            "tactic2Vi": "Vượt Khó Diệt Địch"
+          },
+          {
+            "generalId": "dieu-thuyen",
+            "generalNameVi": "Điêu Thuyền",
+            "tactic1Vi": "Bách Chiến Bất Bại",
+            "tactic2Vi": "Khinh Trang Chi Viện"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 5",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "lo-tuc",
+            "generalNameVi": "Lỗ Túc",
+            "tactic1Vi": "Bóc Lột Tàn Nhẫn",
+            "tactic2Vi": "Liệu Sự Như Thần"
+          },
+          {
+            "generalId": "luc-ton",
+            "generalNameVi": "Lục Tốn",
+            "tactic1Vi": "Giấu Mình Chờ Thời",
+            "tactic2Vi": "Đánh Bất Ngờ"
+          },
+          {
+            "generalId": "ton-quyen",
+            "generalNameVi": "Tôn Quyền",
+            "tactic1Vi": "Vịnh Ca Thưởng Tửu",
+            "tactic2Vi": "Lửa Rực Đốt Doanh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2-set-4",
+    "season": 2,
+    "nameVi": "Tôn Kiên truyện",
+    "phaseVi": "S2 cuối mùa",
+    "teams": [
+      {
+        "nameVi": "Đội 1",
+        "formationVi": "Cánh Nhạn",
+        "members": [
+          {
+            "generalId": "chu-du",
+            "generalNameVi": "Chu Du",
+            "tactic1Vi": "Càng Thắng Càng Mạnh",
+            "tactic2Vi": "Hiền Tài Phò Tá"
+          },
+          {
+            "generalId": "hoang-cai",
+            "generalNameVi": "Hoàng Cái",
+            "tactic1Vi": "Thần Linh Giúp Sức",
+            "tactic2Vi": "Vạch Đường Chỉ Lối"
+          },
+          {
+            "generalId": "tu-thinh",
+            "generalNameVi": "Từ Thịnh",
+            "tactic1Vi": "Vững Như Thành Đồng",
+            "tactic2Vi": "Hết Lòng Tương Trợ"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 2",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "ton-kien-truyen",
+            "generalNameVi": "Tôn Kiên (Truyện)",
+            "tactic1Vi": "Đúc Giáp Hạ Khiên",
+            "tactic2Vi": "Chí Lớn Vượt Khó"
+          },
+          {
+            "generalId": "ton-quyen",
+            "generalNameVi": "Tôn Quyền",
+            "tactic1Vi": "Thừa Cơ Lẻn Vào",
+            "tactic2Vi": "Khinh Trang Chi Viện"
+          },
+          {
+            "generalId": "ton-thuong-huong",
+            "generalNameVi": "Tôn Thượng Hương",
+            "tactic1Vi": "Không Thể Ngăn Chặn",
+            "tactic2Vi": "Binh Quý Thần Tốc"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 3",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "tao-thao",
+            "generalNameVi": "Tào Tháo",
+            "tactic1Vi": "Né Tránh Nhuệ Khí",
+            "tactic2Vi": "Thanh Nang Cấp Cứu"
+          },
+          {
+            "generalId": "luc-ton",
+            "generalNameVi": "Lục Tốn",
+            "tactic1Vi": "Giấu Mình Chờ Thời",
+            "tactic2Vi": "Đánh Bất Ngờ"
+          },
+          {
+            "generalId": "tuan-uc",
+            "generalNameVi": "Tuân Úc",
+            "tactic1Vi": "Lửa Rực Đốt Doanh",
+            "tactic2Vi": "Gió Lành Trừ Bệnh"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 4",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "hoang-nguyet-anh",
+            "generalNameVi": "Hoàng Nguyệt Anh",
+            "tactic1Vi": "Mặc Giáp Cầm Binh",
+            "tactic2Vi": "Xả Thân Vì Nghĩa"
+          },
+          {
+            "generalId": "ma-sieu",
+            "generalNameVi": "Mã Siêu",
+            "tactic1Vi": "Vượt Khó Diệt Địch",
+            "tactic2Vi": "Thế Chẻ Tre"
+          },
+          {
+            "generalId": "ma-van-loc",
+            "generalNameVi": "Mã Vân Lộc",
+            "tactic1Vi": "Dáng Vẻ Dũng Mãnh",
+            "tactic2Vi": "Thiết Kỵ Càn Quét"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 5",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "ha-hau-don",
+            "generalNameVi": "Hạ Hầu Đôn",
+            "tactic1Vi": "Vững Như Bàn Thạch",
+            "tactic2Vi": "Bóc Lột Tàn Nhẫn"
+          },
+          {
+            "generalId": "dang-ngai",
+            "generalNameVi": "Đặng Ngải",
+            "tactic1Vi": "Dồn Sức Chờ",
+            "tactic2Vi": "Vịnh Ca Thưởng Tửu"
+          },
+          {
+            "generalId": "quan-vu",
+            "generalNameVi": "Quan Vũ",
+            "tactic1Vi": "Bát Chiến",
+            "tactic2Vi": "Nước Dìm Bảy Quân"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2-set-5",
+    "season": 2,
+    "nameVi": "Lữ Bố và Mã Siêu",
+    "phaseVi": "S2 cuối mùa",
+    "teams": [
+      {
+        "nameVi": "Đội 1",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "tao-thao",
+            "generalNameVi": "Tào Tháo",
+            "tactic1Vi": "Né Tránh Nhuệ Khí",
+            "tactic2Vi": "Thanh Nang Cấp Cứu"
+          },
+          {
+            "generalId": "vien-thieu",
+            "generalNameVi": "Viên Thiệu",
+            "tactic1Vi": "Vạch Đường Chỉ Lối",
+            "tactic2Vi": "Mặc Giáp Cầm Binh"
+          },
+          {
+            "generalId": "ma-sieu",
+            "generalNameVi": "Mã Siêu",
+            "tactic1Vi": "Vượt Khó Diệt Địch",
+            "tactic2Vi": "Càng Thắng Càng Mạnh"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 2",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "tu-thinh",
+            "generalNameVi": "Từ Thịnh",
+            "tactic1Vi": "Vững Như Thành Đồng",
+            "tactic2Vi": "Đúc Giáp Hạ Khiên"
+          },
+          {
+            "generalId": "luc-ton",
+            "generalNameVi": "Lục Tốn",
+            "tactic1Vi": "Giấu Mình Chờ Thời",
+            "tactic2Vi": "Đánh Bất Ngờ"
+          },
+          {
+            "generalId": "tuan-uc",
+            "generalNameVi": "Tuân Úc",
+            "tactic1Vi": "Lửa Rực Đốt Doanh",
+            "tactic2Vi": "Gió Lành Trừ Bệnh"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 3",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "dong-trac-truyen",
+            "generalNameVi": "Đổng Trác (Truyện)",
+            "tactic1Vi": "Vững Như Bàn Thạch",
+            "tactic2Vi": "Hết Lòng Tương Trợ"
+          },
+          {
+            "generalId": "tran-cung",
+            "generalNameVi": "Trần Cung",
+            "tactic1Vi": "Bách Chiến Bất Bại",
+            "tactic2Vi": "Chí Lớn Vượt Khó"
+          },
+          {
+            "generalId": "lu-bo",
+            "generalNameVi": "Lữ Bố",
+            "tactic1Vi": "Bắn Kích Viên Môn",
+            "tactic2Vi": "Binh Quý Thần Tốc"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 4",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "hoang-nguyet-anh",
+            "generalNameVi": "Hoàng Nguyệt Anh",
+            "tactic1Vi": "Mặc Giáp Cầm Binh",
+            "tactic2Vi": "Xả Thân Vì Nghĩa"
+          },
+          {
+            "generalId": "ma-sieu",
+            "generalNameVi": "Mã Siêu",
+            "tactic1Vi": "Vượt Khó Diệt Địch",
+            "tactic2Vi": "Thế Chẻ Tre"
+          },
+          {
+            "generalId": "ma-van-loc",
+            "generalNameVi": "Mã Vân Lộc",
+            "tactic1Vi": "Dáng Vẻ Dũng Mãnh",
+            "tactic2Vi": "Thiết Kỵ Càn Quét"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 5",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "ha-hau-don",
+            "generalNameVi": "Hạ Hầu Đôn",
+            "tactic1Vi": "Kiên Bích Thanh Dã",
+            "tactic2Vi": "Bóc Lột Tàn Nhẫn"
+          },
+          {
+            "generalId": "dang-ngai",
+            "generalNameVi": "Đặng Ngải",
+            "tactic1Vi": "Dồn Sức Chờ",
+            "tactic2Vi": "Vịnh Ca Thưởng Tửu"
+          },
+          {
+            "generalId": "quan-vu",
+            "generalNameVi": "Quan Vũ",
+            "tactic1Vi": "Bát Chiến",
+            "tactic2Vi": "Nước Dìm Bảy Quân"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2-set-6",
+    "season": 2,
+    "nameVi": "Chu Du và Lữ Bố",
+    "phaseVi": "S2 cuối mùa",
+    "teams": [
+      {
+        "nameVi": "Đội 1",
+        "formationVi": "Cánh Nhạn",
+        "members": [
+          {
+            "generalId": "chu-du",
+            "generalNameVi": "Chu Du",
+            "tactic1Vi": "Càng Thắng Càng Mạnh",
+            "tactic2Vi": "Hiền Tài Phò Tá"
+          },
+          {
+            "generalId": "hoang-cai",
+            "generalNameVi": "Hoàng Cái",
+            "tactic1Vi": "Thần Linh Giúp Sức",
+            "tactic2Vi": "Vạch Đường Chỉ Lối"
+          },
+          {
+            "generalId": "tu-thinh",
+            "generalNameVi": "Từ Thịnh",
+            "tactic1Vi": "Vững Như Thành Đồng",
+            "tactic2Vi": "Đúc Giáp Hạ Khiên"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 2",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "tao-thao",
+            "generalNameVi": "Tào Tháo",
+            "tactic1Vi": "Né Tránh Nhuệ Khí",
+            "tactic2Vi": "Thanh Nang Cấp Cứu"
+          },
+          {
+            "generalId": "luc-ton",
+            "generalNameVi": "Lục Tốn",
+            "tactic1Vi": "Giấu Mình Chờ Thời",
+            "tactic2Vi": "Đánh Bất Ngờ"
+          },
+          {
+            "generalId": "tuan-uc",
+            "generalNameVi": "Tuân Úc",
+            "tactic1Vi": "Lửa Rực Đốt Doanh",
+            "tactic2Vi": "Gió Lành Trừ Bệnh"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 3",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "dong-trac-truyen",
+            "generalNameVi": "Đổng Trác (Truyện)",
+            "tactic1Vi": "Vững Như Bàn Thạch",
+            "tactic2Vi": "Hết Lòng Tương Trợ"
+          },
+          {
+            "generalId": "tran-cung",
+            "generalNameVi": "Trần Cung",
+            "tactic1Vi": "Bách Chiến Bất Bại",
+            "tactic2Vi": "Chí Lớn Vượt Khó"
+          },
+          {
+            "generalId": "lu-bo",
+            "generalNameVi": "Lữ Bố",
+            "tactic1Vi": "Bắn Kích Viên Môn",
+            "tactic2Vi": "Binh Quý Thần Tốc"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 4",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "hoang-nguyet-anh",
+            "generalNameVi": "Hoàng Nguyệt Anh",
+            "tactic1Vi": "Mặc Giáp Cầm Binh",
+            "tactic2Vi": "Xả Thân Vì Nghĩa"
+          },
+          {
+            "generalId": "ma-sieu",
+            "generalNameVi": "Mã Siêu",
+            "tactic1Vi": "Vượt Khó Diệt Địch",
+            "tactic2Vi": "Thế Chẻ Tre"
+          },
+          {
+            "generalId": "ma-van-loc",
+            "generalNameVi": "Mã Vân Lộc",
+            "tactic1Vi": "Dáng Vẻ Dũng Mãnh",
+            "tactic2Vi": "Thiết Kỵ Càn Quét"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 5",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "ha-hau-don",
+            "generalNameVi": "Hạ Hầu Đôn",
+            "tactic1Vi": "Kiên Bích Thanh Dã",
+            "tactic2Vi": "Bóc Lột Tàn Nhẫn"
+          },
+          {
+            "generalId": "dang-ngai",
+            "generalNameVi": "Đặng Ngải",
+            "tactic1Vi": "Dồn Sức Chờ",
+            "tactic2Vi": "Vịnh Ca Thưởng Tửu"
+          },
+          {
+            "generalId": "quan-vu",
+            "generalNameVi": "Quan Vũ",
+            "tactic1Vi": "Bát Chiến",
+            "tactic2Vi": "Nước Dìm Bảy Quân"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3-set-1",
+    "season": 3,
+    "nameVi": "Ít đỏ",
+    "phaseVi": "S3 sau ngày 9",
+    "teams": [
+      {
+        "nameVi": "Đội 1",
+        "formationVi": "Hình Chóp",
+        "members": [
+          {
+            "generalId": "lo-tuc",
+            "generalNameVi": "Lỗ Túc",
+            "tactic1Vi": "Quan Sát Tinh Tường / Biết Người Khéo Dùng",
+            "tactic2Vi": "Thanh Nang Cấp Cứu"
+          },
+          {
+            "generalId": "luc-ton",
+            "generalNameVi": "Lục Tốn",
+            "tactic1Vi": "Hiểu Rõ Thực Hư / Giấu Mình Chờ Thời",
+            "tactic2Vi": "Bóc Lột Tàn Nhẫn"
+          },
+          {
+            "generalId": "ton-quyen",
+            "generalNameVi": "Tôn Quyền",
+            "tactic1Vi": "Một Kế Quyết Thắng",
+            "tactic2Vi": "Lửa Cháy Ngút Trời"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 2",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "tao-thao",
+            "generalNameVi": "Tào Tháo",
+            "tactic1Vi": "Né Tránh Nhuệ Khí",
+            "tactic2Vi": "Lấy Tĩnh Chế Động"
+          },
+          {
+            "generalId": "tuan-uc",
+            "generalNameVi": "Tuân Úc",
+            "tactic1Vi": "Kỳ Chính Tương Sinh",
+            "tactic2Vi": "Gió Lành Trừ Bệnh"
+          },
+          {
+            "generalId": "tu-ma-y",
+            "generalNameVi": "Tư Mã Ý",
+            "tactic1Vi": "Hiểu Rõ Thực Hư",
+            "tactic2Vi": "Sét Đánh Trên Đầu"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 3",
+        "formationVi": "Hình Chóp",
+        "members": [
+          {
+            "generalId": "dieu-thuyen",
+            "generalNameVi": "Điêu Thuyền",
+            "tactic1Vi": "Kim Thành",
+            "tactic2Vi": "Quan Sát Tinh Tường"
+          },
+          {
+            "generalId": "trieu-van",
+            "generalNameVi": "Triệu Vân",
+            "tactic1Vi": "Không Thể Ngăn Chặn",
+            "tactic2Vi": "Vượt Khó Diệt Địch"
+          },
+          {
+            "generalId": "cam-phu-nhan",
+            "generalNameVi": "Cam Phu Nhân",
+            "tactic1Vi": "Đồng Lòng Vượt Khó",
+            "tactic2Vi": "Khinh Trang Chi Viện"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 4",
+        "formationVi": "Yển Nguyệt",
+        "members": [
+          {
+            "generalId": "lu-bo",
+            "generalNameVi": "Lữ Bố",
+            "tactic1Vi": "Thiết Kỵ Càn Quét",
+            "tactic2Vi": "Binh Quý Thần Tốc"
+          },
+          {
+            "generalId": "tran-cung",
+            "generalNameVi": "Trần Cung",
+            "tactic1Vi": "Mặc Giáp Cầm Binh",
+            "tactic2Vi": "Xả Thân Vì Nghĩa"
+          },
+          {
+            "generalId": "nhac-tien",
+            "generalNameVi": "Nhạc Tiến",
+            "tactic1Vi": "Bát Chiến",
+            "tactic2Vi": "Chí Lớn Vượt Khó"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 5",
+        "formationVi": "Chữ Nhất",
+        "members": [
+          {
+            "generalId": "luu-bi",
+            "generalNameVi": "Lưu Bị",
+            "tactic1Vi": "Bách Chiến Bất Bại",
+            "tactic2Vi": "Thu Quân Nghỉ Ngơi"
+          },
+          {
+            "generalId": "truong-phi",
+            "generalNameVi": "Trương Phi",
+            "tactic1Vi": "Phất Cờ Khởi Nghĩa",
+            "tactic2Vi": "Trảm Tướng Đoạt Cờ"
+          },
+          {
+            "generalId": "quan-vu",
+            "generalNameVi": "Quan Vũ",
+            "tactic1Vi": "Đột Kích Linh Hoạt",
+            "tactic2Vi": "Nước Dìm Bảy Quân"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3-set-2",
+    "season": 3,
+    "nameVi": "Nhiều đỏ",
+    "phaseVi": "S3 sau ngày 9",
+    "teams": [
+      {
+        "nameVi": "Đội 1",
+        "formationVi": "Hình Quạt",
+        "members": [
+          {
+            "generalId": "tao-thao",
+            "generalNameVi": "Tào Tháo",
+            "tactic1Vi": "Né Tránh Nhuệ Khí",
+            "tactic2Vi": "Lấy Tĩnh Chế Động"
+          },
+          {
+            "generalId": "tuan-uc",
+            "generalNameVi": "Tuân Úc",
+            "tactic1Vi": "Kỳ Chính Tương Sinh",
+            "tactic2Vi": "Thanh Nang Cấp Cứu"
+          },
+          {
+            "generalId": "tu-ma-y",
+            "generalNameVi": "Tư Mã Ý",
+            "tactic1Vi": "Hiểu Rõ Thực Hư",
+            "tactic2Vi": "Sét Đánh Trên Đầu"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 2",
+        "formationVi": "Cánh Nhạn",
+        "members": [
+          {
+            "generalId": "chu-du",
+            "generalNameVi": "Chu Du",
+            "tactic1Vi": "Càng Thắng Càng Mạnh",
+            "tactic2Vi": "Hiền Tài Phò Tá"
+          },
+          {
+            "generalId": "chu-thai",
+            "generalNameVi": "Chu Thái",
+            "tactic1Vi": "Vững Như Thành Đồng",
+            "tactic2Vi": "Bóc Lột Tàn Nhẫn"
+          },
+          {
+            "generalId": "hoang-cai",
+            "generalNameVi": "Hoàng Cái",
+            "tactic1Vi": "Thần Linh Giúp Sức",
+            "tactic2Vi": "Vạch Đường Chỉ Lối"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 3",
+        "formationVi": "Hình Chóp",
+        "members": [
+          {
+            "generalId": "dieu-thuyen",
+            "generalNameVi": "Điêu Thuyền",
+            "tactic1Vi": "Kim Thành",
+            "tactic2Vi": "Quan Sát Tinh Tường"
+          },
+          {
+            "generalId": "trieu-van",
+            "generalNameVi": "Triệu Vân",
+            "tactic1Vi": "Không Thể Ngăn Chặn",
+            "tactic2Vi": "Vượt Khó Diệt Địch"
+          },
+          {
+            "generalId": "cam-phu-nhan",
+            "generalNameVi": "Cam Phu Nhân",
+            "tactic1Vi": "Đồng Lòng Vượt Khó",
+            "tactic2Vi": "Khinh Trang Chi Viện"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 4",
+        "formationVi": "Yển Nguyệt",
+        "members": [
+          {
+            "generalId": "lu-bo",
+            "generalNameVi": "Lữ Bố",
+            "tactic1Vi": "Thiết Kỵ Càn Quét",
+            "tactic2Vi": "Binh Quý Thần Tốc"
+          },
+          {
+            "generalId": "tran-cung",
+            "generalNameVi": "Trần Cung",
+            "tactic1Vi": "Mặc Giáp Cầm Binh",
+            "tactic2Vi": "Xả Thân Vì Nghĩa"
+          },
+          {
+            "generalId": "nhac-tien",
+            "generalNameVi": "Nhạc Tiến",
+            "tactic1Vi": "Bát Chiến",
+            "tactic2Vi": "Chí Lớn Vượt Khó"
+          }
+        ]
+      },
+      {
+        "nameVi": "Đội 5",
+        "formationVi": "Chữ Nhất",
+        "members": [
+          {
+            "generalId": "luu-bi",
+            "generalNameVi": "Lưu Bị",
+            "tactic1Vi": "Bách Chiến Bất Bại",
+            "tactic2Vi": "Thu Quân Nghỉ Ngơi"
+          },
+          {
+            "generalId": "truong-phi",
+            "generalNameVi": "Trương Phi",
+            "tactic1Vi": "Phất Cờ Khởi Nghĩa",
+            "tactic2Vi": "Trảm Tướng Đoạt Cờ"
+          },
+          {
+            "generalId": "quan-vu",
+            "generalNameVi": "Quan Vũ",
+            "tactic1Vi": "Đột Kích Linh Hoạt",
+            "tactic2Vi": "Nước Dìm Bảy Quân"
+          }
+        ]
+      }
+    ]
+  }
+]

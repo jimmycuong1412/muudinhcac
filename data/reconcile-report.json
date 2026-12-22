@@ -1,0 +1,630 @@
+{
+  "generalsMissing": [
+    {
+      "nameVi": "Trương Lương",
+      "stubId": "truong-luong",
+      "season": 1
+    },
+    {
+      "nameVi": "Chân Lạc",
+      "stubId": "chan-lac",
+      "season": 1
+    },
+    {
+      "nameVi": "Trần Cung",
+      "stubId": "tran-cung",
+      "season": 2
+    },
+    {
+      "nameVi": "Lục Tốn",
+      "stubId": "luc-ton",
+      "season": 2
+    },
+    {
+      "nameVi": "Mã Vân Lộc",
+      "stubId": "ma-van-loc",
+      "season": 2
+    },
+    {
+      "nameVi": "Lục Kháng",
+      "stubId": "luc-khang",
+      "season": 2
+    },
+    {
+      "nameVi": "Điền Phong",
+      "stubId": "dien-phong",
+      "season": 2
+    },
+    {
+      "nameVi": "Tôn Kiên (Truyện)",
+      "stubId": "ton-kien-truyen",
+      "season": 2,
+      "note": "biến thể (Truyện): stub riêng, không gộp vào tướng gốc"
+    },
+    {
+      "nameVi": "Đổng Trác (Truyện)",
+      "stubId": "dong-trac-truyen",
+      "season": 2,
+      "note": "biến thể (Truyện): stub riêng, không gộp vào tướng gốc"
+    },
+    {
+      "nameVi": "Nhạc Tiến",
+      "stubId": "nhac-tien",
+      "season": 3
+    },
+    {
+      "nameVi": "Tư Mã Ý",
+      "stubId": "tu-ma-y",
+      "season": 3
+    },
+    {
+      "nameVi": "Cam Phu Nhân",
+      "stubId": "cam-phu-nhan",
+      "season": 3
+    },
+    {
+      "nameVi": "Công Tôn Toản",
+      "stubId": "cong-ton-toan",
+      "season": 3
+    }
+  ],
+  "tacticsMissing": [
+    {
+      "nameVi": "Né Tránh Nhuệ Khí",
+      "stubId": "ne-tranh-nhue-khi",
+      "season": 1
+    },
+    {
+      "nameVi": "Chặn Đường Lương Địch",
+      "stubId": "chan-duong-luong-dich",
+      "season": 1
+    },
+    {
+      "nameVi": "Vững Như Bàn Thạch",
+      "stubId": "vung-nhu-ban-thach",
+      "season": 1
+    },
+    {
+      "nameVi": "Cuồng Phong Nổi Lên",
+      "stubId": "cuong-phong-noi-len",
+      "season": 1
+    },
+    {
+      "nameVi": "Liệu Sự Như Thần",
+      "stubId": "lieu-su-nhu-than",
+      "season": 1
+    },
+    {
+      "nameVi": "Lửa Rực Đốt Doanh",
+      "stubId": "lua-ruc-dot-doanh",
+      "season": 1
+    },
+    {
+      "nameVi": "Hỏa Vũ",
+      "stubId": "hoa-vu",
+      "season": 1
+    },
+    {
+      "nameVi": "Hiền Tài Phò Tá",
+      "stubId": "hien-tai-pho-ta",
+      "season": 1
+    },
+    {
+      "nameVi": "Trù Hoạch",
+      "stubId": "tru-hoach",
+      "season": 1
+    },
+    {
+      "nameVi": "Nói Cười Diệt Địch",
+      "stubId": "noi-cuoi-diet-dich",
+      "season": 1
+    },
+    {
+      "nameVi": "Đúc Giáp Hạ Khiên",
+      "stubId": "duc-giap-ha-khien",
+      "season": 1
+    },
+    {
+      "nameVi": "Vạch Đường Chỉ Lối",
+      "stubId": "vach-duong-chi-loi",
+      "season": 1
+    },
+    {
+      "nameVi": "Không Thể Ngăn Chặn",
+      "stubId": "khong-the-ngan-chan",
+      "season": 1
+    },
+    {
+      "nameVi": "Gió Lành Trừ Bệnh",
+      "stubId": "gio-lanh-tru-benh",
+      "season": 1
+    },
+    {
+      "nameVi": "Bách Chiến Bất Bại",
+      "stubId": "bach-chien-bat-bai",
+      "season": 1
+    },
+    {
+      "nameVi": "Hết Lòng Tương Trợ",
+      "stubId": "het-long-tuong-tro",
+      "season": 1
+    },
+    {
+      "nameVi": "Bát Chiến",
+      "stubId": "bat-chien",
+      "season": 1
+    },
+    {
+      "nameVi": "Thế Chẻ Tre",
+      "stubId": "the-che-tre",
+      "season": 1
+    },
+    {
+      "nameVi": "Nước Dìm Bảy Quân",
+      "stubId": "nuoc-dim-bay-quan",
+      "season": 1
+    },
+    {
+      "nameVi": "Một Kế Quyết Thắng",
+      "stubId": "mot-ke-quyet-thang",
+      "season": 1
+    },
+    {
+      "nameVi": "Bóc Lột Tàn Nhẫn",
+      "stubId": "boc-lot-tan-nhan",
+      "season": 1
+    },
+    {
+      "nameVi": "Thần Linh Giúp Sức",
+      "stubId": "than-linh-giup-suc",
+      "season": 1
+    },
+    {
+      "nameVi": "Thanh Nang Cấp Cứu",
+      "stubId": "thanh-nang-cap-cuu",
+      "season": 1
+    },
+    {
+      "nameVi": "Mặc Giáp Cầm Binh",
+      "stubId": "mac-giap-cam-binh",
+      "season": 1
+    },
+    {
+      "nameVi": "Chí Lớn Vượt Khó",
+      "stubId": "chi-lon-vuot-kho",
+      "season": 1
+    },
+    {
+      "nameVi": "Khinh Trang Chi Viện",
+      "stubId": "khinh-trang-chi-vien",
+      "season": 1
+    },
+    {
+      "nameVi": "Binh Quý Thần Tốc",
+      "stubId": "binh-quy-than-toc",
+      "season": 1
+    },
+    {
+      "nameVi": "Đánh Bất Ngờ",
+      "stubId": "danh-bat-ngo",
+      "season": 1
+    },
+    {
+      "nameVi": "Văn Võ Song Toàn",
+      "stubId": "van-vo-song-toan",
+      "season": 1
+    },
+    {
+      "nameVi": "Xả Thân Vì Nghĩa",
+      "stubId": "xa-than-vi-nghia",
+      "season": 1
+    },
+    {
+      "nameVi": "Thiết Kỵ Càn Quét",
+      "stubId": "thiet-ky-can-quet",
+      "season": 1
+    },
+    {
+      "nameVi": "Lấy Tĩnh Chế Động",
+      "stubId": "lay-tinh-che-dong",
+      "season": 1
+    },
+    {
+      "nameVi": "Uy Danh Hiển Hách",
+      "stubId": "uy-danh-hien-hach",
+      "season": 1
+    },
+    {
+      "nameVi": "Kỳ Môn Độn Giáp",
+      "stubId": "ky-mon-don-giap",
+      "season": 1
+    },
+    {
+      "nameVi": "Bắn Kích Viên Môn",
+      "stubId": "ban-kich-vien-mon",
+      "season": 1
+    },
+    {
+      "nameVi": "Quét Sạch Quân Thù",
+      "stubId": "quet-sach-quan-thu",
+      "season": 1
+    },
+    {
+      "nameVi": "Công Kỳ Bất Bị",
+      "stubId": "cong-ky-bat-bi",
+      "season": 1
+    },
+    {
+      "nameVi": "Hồi phục",
+      "stubId": "hoi-phuc",
+      "season": 1
+    },
+    {
+      "nameVi": "Sát thương mưu lược",
+      "stubId": "sat-thuong-muu-luoc",
+      "season": 1
+    },
+    {
+      "nameVi": "Trảm Tướng Đoạt Cờ",
+      "stubId": "tram-tuong-doat-co",
+      "season": 1
+    },
+    {
+      "nameVi": "Dồn Sức Chờ",
+      "stubId": "don-suc-cho",
+      "season": 1
+    },
+    {
+      "nameVi": "Dũng Quán Tam Quân",
+      "stubId": "dung-quan-tam-quan",
+      "season": 1
+    },
+    {
+      "nameVi": "Vạn Phu Mạc Đương",
+      "stubId": "van-phu-mac-duong",
+      "season": 1
+    },
+    {
+      "nameVi": "Lập Kế",
+      "stubId": "lap-ke",
+      "season": 1
+    },
+    {
+      "nameVi": "Thúc Thủ Vô Sách",
+      "stubId": "thuc-thu-vo-sach",
+      "season": 1
+    },
+    {
+      "nameVi": "Như Gió Xuân",
+      "stubId": "nhu-gio-xuan",
+      "season": 1
+    },
+    {
+      "nameVi": "Tật Hành Trắc Kích",
+      "stubId": "tat-hanh-trac-kich",
+      "season": 1
+    },
+    {
+      "nameVi": "Khuất Nhân Chi Binh",
+      "stubId": "khuat-nhan-chi-binh",
+      "season": 1
+    },
+    {
+      "nameVi": "Thu Quân Nghỉ Ngơi",
+      "stubId": "thu-quan-nghi-ngoi",
+      "season": 1
+    },
+    {
+      "nameVi": "Sét Đánh Trên Đầu",
+      "stubId": "set-danh-tren-dau",
+      "season": 1
+    },
+    {
+      "nameVi": "Càng Thắng Càng Mạnh",
+      "stubId": "cang-thang-cang-manh",
+      "season": 2
+    },
+    {
+      "nameVi": "Vượt Khó Diệt Địch",
+      "stubId": "vuot-kho-diet-dich",
+      "season": 2
+    },
+    {
+      "nameVi": "Đúc Giáp Hạ Khiên\nNé Tránh Nhuệ Khí",
+      "stubId": "duc-giap-ha-khien-ne-tranh-nhue-khi",
+      "season": 2
+    },
+    {
+      "nameVi": "Vững Như Thành Đồng",
+      "stubId": "vung-nhu-thanh-dong",
+      "season": 2
+    },
+    {
+      "nameVi": "Thừa Cơ Lẻn Vào",
+      "stubId": "thua-co-len-vao",
+      "season": 2
+    },
+    {
+      "nameVi": "Giấu Mình Chờ Thời",
+      "stubId": "giau-minh-cho-thoi",
+      "season": 2
+    },
+    {
+      "nameVi": "Biết Người Khéo Dùng",
+      "stubId": "biet-nguoi-kheo-dung",
+      "season": 2
+    },
+    {
+      "nameVi": "Biến Hóa Khôn Lường",
+      "stubId": "bien-hoa-khon-luong",
+      "season": 2
+    },
+    {
+      "nameVi": "Gió Cuốn Mây Tàn",
+      "stubId": "gio-cuon-may-tan",
+      "season": 2
+    },
+    {
+      "nameVi": "Dáng Vẻ Dũng Mãnh",
+      "stubId": "dang-ve-dung-manh",
+      "season": 2
+    },
+    {
+      "nameVi": "Phá Trận Giải Vây",
+      "stubId": "pha-tran-giai-vay",
+      "season": 2
+    },
+    {
+      "nameVi": "Dũng Cảm Vô Song",
+      "stubId": "dung-cam-vo-song",
+      "season": 2
+    },
+    {
+      "nameVi": "Dùng Mưu Ly Gián",
+      "stubId": "dung-muu-ly-gian",
+      "season": 2
+    },
+    {
+      "nameVi": "Lửa Cháy Ngút Trời",
+      "stubId": "lua-chay-ngut-troi",
+      "season": 2
+    },
+    {
+      "nameVi": "Mượn Gió Bẻ Măng",
+      "stubId": "muon-gio-be-mang",
+      "season": 2
+    },
+    {
+      "nameVi": "Khéo Dùng Thiên Tai",
+      "stubId": "kheo-dung-thien-tai",
+      "season": 2
+    },
+    {
+      "nameVi": "Kỳ Chính Tương Sinh",
+      "stubId": "ky-chinh-tuong-sinh",
+      "season": 2
+    },
+    {
+      "nameVi": "Phá Quân Tập Địch",
+      "stubId": "pha-quan-tap-dich",
+      "season": 2
+    },
+    {
+      "nameVi": "Phong Quyển",
+      "stubId": "phong-quyen",
+      "season": 2
+    },
+    {
+      "nameVi": "Vịnh Ca Thưởng Tửu",
+      "stubId": "vinh-ca-thuong-tuu",
+      "season": 2
+    },
+    {
+      "nameVi": "Kiên Bích Thanh Dã",
+      "stubId": "kien-bich-thanh-da",
+      "season": 2
+    },
+    {
+      "nameVi": "Càng Thắng Càng Mạnh > Không Thể Ngăn Chặn > Thế Chẻ Tre",
+      "stubId": "cang-thang-cang-manh-khong-the-ngan-chan-the-che-tre",
+      "season": 3,
+      "note": "chuỗi tiến hoá \">\" giữ nguyên là một chiến pháp"
+    },
+    {
+      "nameVi": "Hiểu Rõ Thực Hư",
+      "stubId": "hieu-ro-thuc-hu",
+      "season": 3
+    },
+    {
+      "nameVi": "Rèn Giáp Luyện Quân",
+      "stubId": "ren-giap-luyen-quan",
+      "season": 3
+    },
+    {
+      "nameVi": "Đồng Lòng Vượt Khó",
+      "stubId": "dong-long-vuot-kho",
+      "season": 3
+    },
+    {
+      "nameVi": "Kim Thành",
+      "stubId": "kim-thanh",
+      "season": 3
+    },
+    {
+      "nameVi": "Như Tắm Gió Xuân",
+      "stubId": "nhu-tam-gio-xuan",
+      "season": 3
+    },
+    {
+      "nameVi": "Quan Sát Tinh Tường",
+      "stubId": "quan-sat-tinh-tuong",
+      "season": 3
+    },
+    {
+      "nameVi": "Đột Kích Linh Hoạt",
+      "stubId": "dot-kich-linh-hoat",
+      "season": 3
+    },
+    {
+      "nameVi": "Phá Đê Diệt Địch",
+      "stubId": "pha-de-diet-dich",
+      "season": 3
+    },
+    {
+      "nameVi": "Đuổi Giặc Cùng Đường",
+      "stubId": "duoi-giac-cung-duong",
+      "season": 3
+    },
+    {
+      "nameVi": "Kế Tập",
+      "stubId": "ke-tap",
+      "season": 3
+    },
+    {
+      "nameVi": "Càng Thắng Càng Mạnh > Không Thể Ngăn Chặn > Thiết Kỵ Càn Quét",
+      "stubId": "cang-thang-cang-manh-khong-the-ngan-chan-thiet-ky-can-quet",
+      "season": 3,
+      "note": "chuỗi tiến hoá \">\" giữ nguyên là một chiến pháp"
+    },
+    {
+      "nameVi": "Phất Cờ Khởi Nghĩa",
+      "stubId": "phat-co-khoi-nghia",
+      "season": 3
+    }
+  ],
+  "formationsSeen": [
+    {
+      "nameVi": "Chữ Nhất",
+      "mappedId": "hinh-nhat"
+    },
+    {
+      "nameVi": "Cánh Nhạn",
+      "mappedId": "nhan-hinh"
+    },
+    {
+      "nameVi": "Cánh Nhạn hoặc Hình Quạt( Chu Thái hàng trước)",
+      "mappedId": null
+    },
+    {
+      "nameVi": "Cánh Nhạn( Lữ Bố hàng sau)",
+      "mappedId": "nhan-hinh"
+    },
+    {
+      "nameVi": "Hình Chóp",
+      "mappedId": "truy-hinh"
+    },
+    {
+      "nameVi": "Hình Chóp(Trận Pháp Mới)",
+      "mappedId": "truy-hinh"
+    },
+    {
+      "nameVi": "Hình Chóp*",
+      "mappedId": "truy-hinh"
+    },
+    {
+      "nameVi": "Hình Quạt",
+      "mappedId": null
+    },
+    {
+      "nameVi": "Hình Quạt(Trận Pháp Mới)",
+      "mappedId": null
+    },
+    {
+      "nameVi": "Trận Hình Móc",
+      "mappedId": null
+    },
+    {
+      "nameVi": "Trận Nhạn Hành",
+      "mappedId": "nhan-hinh"
+    },
+    {
+      "nameVi": "Trận Nhất Tự",
+      "mappedId": "hinh-nhat"
+    },
+    {
+      "nameVi": "Vuông Tròn",
+      "mappedId": null
+    },
+    {
+      "nameVi": "Vảy Cá",
+      "mappedId": "ngu-lan"
+    },
+    {
+      "nameVi": "Vảy Cá*",
+      "mappedId": "ngu-lan"
+    },
+    {
+      "nameVi": "Yển Nguyệt",
+      "mappedId": "yen-nguyet"
+    }
+  ],
+  "teamsNeedingReview": [
+    "1-huyen-luong-ky-3",
+    "1-hong-nhan-cung-8",
+    "1-quan-hung-truong-luong-13",
+    "2-anh-giac-lu-3",
+    "2-cung-dong-lu-4",
+    "2-tu-chan-huong-8",
+    "2-song-hoang-luc-11",
+    "2-tao-tuan-luc-13",
+    "2-cung-hong-nhan-14",
+    "2-tu-hoang-luc-17",
+    "2-hoang-ma-ma-21",
+    "2-thuan-nhan-vuong-22",
+    "2-ho-ve-23",
+    "2-trinh-duc-24",
+    "2-tu-hoang-luc-25",
+    "2-gia-gia-cat-27",
+    "2-ton-lo-luc-28",
+    "2-chan-lac-lieu-nhat-tu-29",
+    "2-anh-dong-lu-31",
+    "2-ton-lo-luc-32",
+    "2-bach-mon-ky-37",
+    "2-nhat-tu-lieu-39",
+    "2-nhat-tu-do-thong-40",
+    "2-dien-dong-vien-42",
+    "3-lu-bo-mo-tran-2",
+    "3-tuan-thai-uy-3",
+    "3-chu-du-bao-kich-muu-luoc-4",
+    "3-tuan-thai-uy-5",
+    "3-lu-bo-mo-tran-6",
+    "3-lu-bo-mo-tran-7",
+    "3-trieu-cam-dieu-9",
+    "3-song-hoang-luc-10",
+    "3-ton-thai-luc-11",
+    "3-ton-dien-luc-13",
+    "3-ton-lo-luc-tran-chuy-14",
+    "3-trieu-cam-dieu-15",
+    "3-ton-lo-luc-tran-chuy-17",
+    "3-trieu-cam-dieu-18",
+    "3-hoang-kim-lieu-20",
+    "3-trieu-cam-quan-21",
+    "3-ton-lo-luc-22",
+    "3-tu-ma-giam-sat-thuong-kep-24",
+    "3-tao-nhan-tu-ma-25",
+    "3-hoang-ma-ma-27",
+    "3-trieu-cam-bach-ma-29",
+    "3-bach-ma-hong-nhan-30",
+    "3-ton-lo-luc-31",
+    "3-dai-kim-ma-34",
+    "3-chuyen-tri-trieu-van-35",
+    "3-dai-kim-uyen-36",
+    "3-chan-nhac-ma-37",
+    "3-tan-do-doc-38",
+    "3-tu-thu-cam-luu-39",
+    "3-gia-hu-thai-uy-40",
+    "3-song-giam-tu-ma-42",
+    "3-don-tuan-y-43",
+    "3-thinh-tuan-y-44",
+    "3-tao-nhan-thai-uy-45"
+  ],
+  "counts": {
+    "metaTeams": 117,
+    "metaTeamSets": 11,
+    "generalStubs": 13,
+    "tacticStubs": 84,
+    "formationsMapped": 11,
+    "formationsUnmapped": 5,
+    "teamsNeedingReview": 58
+  }
+}

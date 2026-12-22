@@ -2334,5 +2334,447 @@
     "note": "",
     "image": null,
     "needsReview": false
+  },
+  {
+    "id": "truong-luong",
+    "nameVi": "Trương Lương",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "chan-lac",
+    "nameVi": "Chân Lạc",
+    "nameCn": "",
+    "season": 1,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "tran-cung",
+    "nameVi": "Trần Cung",
+    "nameCn": "",
+    "season": 2,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "luc-ton",
+    "nameVi": "Lục Tốn",
+    "nameCn": "",
+    "season": 2,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "ma-van-loc",
+    "nameVi": "Mã Vân Lộc",
+    "nameCn": "",
+    "season": 2,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "luc-khang",
+    "nameVi": "Lục Kháng",
+    "nameCn": "",
+    "season": 2,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "dien-phong",
+    "nameVi": "Điền Phong",
+    "nameCn": "",
+    "season": 2,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "ton-kien-truyen",
+    "nameVi": "Tôn Kiên (Truyện)",
+    "nameCn": "",
+    "season": 2,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "dong-trac-truyen",
+    "nameVi": "Đổng Trác (Truyện)",
+    "nameCn": "",
+    "season": 2,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "nhac-tien",
+    "nameVi": "Nhạc Tiến",
+    "nameCn": "",
+    "season": 3,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "tu-ma-y",
+    "nameVi": "Tư Mã Ý",
+    "nameCn": "",
+    "season": 3,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "cam-phu-nhan",
+    "nameVi": "Cam Phu Nhân",
+    "nameCn": "",
+    "season": 3,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
+  },
+  {
+    "id": "cong-ton-toan",
+    "nameVi": "Công Tôn Toản",
+    "nameCn": "",
+    "season": 3,
+    "faction": null,
+    "troopTypes": [],
+    "quality": "",
+    "stats": {
+      "voLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "triLuc": {
+        "base": 0,
+        "growth": 0
+      },
+      "thongSoai": {
+        "base": 0,
+        "growth": 0
+      },
+      "tocDo": {
+        "base": 0,
+        "growth": 0
+      }
+    },
+    "selfTacticId": "",
+    "bondIds": [],
+    "tier": null,
+    "role": "DPS",
+    "roleSource": "suy ra",
+    "image": null,
+    "needsReview": true
   }
 ]
