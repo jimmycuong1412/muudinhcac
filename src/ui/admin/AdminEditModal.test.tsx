@@ -198,7 +198,16 @@ describe('AdminEditModal', () => {
     expect(screen.queryByLabelText('Tải ảnh lên')).toBeNull()
   })
 
-  it('Xóa: phải xác nhận; đồng ý → DELETE + reload', async () => {
+  it.each<[string, EditTarget]>([
+    ['tướng', { kind: 'generals', entity: general }],
+    ['chiến pháp', { kind: 'tactics', entity: tactic }],
+  ])('%s: chỉ sửa, không có nút Xóa', (_name, target) => {
+    renderModal({ ...target, onClose: vi.fn() })
+    expect(screen.getByRole('button', { name: 'Lưu' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Xóa' })).toBeNull()
+  })
+
+  it('Xóa (đội meta): phải xác nhận; đồng ý → DELETE + reload', async () => {
     fetchMock.mockResolvedValue(reply({ ok: true }))
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
     const onClose = vi.fn()

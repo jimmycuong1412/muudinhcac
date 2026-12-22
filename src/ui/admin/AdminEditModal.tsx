@@ -14,7 +14,7 @@ export type EditTarget =
   | { kind: 'meta_teams'; entity: MetaTeam }
 
 export type AdminEditModalProps = EditTarget & {
-  /** Đang tạo mới: không có nút Xóa. */
+  /** Đang tạo mới: không có nút Xóa (nút này vốn chỉ có ở đội meta). */
   isNew?: boolean
   onClose: () => void
 }
@@ -189,7 +189,8 @@ export function AdminEditModal({ kind, entity, isNew = false, onClose }: AdminEd
           <button type="button" onClick={onClose}>
             Hủy
           </button>
-          {!isNew && (
+          {/* Chỉ đội meta được xóa: tướng/chiến pháp không tạo lại được từ giao diện. */}
+          {!isNew && kind === 'meta_teams' && (
             <button type="button" className="tb-modal-delete" disabled={busy} onClick={onDelete}>
               Xóa
             </button>
