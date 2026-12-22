@@ -1,112 +1,257 @@
 {
-  "image5.png": {
-    "kind": "formation",
-    "target": "hinh-nhat",
-    "out": "img/formations/hinh-nhat.png"
-  },
-  "image15.png": {
-    "kind": "formation",
-    "target": "vo-phong",
-    "out": "img/formations/vo-phong.png"
-  },
-  "image10.png": {
-    "kind": "formation",
-    "target": "nhan-hinh",
-    "out": "img/formations/nhan-hinh.png"
-  },
-  "image3.png": {
-    "kind": "formation",
-    "target": "phong-thi",
-    "out": "img/formations/phong-thi.png"
-  },
-  "image9.png": {
-    "kind": "formation",
-    "target": "truy-hinh",
-    "out": "img/formations/truy-hinh.png"
-  },
-  "image2.png": {
-    "kind": "formation",
-    "target": "ngu-lan",
-    "out": "img/formations/ngu-lan.png"
-  },
-  "image12.png": {
-    "kind": "formation",
-    "target": "co-hinh",
-    "out": "img/formations/co-hinh.png"
-  },
-  "image19.png": {
-    "kind": "formation",
-    "target": "yen-nguyet",
-    "out": "img/formations/yen-nguyet.png"
-  },
-  "image1.png": {
-    "kind": "portrait",
+  "image32.jpg": {
+    "kind": "general",
     "target": "gia-cat-luong",
-    "out": "img/generals/gia-cat-luong.png"
+    "out": "img/generals/gia-cat-luong.jpg"
   },
-  "image6.png": {
-    "kind": "portrait",
+  "image11.jpg": {
+    "kind": "general",
     "target": "chu-du",
-    "out": "img/generals/chu-du.png"
+    "out": "img/generals/chu-du.jpg"
   },
-  "image7.png": {
-    "kind": "portrait",
+  "image15.jpg": {
+    "kind": "general",
     "target": "ma-sieu",
-    "out": "img/generals/ma-sieu.png"
+    "out": "img/generals/ma-sieu.jpg"
   },
-  "image11.png": {
-    "kind": "portrait",
+  "image21.jpg": {
+    "kind": "general",
     "target": "trieu-van",
-    "out": "img/generals/trieu-van.png"
+    "out": "img/generals/trieu-van.jpg"
   },
-  "image4.png": {
-    "kind": "portrait",
-    "target": "ton-quyen",
-    "out": "img/generals/ton-quyen.png"
+  "image2.jpg": {
+    "kind": "general",
+    "target": "quan-vu",
+    "out": "img/generals/quan-vu.jpg"
   },
-  "image8.png": {
-    "kind": "portrait",
+  "image4.jpg": {
+    "kind": "general",
+    "target": "truong-phi",
+    "out": "img/generals/truong-phi.jpg"
+  },
+  "image40.jpg": {
+    "kind": "general",
+    "target": "truong-giac",
+    "out": "img/generals/truong-giac.jpg"
+  },
+  "image12.jpg": {
+    "kind": "general",
+    "target": "ton-thuong-huong",
+    "out": "img/generals/ton-thuong-huong.jpg"
+  },
+  "image37.jpg": {
+    "kind": "general",
+    "target": "lu-bo",
+    "out": "img/generals/lu-bo.jpg"
+  },
+  "image8.jpg": {
+    "kind": "general",
+    "target": "hoang-trung",
+    "out": "img/generals/hoang-trung.jpg"
+  },
+  "image29.jpg": {
+    "kind": "general",
+    "target": "quach-gia",
+    "out": "img/generals/quach-gia.jpg"
+  },
+  "image33.jpg": {
+    "kind": "general",
+    "target": "dong-trac",
+    "out": "img/generals/dong-trac.jpg"
+  },
+  "image23.jpg": {
+    "kind": "general",
+    "target": "vien-thieu",
+    "out": "img/generals/vien-thieu.jpg"
+  },
+  "image18.jpg": {
+    "kind": "general",
+    "target": "dieu-thuyen",
+    "out": "img/generals/dieu-thuyen.jpg"
+  },
+  "image22.jpg": {
+    "kind": "general",
     "target": "tao-thao",
-    "out": "img/generals/tao-thao.png"
+    "out": "img/generals/tao-thao.jpg"
   },
-  "image14.png": {
-    "kind": "tactic-card",
-    "target": "gia-cat-luong",
-    "out": null
+  "image31.jpg": {
+    "kind": "general",
+    "target": "ton-quyen",
+    "out": "img/generals/ton-quyen.jpg"
   },
-  "image16.png": {
-    "kind": "tactic-card",
-    "target": "chu-du",
-    "out": null
+  "image30.jpg": {
+    "kind": "general",
+    "target": "hoang-cai",
+    "out": "img/generals/hoang-cai.jpg"
+  },
+  "image28.jpg": {
+    "kind": "general",
+    "target": "dai-kieu",
+    "out": "img/generals/dai-kieu.jpg"
+  },
+  "image5.jpg": {
+    "kind": "general",
+    "target": "luu-bi",
+    "out": "img/generals/luu-bi.jpg"
+  },
+  "image42.jpg": {
+    "kind": "general",
+    "target": "ton-sach",
+    "out": "img/generals/ton-sach.jpg"
+  },
+  "image35.jpg": {
+    "kind": "general",
+    "target": "ha-hau-uyen",
+    "out": "img/generals/ha-hau-uyen.jpg"
+  },
+  "image53.jpg": {
+    "kind": "general",
+    "target": "trinh-duc",
+    "out": "img/generals/trinh-duc.jpg"
+  },
+  "image48.jpg": {
+    "kind": "general",
+    "target": "truong-bao",
+    "out": "img/generals/truong-bao.jpg"
+  },
+  "image44.jpg": {
+    "kind": "general",
+    "target": "bang-duc",
+    "out": "img/generals/bang-duc.jpg"
+  },
+  "image41.jpg": {
+    "kind": "general",
+    "target": "dien-vi",
+    "out": "img/generals/dien-vi.jpg"
+  },
+  "image34.jpg": {
+    "kind": "general",
+    "target": "ha-hau-don",
+    "out": "img/generals/ha-hau-don.jpg"
+  },
+  "image36.jpg": {
+    "kind": "general",
+    "target": "tu-thinh",
+    "out": "img/generals/tu-thinh.jpg"
+  },
+  "image43.jpg": {
+    "kind": "general",
+    "target": "tao-nhan",
+    "out": "img/generals/tao-nhan.jpg"
+  },
+  "image45.jpg": {
+    "kind": "general",
+    "target": "dang-ngai",
+    "out": "img/generals/dang-ngai.jpg"
+  },
+  "image38.jpg": {
+    "kind": "general",
+    "target": "hoang-nguyet-anh",
+    "out": "img/generals/hoang-nguyet-anh.jpg"
+  },
+  "image25.jpg": {
+    "kind": "general",
+    "target": "thai-van-co",
+    "out": "img/generals/thai-van-co.jpg"
+  },
+  "image59.jpg": {
+    "kind": "general",
+    "target": "lo-tuc",
+    "out": "img/generals/lo-tuc.jpg"
+  },
+  "image3.jpg": {
+    "kind": "general",
+    "target": "tieu-kieu",
+    "out": "img/generals/tieu-kieu.jpg"
+  },
+  "image56.jpg": {
+    "kind": "general",
+    "target": "truong-lieu",
+    "out": "img/generals/truong-lieu.jpg"
+  },
+  "image9.jpg": {
+    "kind": "general",
+    "target": "tuan-uc",
+    "out": "img/generals/tuan-uc.jpg"
+  },
+  "image46.jpg": {
+    "kind": "general",
+    "target": "ton-kien",
+    "out": "img/generals/ton-kien.jpg"
+  },
+  "image61.jpg": {
+    "kind": "general",
+    "target": "van-xu",
+    "out": "img/generals/van-xu.jpg"
+  },
+  "image39.jpg": {
+    "kind": "general",
+    "target": "tu-thu",
+    "out": "img/generals/tu-thu.jpg"
+  },
+  "image50.jpg": {
+    "kind": "general",
+    "target": "chu-thai",
+    "out": "img/generals/chu-thai.jpg"
+  },
+  "image57.jpg": {
+    "kind": "general",
+    "target": "gia-hu",
+    "out": "img/generals/gia-hu.jpg"
   },
   "image20.png": {
-    "kind": "tactic-card",
-    "target": "ton-quyen",
-    "out": null
+    "kind": "general",
+    "target": "truong-luong",
+    "out": "img/generals/truong-luong.png"
   },
-  "image18.png": {
-    "kind": "tactic-card",
-    "target": "tao-thao",
-    "out": null
+  "image1.jpg": {
+    "kind": "general",
+    "target": "chan-lac",
+    "out": "img/generals/chan-lac.jpg"
   },
-  "image13.png": {
-    "kind": "tactic-card",
-    "target": "luu-bi",
-    "out": null
+  "image49.jpg": {
+    "kind": "general",
+    "target": "tran-cung",
+    "out": "img/generals/tran-cung.jpg"
   },
-  "image22.png": {
-    "kind": "tactic-card",
-    "target": "quan-vu",
-    "out": null
+  "image52.jpg": {
+    "kind": "general",
+    "target": "luc-ton",
+    "out": "img/generals/luc-ton.jpg"
   },
-  "image21.png": {
-    "kind": "tactic-card",
-    "target": "truong-phi",
-    "out": null
+  "image55.jpg": {
+    "kind": "general",
+    "target": "ma-van-loc",
+    "out": "img/generals/ma-van-loc.jpg"
   },
-  "image17.png": {
-    "kind": "banner",
-    "target": "banner",
-    "out": null
+  "image60.jpg": {
+    "kind": "general",
+    "target": "luc-khang",
+    "out": "img/generals/luc-khang.jpg"
+  },
+  "image51.jpg": {
+    "kind": "general",
+    "target": "dien-phong",
+    "out": "img/generals/dien-phong.jpg"
+  },
+  "image58.jpg": {
+    "kind": "general",
+    "target": "nhac-tien",
+    "out": "img/generals/nhac-tien.jpg"
+  },
+  "image47.jpg": {
+    "kind": "general",
+    "target": "tu-ma-y",
+    "out": "img/generals/tu-ma-y.jpg"
+  },
+  "image54.jpg": {
+    "kind": "general",
+    "target": "cam-phu-nhan",
+    "out": "img/generals/cam-phu-nhan.jpg"
+  },
+  "image62.jpg": {
+    "kind": "general",
+    "target": "cong-ton-toan",
+    "out": "img/generals/cong-ton-toan.jpg"
   }
 }

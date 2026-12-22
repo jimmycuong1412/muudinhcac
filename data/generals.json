@@ -38,7 +38,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "Tướng Trí Lực chống chịu mạnh nhất (Mạnh nhất Pháp sư Tanker), có thể xếp hàng trước hoặc hàng sau.",
-    "image": "img/generals/gia-cat-luong.png",
+    "image": "img/generals/gia-cat-luong.jpg",
     "needsReview": false
   },
   {
@@ -80,7 +80,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "Phối hợp trạng thái tiêu cực, sát thương bùng nổ cực cao.",
-    "image": "img/generals/chu-du.png",
+    "image": "img/generals/chu-du.jpg",
     "needsReview": false
   },
   {
@@ -120,7 +120,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "Binh đao áp đảo, sát thương đòn đánh thường cực mạnh. 1 trong những tướng sử dụng Chiến Pháp Đột Kích khoẻ nhất nhì Mùa 1.",
-    "image": "img/generals/ma-sieu.png",
+    "image": "img/generals/ma-sieu.jpg",
     "needsReview": false
   },
   {
@@ -160,7 +160,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "Mới được Buff lần 1, vừa có sát thương nhiều vừa tạo Meta Né Tránh liên hoàn!",
-    "image": "img/generals/trieu-van.png",
+    "image": "img/generals/trieu-van.jpg",
     "needsReview": false
   },
   {
@@ -202,7 +202,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "1 trong Ngũ Hổ Tướng, và cũng là tướng anh em F2P yêu thích với khả năng sốc st Binh Đao tốt.",
-    "image": null,
+    "image": "img/generals/quan-vu.jpg",
     "needsReview": false
   },
   {
@@ -243,7 +243,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "1 trong Ngũ Hổ Tướng, cũng giống như Q.Vũ nhưng T.Phi lại có ưu điểm vượt trội hơn nhẹ nhẹ ở mảng Khai Hoang cho Newbie.",
-    "image": null,
+    "image": "img/generals/truong-phi.jpg",
     "needsReview": false
   },
   {
@@ -283,7 +283,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/truong-giac.jpg",
     "needsReview": false
   },
   {
@@ -324,7 +324,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/ton-thuong-huong.jpg",
     "needsReview": false
   },
   {
@@ -365,7 +365,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/lu-bo.jpg",
     "needsReview": false
   },
   {
@@ -405,7 +405,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/hoang-trung.jpg",
     "needsReview": false
   },
   {
@@ -444,7 +444,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/quach-gia.jpg",
     "needsReview": false
   },
   {
@@ -483,7 +483,7 @@
     "role": "Tank",
     "roleSource": "meta",
     "note": "Có thể làm tướng DPS chính của team hoặc Tanker, gánh team mạnh mẽ nhất.",
-    "image": null,
+    "image": "img/generals/dong-trac.jpg",
     "needsReview": false
   },
   {
@@ -522,7 +522,7 @@
     "role": "Tank",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/vien-thieu.jpg",
     "needsReview": false
   },
   {
@@ -562,7 +562,7 @@
     "role": "Tank",
     "roleSource": "meta",
     "note": "Khống chế nặng đô, gây sát thương trung bình toàn trận đấu.",
-    "image": null,
+    "image": "img/generals/dieu-thuyen.jpg",
     "needsReview": false
   },
   {
@@ -603,7 +603,7 @@
     "role": "Tank",
     "roleSource": "meta",
     "note": "1 trong 3 Vua khá dễ kiếm cũng như sử dụng nhiều khi phối đội hình với các tướng Ngụy Quốc. Có khả mix được với rất nhiều đội hình khác không riêng gì tướng Nguỵ nhờ vào việc Tháo cung cấp giảm sát thương cho team, hồi máu theo Thống Soái/Trí Lực →Phối team đa dạng!",
-    "image": "img/generals/tao-thao.png",
+    "image": "img/generals/tao-thao.jpg",
     "needsReview": false
   },
   {
@@ -645,7 +645,7 @@
     "role": "Tank",
     "roleSource": "meta",
     "note": "1 trong 3 Vua khá dễ kiếm cũng như sử dụng nhiều khi phối đội hình với các tướng Đông Ngô. Vừa có sát thương đầu ra mạnh nếu sử dụng các chiến pháp gây st Trí lực, vừa có khả năng hỗ trợ giảm chỉ số của Địch, vừa có khả năng buff cho Đội hình →Quá hữu dụng!",
-    "image": "img/generals/ton-quyen.png",
+    "image": "img/generals/ton-quyen.jpg",
     "needsReview": false
   },
   {
@@ -686,7 +686,7 @@
     "role": "Tank",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/hoang-cai.jpg",
     "needsReview": false
   },
   {
@@ -726,7 +726,7 @@
     "role": "Support",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/dai-kieu.jpg",
     "needsReview": false
   },
   {
@@ -768,7 +768,7 @@
     "role": "Support",
     "roleSource": "meta",
     "note": "1 trong 3 Vua khá dễ kiếm cũng như sử dụng nhiều khi phối đội hình với các tướng Thục Hán. Ông hoàng Hồi Phục và buff tăng Thống Soái cho cả team, có khả năng xóa 1 loại trạng thái bất lợi cho team. Nếu anh em cần tướng hồi phục thuần túy thì Bị chắc chắn không thể nào bỏ lỡ được!",
-    "image": null,
+    "image": "img/generals/luu-bi.jpg",
     "needsReview": false
   },
   {
@@ -809,7 +809,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/ton-sach.jpg",
     "needsReview": false
   },
   {
@@ -848,7 +848,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/ha-hau-uyen.jpg",
     "needsReview": false
   },
   {
@@ -887,7 +887,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/trinh-duc.jpg",
     "needsReview": false
   },
   {
@@ -966,7 +966,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/truong-bao.jpg",
     "needsReview": false
   },
   {
@@ -1003,7 +1003,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/bang-duc.jpg",
     "needsReview": false
   },
   {
@@ -1202,7 +1202,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/dien-vi.jpg",
     "needsReview": false
   },
   {
@@ -1241,7 +1241,7 @@
     "role": "Tank",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/ha-hau-don.jpg",
     "needsReview": false
   },
   {
@@ -1280,7 +1280,7 @@
     "role": "Tank",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/tu-thinh.jpg",
     "needsReview": false
   },
   {
@@ -1398,7 +1398,7 @@
     "role": "Tank",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/tao-nhan.jpg",
     "needsReview": false
   },
   {
@@ -1435,7 +1435,7 @@
     "role": "Support",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/dang-ngai.jpg",
     "needsReview": false
   },
   {
@@ -1474,7 +1474,7 @@
     "role": "Support",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/hoang-nguyet-anh.jpg",
     "needsReview": false
   },
   {
@@ -1513,7 +1513,7 @@
     "role": "Support",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/thai-van-co.jpg",
     "needsReview": false
   },
   {
@@ -1553,7 +1553,7 @@
     "role": "Support",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/lo-tuc.jpg",
     "needsReview": false
   },
   {
@@ -1593,7 +1593,7 @@
     "role": "Support",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/tieu-kieu.jpg",
     "needsReview": false
   },
   {
@@ -1710,7 +1710,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/truong-lieu.jpg",
     "needsReview": false
   },
   {
@@ -1828,7 +1828,7 @@
     "role": "Support",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/tuan-uc.jpg",
     "needsReview": false
   },
   {
@@ -1945,7 +1945,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/ton-kien.jpg",
     "needsReview": false
   },
   {
@@ -2023,7 +2023,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/van-xu.jpg",
     "needsReview": false
   },
   {
@@ -2101,7 +2101,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/tu-thu.jpg",
     "needsReview": false
   },
   {
@@ -2254,7 +2254,7 @@
     "role": "DPS",
     "roleSource": "suy ra",
     "note": "",
-    "image": null,
+    "image": "img/generals/chu-thai.jpg",
     "needsReview": false
   },
   {
@@ -2332,7 +2332,7 @@
     "role": "DPS",
     "roleSource": "suy ra",
     "note": "",
-    "image": null,
+    "image": "img/generals/gia-hu.jpg",
     "needsReview": false
   },
   {
@@ -2366,7 +2366,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/truong-luong.png",
     "needsReview": true
   },
   {
@@ -2400,7 +2400,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/chan-lac.jpg",
     "needsReview": true
   },
   {
@@ -2434,7 +2434,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/tran-cung.jpg",
     "needsReview": true
   },
   {
@@ -2468,7 +2468,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/luc-ton.jpg",
     "needsReview": true
   },
   {
@@ -2502,7 +2502,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/ma-van-loc.jpg",
     "needsReview": true
   },
   {
@@ -2536,7 +2536,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/luc-khang.jpg",
     "needsReview": true
   },
   {
@@ -2570,7 +2570,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/dien-phong.jpg",
     "needsReview": true
   },
   {
@@ -2604,7 +2604,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/ton-kien.jpg",
     "needsReview": true
   },
   {
@@ -2638,7 +2638,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/dong-trac.jpg",
     "needsReview": true
   },
   {
@@ -2672,7 +2672,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/nhac-tien.jpg",
     "needsReview": true
   },
   {
@@ -2706,7 +2706,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/tu-ma-y.jpg",
     "needsReview": true
   },
   {
@@ -2740,7 +2740,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/cam-phu-nhan.jpg",
     "needsReview": true
   },
   {
@@ -2774,7 +2774,7 @@
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
-    "image": null,
+    "image": "img/generals/cong-ton-toan.jpg",
     "needsReview": true
   }
 ]
