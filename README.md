@@ -8,7 +8,8 @@ profile ("ghép được / còn thiếu"). Không còn chấm điểm tự độ
 
 - **Dữ liệu:** có đội hình meta cho **S1, S2, S3** (chia theo mùa). S4+ và sự kiện là kế hoạch
   sau. Một số tướng/chiến pháp mới (S2/S3) hiện là **mục chờ rà** (chỉ có tên, chưa đủ chỉ
-  số/hiệu ứng) — được đánh dấu "cần rà" trong giao diện. Xem mục "Cập nhật dữ liệu game".
+  số/hiệu ứng): **13 tướng** và **84 chiến pháp** — được đánh dấu "cần rà" trong giao diện.
+  Xem mục "Cập nhật dữ liệu game".
 - **Nền tảng:** Vite + React + TypeScript (web) · Cloudflare Pages Functions (`functions/api/`, API) ·
   Cloudflare D1 (cơ sở dữ liệu profile). Chạy trọn trên **gói miễn phí của Cloudflare**.
 - Thiết kế hiện hành: `docs/specs/2026-12-22-meta-catalog-redesign.md`.
