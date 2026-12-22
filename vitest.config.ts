@@ -38,6 +38,7 @@ export default defineConfig({
               compatibilityDate: '2026-08-22',
               compatibilityFlags: ['nodejs_compat'],
               d1Databases: { DB: 'team-builder-test' },
+              r2Buckets: ['IMAGES'],
               // Chuyển danh sách migration vào môi trường test để setup áp dụng.
               bindings: { TEST_MIGRATIONS: migrations },
             },

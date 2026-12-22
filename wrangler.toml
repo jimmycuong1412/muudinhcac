@@ -9,3 +9,9 @@ pages_build_output_dir = "./dist"
 binding = "DB"
 database_name = "team-builder"
 database_id = "02288fda-f8ff-46bf-8a76-2149806eac3e"
+
+# R2 binding: ảnh admin upload (functions/api/admin/upload.ts, functions/img/r2/).
+# Bucket phải được tạo trước khi deploy:  wrangler r2 bucket create team-builder-images
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "team-builder-images"

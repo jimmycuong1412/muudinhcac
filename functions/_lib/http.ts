@@ -5,6 +5,8 @@
  * KHÔNG BAO GIỜ log pin hay token. Thông báo lỗi đăng nhập phải GIỐNG NHAU cho
  * "sai tên" và "sai pin" để không lộ danh sách tên (chống user enumeration).
  */
+import { ForbiddenError, requireAdmin, UnauthorizedError } from './auth';
+import type { ProfileRow } from './profile';
 
 /** Thông báo lỗi đăng nhập DÙNG CHUNG cho sai-tên và sai-pin (mục 8). */
 export const LOGIN_FAILED_MESSAGE = 'Tên hoặc mã PIN không đúng';
@@ -19,6 +21,26 @@ export function json(data: unknown, status = 200): Response {
 /** Trả về Response lỗi dạng { error: message }. */
 export function errorResponse(message: string, status: number, extra?: Record<string, unknown>): Response {
   return json({ error: message, ...(extra ?? {}) }, status);
+}
+
+/**
+ * Bọc handler chỉ dành cho admin: gọi requireAdmin trước, rồi mới chạy handler.
+ * Chưa đăng nhập → 401, không phải admin → 403 (không có middleware lỗi chung).
+ */
+export function adminRoute<E extends { DB: D1Database }>(
+  handler: (context: Parameters<PagesFunction<E>>[0], admin: ProfileRow) => Response | Promise<Response>,
+): PagesFunction<E> {
+  return async (context) => {
+    let admin: ProfileRow;
+    try {
+      admin = await requireAdmin(context.request, context.env);
+    } catch (err) {
+      if (err instanceof UnauthorizedError) return errorResponse(err.message, 401);
+      if (err instanceof ForbiddenError) return errorResponse(err.message, 403);
+      throw err;
+    }
+    return handler(context, admin);
+  };
 }
 
 /** Đọc body JSON; trả null nếu không phải JSON hợp lệ (không ném). */
