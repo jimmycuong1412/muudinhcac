@@ -206,6 +206,70 @@ describe('PUT: tham chiếu loadGameData không kiểm', () => {
   });
 });
 
+describe('bản ghi sai cấu trúc không gây 500', () => {
+  const nulls = [null, null, null, null, null];
+  const fiveTeams = (first: unknown) => [first, ...(SOURCE.meta_team_sets as Obj[])[0].teams.slice(1)];
+
+  it.each([
+    ['teams toàn null', nulls],
+    ['teams không phải mảng', 'abcde'],
+    ['teams là object có length 5', { length: 5 }],
+    ['1 đội thiếu members', fiveTeams({})],
+    ['members không phải mảng', fiveTeams({ members: 'abc' })],
+  ])('PUT meta_team_set %s → 422, không lưu', async (_label, teams) => {
+    const token = await createToken(true);
+    const original = (await list('metaTeamSets'))[0];
+    const res = await send('PUT', token, 'meta_team_sets', original.id, { ...original, teams });
+    expect(res.status).toBe(422);
+    expect(await errorOf(res)).toContain('Dữ liệu không hợp lệ');
+    expect((await list('metaTeamSets'))[0]).toEqual(original);
+    expect(await gameDataVersion(db)).toBe(SEEDED_AT);
+  });
+
+  it.each([['abc'], [{ length: 3 }], [[null, null, null]]])('PUT meta_team members=%j → 422', async (members) => {
+    const token = await createToken(true);
+    const original = (await list('metaTeams'))[0];
+    const res = await send('PUT', token, 'meta_teams', original.id, { ...original, members });
+    expect(res.status).toBe(422);
+    expect((await list('metaTeams'))[0]).toEqual(original);
+  });
+
+  async function insertRaw(table: string, data: Obj) {
+    await db
+      .prepare(`INSERT INTO ${table} (id, data, updated_at) VALUES (?1, ?2, ?3)`)
+      .bind(data.id, JSON.stringify(data), SEEDED_AT)
+      .run();
+  }
+
+  async function deleteUnrelated() {
+    const token = await createToken(true);
+    await send('PUT', token, 'generals', 'tam', stub('tam'));
+    // Ghi thẳng D1 sau PUT: PUT giờ từ chối dữ liệu hỏng.
+    return async () => (await send('DELETE', token, 'generals', 'tam')).status;
+  }
+
+  it.each([
+    ['teams toàn null', nulls],
+    ['teams không phải mảng', 'abcde'],
+    ['members không phải mảng', fiveTeams({ members: 'abc' })],
+  ])('đã lưu bộ đội có %s → DELETE bản ghi không liên quan vẫn 200', async (_label, teams) => {
+    const run = await deleteUnrelated();
+    await insertRaw('meta_team_sets', { id: 'hong', teams });
+    expect(await run()).toBe(200);
+  });
+
+  // loadGameData không nạp được các bản này nên DELETE bị chặn (422), nhưng không 500.
+  it.each([
+    ['meta_team_sets', { id: 'hong', teams: null }],
+    ['meta_teams', { id: 'hong', members: null }],
+    ['meta_teams', { id: 'hong', members: [null, null, null] }],
+  ])('đã lưu %s hỏng %j → DELETE trả 422, không 500', async (table, data) => {
+    const run = await deleteUnrelated();
+    await insertRaw(table, data);
+    expect(await run()).toBe(422);
+  });
+});
+
 describe('DELETE', () => {
   it('tactic chỉ được meta_team dùng → 422 đang được dùng, không xoá', async () => {
     const token = await createToken(true);

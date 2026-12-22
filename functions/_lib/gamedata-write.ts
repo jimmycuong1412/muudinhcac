@@ -25,6 +25,23 @@ function loadError(data: RawGameData): string | null {
   }
 }
 
+/** `some` không ném khi dữ liệu đã lưu bị hỏng (không phải mảng). */
+function some<T>(value: T[] | undefined, test: (item: T) => unknown): boolean {
+  return Array.isArray(value) && value.some(test);
+}
+
+/** Lỗi nếu các mảng cấu trúc của `obj` sai dạng (sẽ làm code duyệt chúng ném lỗi → 500). */
+function malformed(table: GameDataTable, obj: Item): string | null {
+  if (table === 'meta_teams' && !Array.isArray(obj.members)) return `"${obj.id}": members phải là mảng`;
+  if (table === 'meta_team_sets') {
+    const teams = obj.teams;
+    if (!Array.isArray(teams)) return `"${obj.id}": teams phải là mảng`;
+    const bad = teams.findIndex((t) => !Array.isArray((t as { members?: unknown } | null)?.members));
+    if (bad >= 0) return `"${obj.id}": teams[${bad}] phải là object có mảng members`;
+  }
+  return null;
+}
+
 /**
  * Id không tồn tại mà bản ghi `obj` trỏ tới, ở những trường loadGameData KHÔNG kiểm.
  * null/thiếu = chưa xác định, được phép. Chỉ xét bản đang ghi.
@@ -49,7 +66,7 @@ function missingRef(data: RawGameData, table: GameDataTable, obj: Item): string 
     const set = obj as unknown as MetaTeamSet;
     const generals = ids('generals');
     set.teams.forEach((t, i) => {
-      t?.members?.forEach((m, j) => refs.push([`teams[${i}].members[${j}].generalId`, m?.generalId, generals]));
+      t.members.forEach((m, j) => refs.push([`teams[${i}].members[${j}].generalId`, m?.generalId, generals]));
     });
   }
 
@@ -71,7 +88,7 @@ export function checkPut(data: RawGameData, table: GameDataTable, obj: Item): st
     ? items.map((x) => (x.id === obj.id ? obj : x))
     : [...items, obj];
   // loadGameData trước: nó đảm bảo members/teams là mảng đúng số lượng.
-  const error = loadError({ ...data, [key]: next }) ?? missingRef(data, table, obj);
+  const error = loadError({ ...data, [key]: next }) ?? malformed(table, obj) ?? missingRef(data, table, obj);
   return error === null ? null : `Dữ liệu không hợp lệ: ${error}`;
 }
 
@@ -86,8 +103,8 @@ function usedBy(data: RawGameData, table: GameDataTable, id: string): string | n
     const g = generals.find((x) => x.selfTacticId === id);
     if (g) return `tướng "${g.id}"`;
     const mt = metaTeams.find((t) =>
-      t.members.some((m) =>
-        [m.tactic1, m.tactic2].some((c) => c?.primaryId === id || c?.alternateIds?.includes(id)),
+      some(t.members, (m) =>
+        [m?.tactic1, m?.tactic2].some((c) => c?.primaryId === id || some(c?.alternateIds, (x) => x === id)),
       ),
     );
     if (mt) return `đội meta "${mt.id}"`;
@@ -97,16 +114,16 @@ function usedBy(data: RawGameData, table: GameDataTable, id: string): string | n
     if (mt) return `đội meta "${mt.id}"`;
   }
   if (table === 'bonds') {
-    const g = generals.find((x) => x.bondIds?.includes(id));
+    const g = generals.find((x) => some(x.bondIds, (b) => b === id));
     if (g) return `tướng "${g.id}"`;
   }
   if (table === 'generals') {
-    const bond = (data.bonds as Bond[]).find((b) => b.memberIds.includes(id));
+    const bond = (data.bonds as Bond[]).find((b) => some(b.memberIds, (x) => x === id));
     if (bond) return `liên kết "${bond.id}"`;
-    const mt = metaTeams.find((t) => t.members.some((m) => m.generalId === id));
+    const mt = metaTeams.find((t) => some(t.members, (m) => m?.generalId === id));
     if (mt) return `đội meta "${mt.id}"`;
     const set = (data.metaTeamSets as MetaTeamSet[]).find((s) =>
-      s.teams.some((t) => t.members?.some((m) => m.generalId === id)),
+      some(s.teams, (t) => some(t?.members, (m) => m?.generalId === id)),
     );
     if (set) return `bộ đội meta "${set.id}"`;
   }
