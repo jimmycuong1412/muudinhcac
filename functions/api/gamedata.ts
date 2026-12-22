@@ -1,7 +1,7 @@
 /**
  * GET /api/gamedata → toàn bộ dữ liệu game (công khai, không cần đăng nhập).
  *
- * ETag = version (MAX(updated_at)); If-None-Match khớp → 304. `Cache-Control: no-cache`
+ * ETag = version (gameDataVersion); If-None-Match khớp → 304. `Cache-Control: no-cache`
  * buộc trình duyệt luôn hỏi lại, nên khách thấy thay đổi của admin ngay.
  * D1 lỗi / chưa migrate / chưa seed → 503 để UI báo lỗi và cho thử lại.
  */

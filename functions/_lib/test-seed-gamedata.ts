@@ -23,5 +23,5 @@ export async function seedGameData(db: D1Database, updatedAt: number): Promise<v
 }
 
 export async function clearGameData(db: D1Database): Promise<void> {
-  await db.batch(Object.keys(SOURCE).map((table) => db.prepare(`DELETE FROM ${table}`)));
+  await db.batch([...Object.keys(SOURCE), 'gamedata_meta'].map((table) => db.prepare(`DELETE FROM ${table}`)));
 }
