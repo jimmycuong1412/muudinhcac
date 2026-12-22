@@ -2,6 +2,7 @@ import type { GameData, General } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { ReviewBadge, AssumedRoleBadge } from '../components/badges'
+import { AdminEditButton } from '../admin/AdminEditModal'
 
 export interface GeneralDetailProps {
   general: General
@@ -31,6 +32,7 @@ export function GeneralDetail({ general, data, onBack, onSelectGeneral }: Genera
           ← Về danh sách
         </button>
       )}
+      <AdminEditButton key={general.id} kind="generals" entity={general} />
 
       <div className="tb-detail-head">
         <GeneralAvatar general={general} size={96} />

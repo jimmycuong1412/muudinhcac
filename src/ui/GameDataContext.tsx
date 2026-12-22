@@ -1,8 +1,11 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import type { GameData } from '../engine/data'
 import { fetchGameData } from './data-remote'
 
 const GameDataContext = createContext<GameData | null>(null)
+
+/** Mặc định (ngoài provider, vd test trang truyền data trực tiếp): không làm gì. */
+export const GameDataReloadContext = createContext<() => Promise<void>>(async () => {})
 
 type State = { status: 'loading' } | { status: 'error' } | { status: 'ready'; data: GameData }
 
@@ -26,6 +29,13 @@ export function GameDataProvider({ children }: { children: ReactNode }) {
       alive = false
     }
   }, [attempt])
+
+  // Tải lại sau khi admin sửa: giữ nguyên giao diện đang hiện; lỗi → ném cho người gọi,
+  // dữ liệu cũ vẫn còn.
+  const reload = useCallback(async () => {
+    const data = await fetchGameData()
+    setState({ status: 'ready', data })
+  }, [])
 
   if (state.status === 'loading') {
     return (
@@ -54,7 +64,11 @@ export function GameDataProvider({ children }: { children: ReactNode }) {
     )
   }
 
-  return <GameDataContext.Provider value={state.data}>{children}</GameDataContext.Provider>
+  return (
+    <GameDataReloadContext.Provider value={reload}>
+      <GameDataContext.Provider value={state.data}>{children}</GameDataContext.Provider>
+    </GameDataReloadContext.Provider>
+  )
 }
 
 /**
@@ -71,4 +85,9 @@ export function useGameDataOr<T>(override: T | undefined, select: (data: GameDat
 /** Dữ liệu game đã nạp. Ném nếu dùng ngoài <GameDataProvider>. */
 export function useGameData(): GameData {
   return useGameDataOr<GameData>(undefined, (data) => data)
+}
+
+/** Nạp lại dữ liệu game từ máy chủ để mọi trang thấy bản mới. */
+export function useReloadGameData(): () => Promise<void> {
+  return useContext(GameDataReloadContext)
 }

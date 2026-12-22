@@ -5,6 +5,8 @@ export type SeasonMode = 1 | 2
 export interface Profile {
   id: string
   name: string
+  /** Cờ từ /api/me, chỉ để hiện nút quản trị. */
+  isAdmin: boolean
 }
 
 export interface UiState {

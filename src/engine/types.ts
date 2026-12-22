@@ -151,6 +151,8 @@ export interface MetaTeam {
   formation: FormationChoice
   members: MetaTeamMember[]
   note?: string
+  /** Ảnh của đội (`img/r2/teams/<id>.<ext>`), hoặc null nếu chưa có. */
+  image?: string | null
   needsReview: boolean
 }
 

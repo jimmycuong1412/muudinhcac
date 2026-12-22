@@ -1,5 +1,6 @@
 import type { GameData, Tactic } from '../../engine/types'
 import { ReviewBadge } from '../components/badges'
+import { AdminEditButton } from '../admin/AdminEditModal'
 
 export interface TacticDetailProps {
   tactic: Tactic
@@ -15,6 +16,7 @@ export function TacticDetail({ tactic, onBack }: TacticDetailProps) {
           ← Về danh sách
         </button>
       )}
+      <AdminEditButton key={tactic.id} kind="tactics" entity={tactic} />
 
       <h2 style={{ margin: 0 }}>
         {tactic.nameVi} <span className="tb-card-cn">{tactic.nameCn}</span>

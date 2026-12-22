@@ -1,11 +1,11 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest'
-import { render, screen, cleanup, fireEvent } from '@testing-library/react'
+import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react'
 import type { GameData } from '../engine/data'
 
 vi.mock('./data-remote', () => ({ fetchGameData: vi.fn() }))
 
 import { fetchGameData } from './data-remote'
-import { GameDataProvider, useGameData } from './GameDataContext'
+import { GameDataProvider, useGameData, useReloadGameData } from './GameDataContext'
 import { gameData } from './data'
 
 afterEach(cleanup)
@@ -58,5 +58,46 @@ describe('GameDataProvider', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
     expect(() => render(<Probe />)).toThrow(/GameDataProvider/)
     spy.mockRestore()
+  })
+})
+
+describe('useReloadGameData', () => {
+  function ReloadProbe({ onError }: { onError?: () => void }) {
+    const data = useGameData()
+    const reload = useReloadGameData()
+    return (
+      <button type="button" onClick={() => reload().catch(() => onError?.())}>
+        số tướng: {data.generals.length}
+      </button>
+    )
+  }
+
+  it('gọi lại fetch và cập nhật data, không gỡ children', async () => {
+    const fewer = { ...gameData, generals: gameData.generals.slice(1) }
+    vi.mocked(fetchGameData).mockResolvedValueOnce(gameData).mockResolvedValueOnce(fewer)
+    render(
+      <GameDataProvider>
+        <ReloadProbe />
+      </GameDataProvider>,
+    )
+    const button = await screen.findByRole('button')
+    fireEvent.click(button)
+    await waitFor(() => expect(button).toHaveTextContent(`số tướng: ${fewer.generals.length}`))
+    expect(fetchGameData).toHaveBeenCalledTimes(2)
+    expect(button).toBeInTheDocument()
+  })
+
+  it('tải lại lỗi → giữ dữ liệu cũ và báo cho người gọi', async () => {
+    vi.mocked(fetchGameData).mockResolvedValueOnce(gameData).mockRejectedValueOnce(new Error('503'))
+    const onError = vi.fn()
+    render(
+      <GameDataProvider>
+        <ReloadProbe onError={onError} />
+      </GameDataProvider>,
+    )
+    fireEvent.click(await screen.findByRole('button'))
+    await waitFor(() => expect(onError).toHaveBeenCalled())
+    expect(screen.getByRole('button')).toHaveTextContent(`số tướng: ${gameData.generals.length}`)
+    expect(screen.queryByRole('alert')).toBeNull()
   })
 })

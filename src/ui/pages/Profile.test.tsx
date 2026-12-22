@@ -91,7 +91,7 @@ describe('Profile page', () => {
   })
 
   it('(2) màn kho mặc định chọn hết; bỏ 1 tướng thì putInventory nhận đúng id đó trong danh sách THIẾU', async () => {
-    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo' }, inventory: [] })
+    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo', isAdmin: false }, inventory: [] })
     vi.mocked(api.getToken).mockReturnValue('tok')
     vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
     vi.mocked(api.putInventory).mockResolvedValue({ generals: ['quan-vu'], tactics: [] })
@@ -168,7 +168,7 @@ describe('Profile page', () => {
   })
 
   it('(M1) nạp kho ban đầu có quan-vu THIẾU → ô quan-vu bỏ tích; PUT đúng danh sách thiếu', async () => {
-    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo' } })
+    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo', isAdmin: false } })
     vi.mocked(api.getToken).mockReturnValue('tok')
     vi.mocked(api.getInventory).mockResolvedValue({ generals: ['quan-vu'], tactics: [] })
     vi.mocked(api.putInventory).mockResolvedValue({ generals: ['quan-vu', 'trieu-van'], tactics: [] })
@@ -194,7 +194,7 @@ describe('Profile page', () => {
   })
 
   it('(I1) tactic THIẾU từ server được giữ; toggle general KHÔNG ghi đè tactics', async () => {
-    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo' } })
+    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo', isAdmin: false } })
     const tactics = [{ id: 'hoa-công', nameVi: 'Hoả Công' }] as unknown as Parameters<typeof Profile>[0]['tactics']
     vi.mocked(api.getToken).mockReturnValue('tok')
     vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: ['hoa-công'] })
@@ -218,7 +218,7 @@ describe('Profile page', () => {
   })
 
   it('(I2) getInventory lỗi → báo lỗi + CHẶN chỉnh sửa, KHÔNG mặc định rỗng', async () => {
-    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo' } })
+    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo', isAdmin: false } })
     vi.mocked(api.getToken).mockReturnValue('tok')
     vi.mocked(api.getInventory).mockRejectedValue(new ApiError('Lỗi mạng', 500))
 
@@ -235,7 +235,7 @@ describe('Profile page', () => {
   })
 
   it('(I3) save lỗi → hiện "chưa lưu được"; logout lỗi vẫn clear phiên về màn đăng nhập', async () => {
-    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo' } })
+    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo', isAdmin: false } })
     vi.mocked(api.getToken).mockReturnValue('tok')
     vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
     vi.mocked(api.putInventory).mockRejectedValue(new ApiError('Lỗi mạng', 500))
@@ -256,7 +256,7 @@ describe('Profile page', () => {
   })
 
   it('(I3b) save 401 (hết phiên) → clear session, quay về màn đăng nhập', async () => {
-    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo' } })
+    const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo', isAdmin: false } })
     vi.mocked(api.getToken).mockReturnValue('tok')
     vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
     vi.mocked(api.putInventory).mockRejectedValue(new ApiError('Hết phiên', 401))
@@ -278,7 +278,7 @@ describe('Profile page', () => {
   ]
 
   it('(B1) "Bỏ hết" tướng → PUT danh sách THIẾU = toàn bộ id tướng', async () => {
-    const store = createStore({ profile: { id: 'A', name: 'A' } })
+    const store = createStore({ profile: { id: 'A', name: 'A', isAdmin: false } })
     vi.mocked(api.getToken).mockReturnValue('tok')
     vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
     vi.mocked(api.putInventory).mockResolvedValue({ generals: [], tactics: [] })
@@ -295,7 +295,7 @@ describe('Profile page', () => {
   })
 
   it('(B2) "Chọn hết" sau khi thiếu → PUT danh sách THIẾU rỗng', async () => {
-    const store = createStore({ profile: { id: 'A', name: 'A' } })
+    const store = createStore({ profile: { id: 'A', name: 'A', isAdmin: false } })
     vi.mocked(api.getToken).mockReturnValue('tok')
     vi.mocked(api.getInventory).mockResolvedValue({ generals: ['quan-vu', 'tao-thao'], tactics: [] })
     vi.mocked(api.putInventory).mockResolvedValue({ generals: [], tactics: [] })
@@ -312,7 +312,7 @@ describe('Profile page', () => {
   })
 
   it('(B3) "Bỏ hết" theo phe Thục chỉ đánh THIẾU tướng Thục, không chạm Ngụy', async () => {
-    const store = createStore({ profile: { id: 'A', name: 'A' } })
+    const store = createStore({ profile: { id: 'A', name: 'A', isAdmin: false } })
     vi.mocked(api.getToken).mockReturnValue('tok')
     vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
     vi.mocked(api.putInventory).mockResolvedValue({ generals: [], tactics: [] })
@@ -330,7 +330,7 @@ describe('Profile page', () => {
   })
 
   it('(B4) tướng hiện theo nhóm phe (Ngụy và Thục có mặt)', async () => {
-    const store = createStore({ profile: { id: 'A', name: 'A' } })
+    const store = createStore({ profile: { id: 'A', name: 'A', isAdmin: false } })
     vi.mocked(api.getToken).mockReturnValue('tok')
     vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
 
@@ -340,5 +340,24 @@ describe('Profile page', () => {
     expect(screen.getByTestId('inv-faction-Ngụy')).toBeInTheDocument()
     // Tào Tháo (Ngụy) phải nằm trong nhóm Ngụy.
     expect(within(screen.getByTestId('inv-faction-Ngụy')).getByTestId('inv-general-tao-thao')).toBeInTheDocument()
+  })
+
+  it('(A1) đăng nhập xong lấy cờ isAdmin từ /api/me vào profile', async () => {
+    vi.mocked(api.login).mockResolvedValue({ token: 't', name: 'jimmy' })
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
+    vi.mocked(api.getMe).mockResolvedValue({
+      name: 'jimmy',
+      inventory: { generals: [], tactics: [] },
+      teamSets: [],
+      isAdmin: true,
+    })
+    const store = createStore()
+
+    render(<Profile store={store} generals={generals} tactics={[]} />)
+    fireEvent.change(screen.getByLabelText(/tên hiển thị/i), { target: { value: 'jimmy' } })
+    fireEvent.change(screen.getByLabelText(/^mã pin$/i), { target: { value: '1234' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Vào' }))
+
+    await waitFor(() => expect(store.get().profile?.isAdmin).toBe(true))
   })
 })

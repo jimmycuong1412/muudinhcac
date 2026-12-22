@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import type { Quality, Tactic, TacticType, TroopType } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
 import { matchesQuery } from '../search'
+import { AdminEditButton } from '../admin/AdminEditModal'
+import { useAdmin } from '../admin/useAdmin'
 import { SelectFilter, SearchBox, Toggle } from '../components/filters'
 import { ReviewBadge } from '../components/badges'
 
@@ -27,6 +29,7 @@ export function Tactics({ tactics: tacticsProp, inventory = [], onSelect }: Tact
   const [quality, setQuality] = useState('')
   const [ownedOnly, setOwnedOnly] = useState(false)
   const [query, setQuery] = useState('')
+  const isAdmin = useAdmin()
 
   const allTraits = useMemo(
     () => Array.from(new Set(tactics.flatMap((t) => t.traits))).sort((a, b) => a.localeCompare(b, 'vi')),
@@ -73,27 +76,37 @@ export function Tactics({ tactics: tacticsProp, inventory = [], onSelect }: Tact
         <p className="tb-empty">Không có chiến pháp nào khớp bộ lọc.</p>
       ) : (
         <div className="tb-grid">
-          {list.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              className="tb-card"
-              data-testid="tactic-card"
-              onClick={() => onSelect?.(t.id)}
-            >
-              <span className="tb-card-body">
-                <span className="tb-card-name">{t.nameVi}</span>
-                <span className="tb-card-cn">{t.nameCn}</span>
-                <span className="tb-card-meta">
-                  {t.type} · {t.quality} · phát động {Math.round(t.triggerRate * 100)}%
-                  {t.isSelfOnly ? ' · tự mang' : ''}
+          {list.map((t) => {
+            const card = (
+              <button
+                key={t.id}
+                type="button"
+                className="tb-card"
+                data-testid="tactic-card"
+                onClick={() => onSelect?.(t.id)}
+              >
+                <span className="tb-card-body">
+                  <span className="tb-card-name">{t.nameVi}</span>
+                  <span className="tb-card-cn">{t.nameCn}</span>
+                  <span className="tb-card-meta">
+                    {t.type} · {t.quality} · phát động {Math.round(t.triggerRate * 100)}%
+                    {t.isSelfOnly ? ' · tự mang' : ''}
+                  </span>
+                  <span className="tb-badges">
+                    <ReviewBadge show={t.needsReview} />
+                  </span>
                 </span>
-                <span className="tb-badges">
-                  <ReviewBadge show={t.needsReview} />
-                </span>
-              </span>
-            </button>
-          ))}
+              </button>
+            )
+            if (!isAdmin) return card
+            // Thẻ đã là <button> nên nút Sửa đứng cạnh, không lồng vào trong.
+            return (
+              <div key={t.id} className="tb-admin-cell">
+                {card}
+                <AdminEditButton kind="tactics" entity={t} />
+              </div>
+            )
+          })}
         </div>
       )}
     </section>

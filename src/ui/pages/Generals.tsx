@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import type { Faction, General, Quality, Role, Tier, TroopType } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
 import { matchesQuery } from '../search'
+import { AdminEditButton } from '../admin/AdminEditModal'
+import { useAdmin } from '../admin/useAdmin'
 import { filterByInventory } from '../store'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { SelectFilter, SearchBox, Toggle } from '../components/filters'
@@ -34,6 +36,7 @@ export function Generals({ generals: generalsProp, inventory = [], onSelect }: G
   const [quality, setQuality] = useState('')
   const [ownedOnly, setOwnedOnly] = useState(false)
   const [query, setQuery] = useState('')
+  const isAdmin = useAdmin()
 
   const list = useMemo(() => {
     let items = generals
@@ -75,28 +78,38 @@ export function Generals({ generals: generalsProp, inventory = [], onSelect }: G
         <p className="tb-empty">Không có tướng nào khớp bộ lọc.</p>
       ) : (
         <div className="tb-grid">
-          {list.map((g) => (
-            <button
-              key={g.id}
-              type="button"
-              className="tb-card"
-              data-testid="general-card"
-              onClick={() => onSelect?.(g.id)}
-            >
-              <GeneralAvatar general={g} />
-              <span className="tb-card-body">
-                <span className="tb-card-name">{g.nameVi}</span>
-                <span className="tb-card-cn">{g.nameCn}</span>
-                <span className="tb-card-meta">
-                  {g.faction} · {g.role} · {g.tier ?? 'chưa xếp'} · {g.troopTypes.join(', ')}
+          {list.map((g) => {
+            const card = (
+              <button
+                key={g.id}
+                type="button"
+                className="tb-card"
+                data-testid="general-card"
+                onClick={() => onSelect?.(g.id)}
+              >
+                <GeneralAvatar general={g} />
+                <span className="tb-card-body">
+                  <span className="tb-card-name">{g.nameVi}</span>
+                  <span className="tb-card-cn">{g.nameCn}</span>
+                  <span className="tb-card-meta">
+                    {g.faction} · {g.role} · {g.tier ?? 'chưa xếp'} · {g.troopTypes.join(', ')}
+                  </span>
+                  <span className="tb-badges">
+                    <ReviewBadge show={g.needsReview} />
+                    <AssumedRoleBadge general={g} />
+                  </span>
                 </span>
-                <span className="tb-badges">
-                  <ReviewBadge show={g.needsReview} />
-                  <AssumedRoleBadge general={g} />
-                </span>
-              </span>
-            </button>
-          ))}
+              </button>
+            )
+            if (!isAdmin) return card
+            // Thẻ đã là <button> nên nút Sửa đứng cạnh, không lồng vào trong.
+            return (
+              <div key={g.id} className="tb-admin-cell">
+                {card}
+                <AdminEditButton kind="generals" entity={g} />
+              </div>
+            )
+          })}
         </div>
       )}
     </section>

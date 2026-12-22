@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './ui/ui.css'
 import { GameDataProvider, useGameData } from './ui/GameDataContext'
 import { store } from './ui/store'
+import { useAdminSession } from './ui/admin/useAdmin'
 import { Nav, type NavTab } from './ui/Nav'
 import { Footer } from './ui/Footer'
 import { Generals } from './ui/pages/Generals'
@@ -17,6 +18,7 @@ type Tab = NavTab
 /** Điều hướng bằng state cục bộ (không dùng router). */
 
 export default function App() {
+  useAdminSession()
   return (
     <main className="tb-app">
       <GameDataProvider>

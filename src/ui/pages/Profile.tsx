@@ -59,7 +59,7 @@ export function Profile({ store = sharedStore, generals: generalsProp, tactics: 
     let alive = true
     Promise.resolve(api.getMe()).then((me) => {
       if (!alive || !me) return
-      store.setProfile({ id: me.name, name: me.name })
+      store.setProfile({ id: me.name, name: me.name, isAdmin: me.isAdmin === true })
     }).catch(() => {
       /* token hỏng/hết hạn — bỏ qua, giữ màn đăng nhập */
     })
@@ -90,7 +90,15 @@ function AuthScreen({ store }: { store: Store }) {
   // Đăng nhập/tạo xong: set profile. Kho sẽ do InventoryScreen tự nạp (getInventory)
   // để có một đường nạp duy nhất, đúng + đủ (cả generals LẪN tactics).
   function afterAuth(authName: string) {
-    store.setProfile({ id: authName, name: authName })
+    store.setProfile({ id: authName, name: authName, isAdmin: false })
+    // Đăng nhập không trả cờ admin → hỏi /api/me.
+    Promise.resolve(api.getMe()).then((me) => {
+      if (me?.isAdmin && store.get().profile?.name === authName) {
+        store.setProfile({ id: authName, name: authName, isAdmin: true })
+      }
+    }).catch(() => {
+      /* không lấy được cờ — dùng như người thường */
+    })
   }
 
   async function onCreate(e: React.FormEvent) {

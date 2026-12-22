@@ -4,6 +4,9 @@ import { useGameDataOr } from '../GameDataContext'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { assetUrl } from '../assets'
 import { matchesQuery } from '../search'
+import { AdminEditButton, AdminEditModal } from '../admin/AdminEditModal'
+import { newMetaTeam } from '../admin/entity-form'
+import { useAdmin } from '../admin/useAdmin'
 
 /* ===========================================================================
  * Trang "Đội hình meta": danh mục đội dựng sẵn theo mùa (S1–S3), chỉ hiển thị
@@ -126,7 +129,11 @@ function TeamCard({
           )}
           Trận pháp: {choiceText(f.primaryVi, f.alternatesVi)}
         </span>
+        <AdminEditButton kind="meta_teams" entity={team} />
       </header>
+      {team.image && (
+        <img className="tb-meta-image" src={assetUrl(team.image)} alt={`Ảnh đội ${team.nameVi}`} />
+      )}
       <div className="tb-meta-members">
         {team.members.map((m, i) => (
           <MemberBlock key={i} m={m} data={data} />
@@ -157,6 +164,8 @@ export function MetaTeams({ data: dataProp, inventory = [], inventoryTactics = [
   const [query, setQuery] = useState('')
   // Mặc định ẩn các đội còn thiếu tướng/chiến pháp so với kho profile.
   const [hideIncomplete, setHideIncomplete] = useState(true)
+  const isAdmin = useAdmin()
+  const [newTeam, setNewTeam] = useState<MetaTeam | null>(null)
 
   const missingGenerals = useMemo(() => new Set(inventory), [inventory])
   const missingTactics = useMemo(() => new Set(inventoryTactics), [inventoryTactics])
@@ -180,6 +189,16 @@ export function MetaTeams({ data: dataProp, inventory = [], inventoryTactics = [
   return (
     <section className="tb-page tb-meta">
       <h2>Đội hình meta</h2>
+      {isAdmin && (
+        <>
+          <button type="button" onClick={() => setNewTeam(newMetaTeam(season, data.metaTeams))}>
+            Thêm đội
+          </button>
+          {newTeam && (
+            <AdminEditModal kind="meta_teams" entity={newTeam} isNew onClose={() => setNewTeam(null)} />
+          )}
+        </>
+      )}
       <div className="tb-meta-controls" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <div role="group" aria-label="Mùa">
           {([1, 2, 3] as const).map((s) => (

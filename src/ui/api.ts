@@ -57,12 +57,14 @@ interface ErrorBody {
 }
 
 /** Gọi fetch, giải JSON, ném ApiError khi non-2xx. `auth` → gắn Bearer token. */
-async function request<T>(
+export async function request<T>(
   path: string,
   opts: { method?: string; body?: unknown; auth?: boolean } = {},
 ): Promise<T> {
   const headers: Record<string, string> = {}
-  if (opts.body !== undefined) headers['content-type'] = 'application/json'
+  // FormData (upload): để trình duyệt tự đặt content-type kèm boundary.
+  const form = opts.body instanceof FormData ? opts.body : undefined
+  if (opts.body !== undefined && !form) headers['content-type'] = 'application/json'
   if (opts.auth) {
     const token = getToken()
     if (token) headers['authorization'] = `Bearer ${token}`
@@ -73,7 +75,7 @@ async function request<T>(
     res = await fetch(path, {
       method: opts.method ?? 'GET',
       headers,
-      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+      body: form ?? (opts.body !== undefined ? JSON.stringify(opts.body) : undefined),
     })
   } catch {
     // fetch ném TypeError khi không gọi được máy chủ (mất mạng, DNS, CORS,
@@ -118,6 +120,7 @@ export interface MeResult {
   name: string
   inventory: Inventory
   teamSets: unknown
+  isAdmin: boolean
 }
 
 /** Tạo profile mới → lưu token, trả { token, name }. */
