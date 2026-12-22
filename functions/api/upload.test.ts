@@ -104,6 +104,12 @@ describe('POST /api/admin/upload', () => {
     expect(await storedKeys()).toEqual([]);
   });
 
+  it('file 0 byte → 400, không lưu gì', async () => {
+    const token = await createToken('Chu', true);
+    expect((await upload({ token, bytes: new Uint8Array(0) })).status).toBe(400);
+    expect(await storedKeys()).toEqual([]);
+  });
+
   it('kind/id sai hoặc thiếu file → 400', async () => {
     const token = await createToken('Chu', true);
     expect((await upload({ token, kind: 'khac' })).status).toBe(400);
@@ -151,5 +157,13 @@ describe('GET /img/r2/*', () => {
 
   it('key không có → 404', async () => {
     expect((await getImage('generals/khong-co.jpg')).status).toBe(404);
+  });
+
+  it('key không hợp lệ (phe khác, đuôi lạ, traversal) → 404, không hỏi R2', async () => {
+    // Dù có object tên lạ trong bucket, route vẫn từ chối vì key không khớp mẫu.
+    await env.IMAGES.put('secret/data.bin', BYTES);
+    for (const key of ['secret/data.bin', 'generals/a.gif', 'generals/a.jpg/../b', 'x/a.jpg']) {
+      expect((await getImage(key)).status, key).toBe(404);
+    }
   });
 });

@@ -5,6 +5,7 @@
  * nhưng phải hỏi lại bằng ETag (304 nếu chưa đổi) để khách thấy ảnh mới ngay.
  */
 import { errorResponse } from '../../_lib/http';
+import { SERVE_KEY_PATTERN } from '../../_lib/images';
 
 interface Env {
   IMAGES: R2Bucket;
@@ -12,7 +13,10 @@ interface Env {
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env, params }) => {
   const key = ([] as string[]).concat(params.path ?? []).join('/');
-  const object = key ? await env.IMAGES.get(key) : null;
+  // Chỉ phục vụ key ảnh generals|teams; key khác (hoặc quá dài) → 404 ngay,
+  // không hỏi R2 (tránh lộ object khác, tránh 500 do key > 1024 byte).
+  if (!SERVE_KEY_PATTERN.test(key)) return errorResponse('Không tìm thấy ảnh', 404);
+  const object = await env.IMAGES.get(key);
   if (!object) return errorResponse('Không tìm thấy ảnh', 404);
 
   const headers = {
