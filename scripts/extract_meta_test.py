@@ -58,3 +58,68 @@ assert len(sets2) == 6 and all(len(x['teams']) == 5 for x in sets2), len(sets2)
 sets3 = parse_team_sets(wb['S3 • Đội hình'], 3)
 assert len(sets3) == 2 and all(len(x['teams']) == 5 for x in sets3), len(sets3)
 print('OK Task3: extras verified; sets S1=3 S2=6 S3=2, 5 teams each')
+
+# --- Task 4: reconcile + sinh JSON ---
+import json
+from extract_meta import (build_all, slug, norm_key, SEASON_SHEETS, DATA_DIR,
+                          is_stub_general, is_stub_tactic)
+
+assert slug('Tôn Kiên (Truyện)') == 'ton-kien-truyen'
+assert slug('Đổng Trác (Truyện)') == 'dong-trac-truyen'
+assert norm_key('Gia Cát  Lượng') == norm_key('gia cát lượng')
+
+_load = lambda n: json.load(open(os.path.join(DATA_DIR, n + '.json'), encoding='utf-8'))
+_gen = [g for g in _load('generals') if not is_stub_general(g)]
+_tac = [t for t in _load('tactics') if not is_stub_tactic(t)]
+_frm = _load('formations')
+_orig_ids = [g['id'] for g in _gen]
+assert len(_orig_ids) == 59, len(_orig_ids)
+res = build_all(wb, _gen, _tac, _frm)
+
+mt, ms, rep = res['metaTeams'], res['metaTeamSets'], res['report']
+assert len(mt) == 28 + 44 + 45 == 117, len(mt)
+assert len(ms) == 3 + 6 + 2 == 11, len(ms)
+assert mt[0]['members'][2]['generalId'] == 'chu-du'
+assert any(m['generalId'] == 'gia-cat-luong' for t in mt for m in t['members'])
+miss = {g['nameVi']: g['stubId'] for g in rep['generalsMissing']}
+assert len(miss) == 13, miss
+assert miss['Tôn Kiên (Truyện)'] == 'ton-kien-truyen'
+assert miss['Đổng Trác (Truyện)'] == 'dong-trac-truyen'
+assert 'Gia Cát Lượng' not in miss
+assert len(res['generals']) == 59 + 13
+assert [g['id'] for g in res['generals'][:59]] == _orig_ids
+assert res['generals'][59:] and all(g['needsReview'] for g in res['generals'][59:])
+stub_ids = set(miss.values())
+for t in mt:
+    has_stub = any(m['generalId'] in stub_ids or m['generalId'] is None for m in t['members'])
+    if has_stub:
+        assert t['needsReview'], t['id']
+        assert t['id'] in rep['teamsNeedingReview']
+assert any(t['needsReview'] for t in mt)
+# chuỗi ">" giữ nguyên là một chiến pháp, không tách
+chains = [n for n in (x['nameVi'] for x in res['tactics']) if '>' in n]
+assert all(x['nameVi'] == x['nameVi'].strip() for x in res['tactics'])
+for t in mt:
+    for m in t['members']:
+        for ch in (m['tactic1'], m['tactic2']):
+            if '>' in ch['primaryVi']:
+                assert ch['primaryId'] and any(
+                    x['id'] == ch['primaryId'] and x['nameVi'] == ch['primaryVi']
+                    for x in res['tactics'])
+assert len(rep['tacticsMissing']) > 0
+assert all(f['mappedId'] is None or f['mappedId'] in {x['id'] for x in res['formations']}
+           for f in rep['formationsSeen'])
+assert len(res['formations']) == len(_frm)  # không thêm stub trận pháp
+# idempotent: chạy lại trên dữ liệu đã gồm stub cho kết quả y hệt
+res2 = build_all(wb, [g for g in res['generals'] if not is_stub_general(g)],
+                 [t for t in res['tactics'] if not is_stub_tactic(t)], _frm)
+assert json.dumps(res2, ensure_ascii=False, sort_keys=True) == \
+    json.dumps(res, ensure_ascii=False, sort_keys=True)
+# file trên đĩa (sau khi chạy CLI)
+_disk_ids = [g['id'] for g in _load('generals')]
+assert _disk_ids[:59] == _orig_ids and set(stub_ids) <= set(_disk_ids)
+assert len(_load('meta-teams')) == 117 and len(_load('meta-team-sets')) == 11
+_r = _load('reconcile-report')
+assert len(_r['generalsMissing']) == 13 and len(_r['tacticsMissing']) > 0
+print(f"OK Task4: 117 teams, 11 sets, 13 general stubs, {len(rep['tacticsMissing'])} tactic stubs, "
+      f"{len(rep['teamsNeedingReview'])} teams need review")
