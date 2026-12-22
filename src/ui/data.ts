@@ -5,6 +5,8 @@ import rawTactics from '../../data/tactics.json'
 import rawBonds from '../../data/bonds.json'
 import rawFormations from '../../data/formations.json'
 import rawLineups from '../../data/lineups.json'
+import rawMetaTeams from '../../data/meta-teams.json'
+import rawMetaTeamSets from '../../data/meta-team-sets.json'
 import config from '../../data/config.json'
 
 /** Dữ liệu game đã gói sẵn, qua loadGameData (kiểm tra toàn vẹn tham chiếu). */
@@ -14,6 +16,8 @@ export const gameData: GameData = loadGameData({
   bonds: rawBonds,
   formations: rawFormations,
   lineups: rawLineups,
+  metaTeams: rawMetaTeams,
+  metaTeamSets: rawMetaTeamSets,
   config,
 })
 export const gameConfig = gameData.config
@@ -24,4 +28,6 @@ export const tactics = gameData.tactics
 export const bonds = gameData.bonds
 export const formations = gameData.formations
 export const lineups = gameData.lineups
+export const metaTeams = gameData.metaTeams
+export const metaTeamSets = gameData.metaTeamSets
 export const byId = gameData.byId

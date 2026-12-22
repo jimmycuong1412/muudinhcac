@@ -32,11 +32,15 @@ describe('dữ liệu sinh ra qua loadGameData', () => {
 
   it('mọi selfTacticId tồn tại trong tactics', () => {
     const gd = loadGameData(raw)
-    for (const g of gd.generals) expect(gd.byId.tactics.has(g.selfTacticId)).toBe(true)
+    // Tướng stub (needsReview / selfTacticId rỗng) được miễn.
+    for (const g of gd.generals) {
+      if (g.needsReview || g.selfTacticId === '') continue
+      expect(gd.byId.tactics.has(g.selfTacticId)).toBe(true)
+    }
   })
 
-  it('mọi tướng là mùa 1 (từ file meta)', () => {
-    for (const g of raw.generals) expect(g.season).toBe(1)
+  it('mọi tướng có mùa hợp lệ (S1 gốc + stub S2/S3 từ tài liệu meta)', () => {
+    for (const g of raw.generals) expect([1, 2, 3]).toContain(g.season)
   })
 
   it('needsReview đúng theo độ đầy đủ: stats=0 HOẶC faction=null → true', () => {
