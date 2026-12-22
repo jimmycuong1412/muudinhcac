@@ -46,12 +46,16 @@ export async function getValidIds(db: D1Database): Promise<ValidIds> {
   const data = await readAllGameData(db);
   const generals = data.generals as GeneralLike[];
   const tactics = data.tactics as TacticLike[];
-  if (generals.length === 0 || tactics.length === 0) throw new GameDataUnavailableError();
 
+  // Dựng 2 set TRƯỚC rồi mới kiểm rỗng: tactics phải tính SAU khi lọc isSelfOnly,
+  // vì nếu D1 chỉ có chiến pháp tự mang thì tập học-được rỗng, và tập rỗng khi
+  // quy đổi kho sẽ XÓA SẠCH owned_tactics của người dùng (review T3 Minor #1).
   const ids: ValidIds = {
     generals: new Set(generals.map((g) => g.id)),
     tactics: new Set(tactics.filter((t) => !t.isSelfOnly).map((t) => t.id)),
   };
+  if (ids.generals.size === 0 || ids.tactics.size === 0) throw new GameDataUnavailableError();
+
   cache = { version, ids };
   return ids;
 }
