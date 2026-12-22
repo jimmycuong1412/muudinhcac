@@ -134,6 +134,9 @@ export interface MetaTeamMember {
   troopTypeVi?: string
   traitVi?: string
   thaoLuoc?: string[]
+  /** Tên thay thế của tướng (vd "Chu Thái"). */
+  extraNamesVi?: string[]
+  uuTienVi?: string
 }
 
 export interface MetaTeam {
