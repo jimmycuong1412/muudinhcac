@@ -6,7 +6,8 @@ import type { GameData } from '../engine/data'
  * cố ý không fallback sang dữ liệu gói sẵn, tránh hiển thị bản cũ mà không ai biết.
  */
 export async function fetchGameData(): Promise<GameData> {
-  const res = await fetch('/api/gamedata')
+  // Timeout: request treo → NÉM (vào màn lỗi + Thử lại) thay vì kẹt "Đang tải…".
+  const res = await fetch('/api/gamedata', { signal: AbortSignal.timeout(15_000) })
   if (!res.ok) throw new Error(`Không tải được dữ liệu game (${res.status})`)
   return loadGameData(await res.json())
 }

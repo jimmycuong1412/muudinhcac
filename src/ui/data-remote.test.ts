@@ -18,7 +18,8 @@ describe('fetchGameData', () => {
   it('200 → GameData đã qua loadGameData (có byId)', async () => {
     const fn = stubFetch(new Response(JSON.stringify(payload)))
     const data = await fetchGameData()
-    expect(fn).toHaveBeenCalledWith('/api/gamedata')
+    // Gọi đúng endpoint; tham số thứ 2 (signal timeout) không kiểm ở đây.
+    expect(fn.mock.calls[0][0]).toBe('/api/gamedata')
     expect(data.byId.generals.size).toBe(gameData.generals.length)
   })
 
