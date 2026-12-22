@@ -164,6 +164,20 @@ button:hover { border-color: var(--muted); }
 .tb-season-picker { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
 .tb-profile-slot .tb-profile-name { font-weight: 700; }
 
+/* --- Kho tướng: chọn hết/bỏ hết + nhóm theo phe --- */
+.tb-inv-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 18px 0 6px; }
+.tb-inv-section-head h3 { margin: 0; }
+.tb-inv-faction { margin: 10px 0 4px; }
+.tb-inv-faction-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 6px 0 4px; }
+.tb-inv-faction-head h4 { margin: 0; font-size: 14px; color: var(--muted); }
+.tb-inv-count { font-weight: 400; font-size: 12px; color: var(--muted); }
+.tb-inv-bulk { display: inline-flex; gap: 6px; }
+.tb-inv-bulk button { font-size: 12px; padding: 3px 10px; }
+.tb-inv-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 2px 12px; }
+.tb-inv-row { }
+.tb-inv-label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+.tb-inv-name { font-size: 13px; }
+
 /* --- Trang So sánh (Task 19) --- */
 .tb-compare-pickers { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0 12px; }
 .tb-compare-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

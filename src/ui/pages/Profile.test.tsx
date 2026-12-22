@@ -237,4 +237,76 @@ describe('Profile page', () => {
       expect(store.get().profile).toBeNull()
     })
   })
+
+  // Tướng nhiều phe để kiểm "chọn hết/bỏ hết" theo phe.
+  const multiFaction: General[] = [
+    gen({ id: 'trieu-van', nameVi: 'Triệu Vân', nameCn: '赵云', season: 1, faction: 'Thục' }),
+    gen({ id: 'quan-vu', nameVi: 'Quan Vũ', nameCn: '关羽', season: 1, faction: 'Thục' }),
+    gen({ id: 'tao-thao', nameVi: 'Tào Tháo', nameCn: '曹操', season: 1, faction: 'Ngụy' }),
+  ]
+
+  it('(B1) "Bỏ hết" tướng → PUT danh sách THIẾU = toàn bộ id tướng', async () => {
+    const store = createStore({ profile: { id: 'A', name: 'A' } })
+    vi.mocked(api.getToken).mockReturnValue('tok')
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
+    vi.mocked(api.putInventory).mockResolvedValue({ generals: [], tactics: [] })
+
+    render(<Profile store={store} generals={multiFaction} tactics={[]} />)
+
+    const btn = await screen.findByTestId('inv-generals-none')
+    await waitFor(() => expect((btn as HTMLButtonElement).disabled).toBe(false))
+    fireEvent.click(btn)
+
+    await waitFor(() => expect(api.putInventory).toHaveBeenCalled())
+    const [missingGenerals] = vi.mocked(api.putInventory).mock.calls.at(-1)!
+    expect([...missingGenerals].sort()).toEqual(['quan-vu', 'tao-thao', 'trieu-van'])
+  })
+
+  it('(B2) "Chọn hết" sau khi thiếu → PUT danh sách THIẾU rỗng', async () => {
+    const store = createStore({ profile: { id: 'A', name: 'A' } })
+    vi.mocked(api.getToken).mockReturnValue('tok')
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: ['quan-vu', 'tao-thao'], tactics: [] })
+    vi.mocked(api.putInventory).mockResolvedValue({ generals: [], tactics: [] })
+
+    render(<Profile store={store} generals={multiFaction} tactics={[]} />)
+
+    const btn = await screen.findByTestId('inv-generals-all')
+    await waitFor(() => expect((btn as HTMLButtonElement).disabled).toBe(false))
+    fireEvent.click(btn)
+
+    await waitFor(() => expect(api.putInventory).toHaveBeenCalled())
+    const [missingGenerals] = vi.mocked(api.putInventory).mock.calls.at(-1)!
+    expect(missingGenerals).toEqual([])
+  })
+
+  it('(B3) "Bỏ hết" theo phe Thục chỉ đánh THIẾU tướng Thục, không chạm Ngụy', async () => {
+    const store = createStore({ profile: { id: 'A', name: 'A' } })
+    vi.mocked(api.getToken).mockReturnValue('tok')
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
+    vi.mocked(api.putInventory).mockResolvedValue({ generals: [], tactics: [] })
+
+    render(<Profile store={store} generals={multiFaction} tactics={[]} />)
+
+    const btn = await screen.findByTestId('inv-faction-none-Thục')
+    await waitFor(() => expect((btn as HTMLButtonElement).disabled).toBe(false))
+    fireEvent.click(btn)
+
+    await waitFor(() => expect(api.putInventory).toHaveBeenCalled())
+    const [missingGenerals] = vi.mocked(api.putInventory).mock.calls.at(-1)!
+    expect([...missingGenerals].sort()).toEqual(['quan-vu', 'trieu-van'])
+    expect(missingGenerals).not.toContain('tao-thao')
+  })
+
+  it('(B4) tướng hiện theo nhóm phe (Ngụy và Thục có mặt)', async () => {
+    const store = createStore({ profile: { id: 'A', name: 'A' } })
+    vi.mocked(api.getToken).mockReturnValue('tok')
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
+
+    render(<Profile store={store} generals={multiFaction} tactics={[]} />)
+
+    expect(await screen.findByTestId('inv-faction-Thục')).toBeInTheDocument()
+    expect(screen.getByTestId('inv-faction-Ngụy')).toBeInTheDocument()
+    // Tào Tháo (Ngụy) phải nằm trong nhóm Ngụy.
+    expect(within(screen.getByTestId('inv-faction-Ngụy')).getByTestId('inv-general-tao-thao')).toBeInTheDocument()
+  })
 })

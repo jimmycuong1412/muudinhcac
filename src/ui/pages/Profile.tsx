@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { General, Tactic } from '../../engine/types'
+import type { Faction, General, Tactic } from '../../engine/types'
 import { generals as allGenerals, tactics as allTactics } from '../data'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { store as sharedStore, type Store } from '../store'
 import * as api from '../api'
+
+/** Thứ tự phe dùng để nhóm danh sách tướng (khớp trang Tướng). */
+const FACTIONS: readonly Faction[] = ['Ngụy', 'Thục', 'Ngô', 'Quần']
 
 /** Nhắc nhở passkey chỉ là khoá nhẹ (spec §8). */
 const PIN_REMINDER = 'Mã PIN chỉ là khoá nhẹ — ĐỪNG dùng trùng mã PIN của dịch vụ khác.'
@@ -257,6 +260,23 @@ function InventoryScreen({ store, name, generals, tactics }: InventoryScreenProp
   const missingTacticSet = useMemo(() => new Set(missingTactics), [missingTactics])
   const editable = loadState === 'ready'
 
+  // Nhóm tướng theo phe, giữ thứ tự FACTIONS; phe rỗng được bỏ qua.
+  const generalsByFaction = useMemo(() => {
+    const groups = new Map<Faction, General[]>()
+    for (const f of FACTIONS) groups.set(f, [])
+    for (const g of generals) {
+      const arr = groups.get(g.faction)
+      if (arr) arr.push(g)
+      else groups.set(g.faction, [g]) // phe lạ (phòng xa) vẫn hiện
+    }
+    return [...groups.entries()].filter(([, arr]) => arr.length > 0)
+  }, [generals])
+
+  const allGeneralIds = useMemo(() => generals.map((g) => g.id), [generals])
+  const allTacticIds = useMemo(() => tactics.map((t) => t.id), [tactics])
+  const ownedGeneralCount = allGeneralIds.length - missingSet.size
+  const ownedTacticCount = allTacticIds.length - missingTacticSet.size
+
   /**
    * Lưu kho (chiều THIẾU) lên máy chủ. Luôn gửi CẢ generals LẪN tactics để không
    * bao giờ ghi đè nhầm bên kia (I1). PUT xếp hàng tuần tự (I3). Lỗi → "chưa lưu
@@ -301,6 +321,29 @@ function InventoryScreen({ store, name, generals, tactics }: InventoryScreenProp
     save(missing, [...next])
   }
 
+  /**
+   * Đặt sở hữu hàng loạt cho một nhóm id tướng: owned=true → bỏ chúng khỏi danh
+   * sách THIẾU (chọn hết), owned=false → thêm chúng vào THIẾU (bỏ chọn hết).
+   */
+  function setGeneralsOwned(ids: string[], owned: boolean) {
+    if (!editable) return
+    const next = new Set(missing)
+    for (const id of ids) {
+      if (owned) next.delete(id)
+      else next.add(id)
+    }
+    save([...next], missingTactics)
+  }
+  function setTacticsOwned(ids: string[], owned: boolean) {
+    if (!editable) return
+    const next = new Set(missingTactics)
+    for (const id of ids) {
+      if (owned) next.delete(id)
+      else next.add(id)
+    }
+    save(missing, [...next])
+  }
+
   async function onLogout() {
     // logout best-effort; DÙ máy chủ lỗi vẫn LUÔN xoá phiên cục bộ (I3).
     try {
@@ -333,28 +376,98 @@ function InventoryScreen({ store, name, generals, tactics }: InventoryScreenProp
 
       <p className="tb-hint">Mặc định chọn hết — bỏ chọn những cái bạn KHÔNG có.</p>
 
-      <h3>Tướng</h3>
-      <ul className="tb-inv-list">
-        {generals.map((g) => {
-          const owned = !missingSet.has(g.id)
-          return (
-            <li key={g.id} data-testid={`inv-general-${g.id}`} className="tb-inv-row">
-              <label className="tb-inv-label">
-                <input
-                  type="checkbox"
-                  checked={owned}
-                  disabled={!editable}
-                  onChange={(e) => toggleGeneral(g.id, e.target.checked)}
-                />
-                <GeneralAvatar general={g} size={40} />
-                <span className="tb-inv-name">{g.nameVi}</span>
-              </label>
-            </li>
-          )
-        })}
-      </ul>
+      <div className="tb-inv-section-head">
+        <h3>Tướng <span className="tb-inv-count">({ownedGeneralCount}/{allGeneralIds.length})</span></h3>
+        <div className="tb-inv-bulk">
+          <button
+            type="button"
+            data-testid="inv-generals-all"
+            disabled={!editable}
+            onClick={() => setGeneralsOwned(allGeneralIds, true)}
+          >
+            Chọn hết
+          </button>
+          <button
+            type="button"
+            data-testid="inv-generals-none"
+            disabled={!editable}
+            onClick={() => setGeneralsOwned(allGeneralIds, false)}
+          >
+            Bỏ hết
+          </button>
+        </div>
+      </div>
 
-      <h3>Chiến pháp</h3>
+      {generalsByFaction.map(([faction, list]) => {
+        const ids = list.map((g) => g.id)
+        const ownedInFaction = ids.filter((id) => !missingSet.has(id)).length
+        return (
+          <div key={faction} className="tb-inv-faction" data-testid={`inv-faction-${faction}`}>
+            <div className="tb-inv-faction-head">
+              <h4>{faction} <span className="tb-inv-count">({ownedInFaction}/{ids.length})</span></h4>
+              <div className="tb-inv-bulk">
+                <button
+                  type="button"
+                  data-testid={`inv-faction-all-${faction}`}
+                  disabled={!editable}
+                  onClick={() => setGeneralsOwned(ids, true)}
+                >
+                  Chọn hết
+                </button>
+                <button
+                  type="button"
+                  data-testid={`inv-faction-none-${faction}`}
+                  disabled={!editable}
+                  onClick={() => setGeneralsOwned(ids, false)}
+                >
+                  Bỏ hết
+                </button>
+              </div>
+            </div>
+            <ul className="tb-inv-list">
+              {list.map((g) => {
+                const owned = !missingSet.has(g.id)
+                return (
+                  <li key={g.id} data-testid={`inv-general-${g.id}`} className="tb-inv-row">
+                    <label className="tb-inv-label">
+                      <input
+                        type="checkbox"
+                        checked={owned}
+                        disabled={!editable}
+                        onChange={(e) => toggleGeneral(g.id, e.target.checked)}
+                      />
+                      <GeneralAvatar general={g} size={40} />
+                      <span className="tb-inv-name">{g.nameVi}</span>
+                    </label>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        )
+      })}
+
+      <div className="tb-inv-section-head">
+        <h3>Chiến pháp <span className="tb-inv-count">({ownedTacticCount}/{allTacticIds.length})</span></h3>
+        <div className="tb-inv-bulk">
+          <button
+            type="button"
+            data-testid="inv-tactics-all"
+            disabled={!editable}
+            onClick={() => setTacticsOwned(allTacticIds, true)}
+          >
+            Chọn hết
+          </button>
+          <button
+            type="button"
+            data-testid="inv-tactics-none"
+            disabled={!editable}
+            onClick={() => setTacticsOwned(allTacticIds, false)}
+          >
+            Bỏ hết
+          </button>
+        </div>
+      </div>
       <ul className="tb-inv-list">
         {tactics.map((t) => {
           const owned = !missingTacticSet.has(t.id)
