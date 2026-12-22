@@ -62,7 +62,7 @@ export default function App() {
         (selectedTactic ? (
           <TacticDetail tactic={selectedTactic} onBack={() => setTacticId(null)} />
         ) : (
-          <Tactics inventory={inventory} onSelect={setTacticId} />
+          <Tactics inventory={inventoryTactics} onSelect={setTacticId} />
         ))}
 
       {tab === 'metateams' && (
