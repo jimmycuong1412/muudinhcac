@@ -13,6 +13,17 @@ describe('migration 0002: profiles.is_admin', () => {
     const cols = await columnsOf('profiles');
     expect(cols).toContain('is_admin');
   });
+
+  // Bảo mật: profile cũ (và mọi profile mới) KHÔNG được mặc định thành admin.
+  it('is_admin là NOT NULL DEFAULT 0', async () => {
+    const res = await db
+      .prepare(`PRAGMA table_info(profiles)`)
+      .all<{ name: string; notnull: number; dflt_value: string | null }>();
+    const col = (res.results ?? []).find((r) => r.name === 'is_admin');
+    expect(col).toBeDefined();
+    expect(col!.notnull).toBe(1);
+    expect(col!.dflt_value).toBe('0');
+  });
 });
 
 describe('migration 0002: 6 bảng gamedata có đúng cột', () => {
