@@ -24,6 +24,7 @@ import { onRequestGet as teamSetsGet, onRequestPut as teamSetsPut } from './me/t
 import { onRequestPost as pinHandler } from './me/pin';
 
 import { recordFailedAttempt } from '../_lib/profile';
+import { ForbiddenError, requireAdmin, UnauthorizedError } from '../_lib/auth';
 import { GENERAL_IDS, TACTIC_IDS } from '../_lib/gamedata';
 import { ownedToMissing, missingToOwned, keepValidIds } from '../_lib/inventory';
 
@@ -389,5 +390,47 @@ describe('inventory helper (polarity)', () => {
   it('keepValidIds bỏ id rác và id trùng', () => {
     const set = new Set(all);
     expect(keepValidIds(set, ['a', 'a', 'x', 'c']).sort()).toEqual(['a', 'c']);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 10. cờ admin: requireAdmin + /api/me trả isAdmin
+// ---------------------------------------------------------------------------
+describe('cờ admin', () => {
+  async function makeAdmin(nameKey: string): Promise<void> {
+    await db.prepare('UPDATE profiles SET is_admin = 1 WHERE name_key = ?1').bind(nameKey).run();
+  }
+  const adminReq = (token?: string) => jsonReq('http://x/api/admin', 'GET', undefined, token);
+
+  it('requireAdmin không token → UnauthorizedError', async () => {
+    await expect(requireAdmin(adminReq(), env)).rejects.toThrow(UnauthorizedError);
+  });
+
+  it('requireAdmin với profile thường → ForbiddenError', async () => {
+    const token = await createProfile('Normie', '1234');
+    await expect(requireAdmin(adminReq(token), env)).rejects.toThrow(ForbiddenError);
+  });
+
+  it('requireAdmin với profile admin → trả profile', async () => {
+    const token = await createProfile('Boss', '1234');
+    await makeAdmin('boss');
+    const profile = await requireAdmin(adminReq(token), env);
+    expect(profile.name).toBe('Boss');
+    expect(profile.is_admin).toBe(1);
+  });
+
+  it('GET /me trả isAdmin:false cho profile thường', async () => {
+    const token = await createProfile('Normie', '1234');
+    const res = await call(meGet, jsonReq('http://x/api/me', 'GET', undefined, token));
+    const data = (await res.json()) as { isAdmin: boolean };
+    expect(data.isAdmin).toBe(false);
+  });
+
+  it('GET /me trả isAdmin:true cho profile admin', async () => {
+    const token = await createProfile('Boss', '1234');
+    await makeAdmin('boss');
+    const res = await call(meGet, jsonReq('http://x/api/me', 'GET', undefined, token));
+    const data = (await res.json()) as { isAdmin: boolean };
+    expect(data.isAdmin).toBe(true);
   });
 });

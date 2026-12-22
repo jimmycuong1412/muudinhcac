@@ -25,6 +25,7 @@ export interface ProfileRow {
   team_sets: string;
   created_at: number;
   updated_at: number;
+  is_admin: number;
 }
 
 /** Lỗi ném ra khi name_key đã tồn tại. */
@@ -118,6 +119,7 @@ export async function createProfile(
     team_sets: '[]',
     created_at: now,
     updated_at: now,
+    is_admin: 0,
   };
 }
 

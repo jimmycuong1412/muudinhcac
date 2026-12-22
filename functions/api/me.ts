@@ -1,6 +1,6 @@
 /**
  * /api/me
- *  - GET    → tên, kho tướng, kho chiến pháp, các bộ đội hình của CHÍNH chủ phiên.
+ *  - GET    → tên, kho tướng, kho chiến pháp, các bộ đội hình, cờ isAdmin của CHÍNH chủ phiên.
  *  - DELETE → xoá profile và mọi phiên của nó (FK ON DELETE CASCADE).
  *
  * Chỉ thao tác trên profile của chủ phiên (requireAuth trả profile.id) — KHÔNG
@@ -44,6 +44,7 @@ function meView(profile: ProfileRow) {
       tactics: ownedToMissing(TACTIC_IDS, ownedTactics),
     },
     teamSets,
+    isAdmin: profile.is_admin === 1,
   };
 }
 

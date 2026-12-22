@@ -20,6 +20,14 @@ export class UnauthorizedError extends Error {
   }
 }
 
+/** Ném khi đã đăng nhập nhưng không phải admin — handler biến thành 403. */
+export class ForbiddenError extends Error {
+  constructor(message = 'Không có quyền') {
+    super(message);
+    this.name = 'ForbiddenError';
+  }
+}
+
 /** Sinh token phiên ngẫu nhiên 32 byte, trả hex (64 ký tự). */
 export function generateSessionToken(): string {
   return toHex(crypto.getRandomValues(new Uint8Array(32)));
@@ -93,6 +101,20 @@ export async function requireAuth(
     await deleteSession(env.DB, tokenHash);
     throw new UnauthorizedError();
   }
+  return profile;
+}
+
+/**
+ * Như requireAuth, nhưng chỉ cho admin (profiles.is_admin = 1).
+ * Ném UnauthorizedError nếu chưa đăng nhập, ForbiddenError nếu không phải admin.
+ */
+export async function requireAdmin(
+  request: Request,
+  env: { DB: D1Database },
+  now: number = Date.now(),
+): Promise<ProfileRow> {
+  const profile = await requireAuth(request, env, now);
+  if (profile.is_admin !== 1) throw new ForbiddenError();
   return profile;
 }
 
