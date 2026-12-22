@@ -9,7 +9,7 @@
 import { updateInventory, type ProfileRow } from '../../_lib/profile';
 import { requireAuth, UnauthorizedError } from '../../_lib/auth';
 import { missingToOwned, ownedToMissing } from '../../_lib/inventory';
-import { GENERAL_IDS, TACTIC_IDS } from '../../_lib/gamedata';
+import { GameDataUnavailableError, getValidIds } from '../../_lib/gamedata';
 import { asStringArray, errorResponse, json, readJson } from '../../_lib/http';
 
 interface Env {
@@ -35,12 +35,14 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   try {
     const profile = await requireAuth(request, env);
     const owned = ownedFromProfile(profile);
+    const ids = await getValidIds(env.DB);
     return json({
-      generals: ownedToMissing(GENERAL_IDS, owned.generals),
-      tactics: ownedToMissing(TACTIC_IDS, owned.tactics),
+      generals: ownedToMissing(ids.generals, owned.generals),
+      tactics: ownedToMissing(ids.tactics, owned.tactics),
     });
   } catch (err) {
     if (err instanceof UnauthorizedError) return errorResponse(err.message, 401);
+    if (err instanceof GameDataUnavailableError) return errorResponse(err.message, 503);
     throw err;
   }
 };
@@ -58,20 +60,23 @@ export const onRequestPut: PagesFunction<Env> = async ({ request, env }) => {
       return errorResponse('generals và tactics phải là mảng chuỗi id', 400);
     }
 
+    const ids = await getValidIds(env.DB);
+
     // Quy đổi THIẾU → SỞ HỮU. missingToOwned chỉ sinh id có trong allIds,
     // nên id rác trong payload tự động bị LOẠI (mục 8).
-    const ownedGenerals = missingToOwned(GENERAL_IDS, missingGenerals);
-    const ownedTactics = missingToOwned(TACTIC_IDS, missingTactics);
+    const ownedGenerals = missingToOwned(ids.generals, missingGenerals);
+    const ownedTactics = missingToOwned(ids.tactics, missingTactics);
 
     await updateInventory(env.DB, profile.id, ownedGenerals, ownedTactics);
 
     // Trả lại trạng thái đã lưu theo chiều THIẾU để UI đồng bộ.
     return json({
-      generals: ownedToMissing(GENERAL_IDS, ownedGenerals),
-      tactics: ownedToMissing(TACTIC_IDS, ownedTactics),
+      generals: ownedToMissing(ids.generals, ownedGenerals),
+      tactics: ownedToMissing(ids.tactics, ownedTactics),
     });
   } catch (err) {
     if (err instanceof UnauthorizedError) return errorResponse(err.message, 401);
+    if (err instanceof GameDataUnavailableError) return errorResponse(err.message, 503);
     throw err;
   }
 };

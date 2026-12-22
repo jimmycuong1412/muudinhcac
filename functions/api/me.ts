@@ -11,7 +11,7 @@
 import { deleteProfile, type ProfileRow } from '../_lib/profile';
 import { requireAuth, UnauthorizedError } from '../_lib/auth';
 import { ownedToMissing } from '../_lib/inventory';
-import { GENERAL_IDS, TACTIC_IDS } from '../_lib/gamedata';
+import { GameDataUnavailableError, getValidIds, type ValidIds } from '../_lib/gamedata';
 import { errorResponse, json } from '../_lib/http';
 
 interface Env {
@@ -27,7 +27,7 @@ function parseIds(value: string): string[] {
   }
 }
 
-function meView(profile: ProfileRow) {
+function meView(profile: ProfileRow, ids: ValidIds) {
   const ownedGenerals = parseIds(profile.owned_generals);
   const ownedTactics = parseIds(profile.owned_tactics);
   let teamSets: unknown = [];
@@ -40,8 +40,8 @@ function meView(profile: ProfileRow) {
     name: profile.name,
     // Chiều THIẾU: id người dùng KHÔNG sở hữu (mục 10: mặc định có hết).
     inventory: {
-      generals: ownedToMissing(GENERAL_IDS, ownedGenerals),
-      tactics: ownedToMissing(TACTIC_IDS, ownedTactics),
+      generals: ownedToMissing(ids.generals, ownedGenerals),
+      tactics: ownedToMissing(ids.tactics, ownedTactics),
     },
     teamSets,
     isAdmin: profile.is_admin === 1,
@@ -51,9 +51,10 @@ function meView(profile: ProfileRow) {
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   try {
     const profile = await requireAuth(request, env);
-    return json(meView(profile));
+    return json(meView(profile, await getValidIds(env.DB)));
   } catch (err) {
     if (err instanceof UnauthorizedError) return errorResponse(err.message, 401);
+    if (err instanceof GameDataUnavailableError) return errorResponse(err.message, 503);
     throw err;
   }
 };

@@ -13,7 +13,7 @@
  *  - quy đổi polarity kho (round-trip) + loại id rác.
  */
 import { env } from 'cloudflare:test';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { onRequestPost as createProfileHandler } from './profiles';
 import { onRequestPost as loginHandler } from './login';
@@ -25,10 +25,19 @@ import { onRequestPost as pinHandler } from './me/pin';
 
 import { recordFailedAttempt } from '../_lib/profile';
 import { ForbiddenError, requireAdmin, UnauthorizedError } from '../_lib/auth';
-import { GENERAL_IDS, TACTIC_IDS } from '../_lib/gamedata';
+import { getValidIds } from '../_lib/gamedata';
+import { seedGameData } from '../_lib/test-seed-gamedata';
 import { ownedToMissing, missingToOwned, keepValidIds } from '../_lib/inventory';
 
 const db = env.DB;
+
+let GENERAL_IDS: ReadonlySet<string>;
+let TACTIC_IDS: ReadonlySet<string>;
+
+beforeAll(async () => {
+  await seedGameData(db, Date.now());
+  ({ generals: GENERAL_IDS, tactics: TACTIC_IDS } = await getValidIds(db));
+});
 
 // ---- tiện ích gọi handler --------------------------------------------------
 
