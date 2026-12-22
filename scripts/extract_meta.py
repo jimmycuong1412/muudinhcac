@@ -1,7 +1,8 @@
 """Trích xuất đội hình meta từ một sheet mùa của file Excel Kim Hạo."""
 import re
+import sys
 
-HEADER_RE = re.compile(r'^\s*(\d+)\s*\|\s*(.+?)\s*\[(T[^\]]*)\]')
+HEADER_RE = re.compile(r'^\s*(\d+)\s*\|\s*(.+?)\s*\[([^\]]+)\]')
 BAND_STARTS = (0, 5, 10)  # 0-based: A, F, K
 
 LABELS = {
@@ -72,4 +73,8 @@ def parse_season_sheet(ws, season=1):
                 'needsReview': False,
             })
     teams.sort(key=lambda t: t['index'])
+    bm = re.search(r'(\d+)\s*đội hình', _s(cell(0, 0)))
+    if bm and int(bm.group(1)) != len(teams):
+        print(f"WARNING: banner says {bm.group(1)} teams but parsed {len(teams)} "
+              f"in sheet {getattr(ws, 'title', '?')}", file=sys.stderr)
     return teams

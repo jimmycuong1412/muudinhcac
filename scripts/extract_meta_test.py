@@ -21,3 +21,11 @@ assert t['members'][2]['tactic1']['alternatesVi'] == ['Trù Hoạch']
 assert t['members'][0]['statPlan'] == 'Toàn Trí'
 assert t['members'][2]['statPlan'] == 'Toàn Trí, Trí 1'
 print('OK extract_meta S1: 28 teams, team 01 verified')
+
+s2 = parse_season_sheet(wb['S2 • Đội hình'], season=2)
+assert len(s2) == 44, len(s2)
+s3 = parse_season_sheet(wb['S3 • Đội hình'], season=3)
+assert len(s3) == 45, len(s3)
+t40 = [t for t in s3 if t['index'] == 40]
+assert t40 and t40[0]['nameVi'] == 'Giả Hủ Thái Úy' and t40[0]['tier'] == 'Chưa xếp hạng', t40
+print('OK extract_meta S2=44, S3=45, S3#40 verified')
