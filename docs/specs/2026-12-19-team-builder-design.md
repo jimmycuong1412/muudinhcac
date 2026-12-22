@@ -1,3 +1,5 @@
+> **Đã được thay thế** bởi `2026-12-22-meta-catalog-redesign.md` (engine chấm điểm/gợi ý đã bị bỏ).
+
 # Thiết kế: Công cụ build team — Tam Quốc: Mưu Định Thiên Hạ (S1–S2)
 
 Ngày: 2026-12-19 · Trạng thái: bản nháp chờ duyệt (bản 2: thêm chia mùa, profile có passkey, ghép 1–5 đội, chạy trên Cloudflare)

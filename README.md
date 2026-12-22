@@ -1,17 +1,22 @@
 # team-builder
 
 Công cụ build team cho **Tam Quốc: Mưu Định Thiên Hạ**, dùng trong nội bộ liên minh.
-Chọn tướng + chiến pháp, kiểm tra luật đội hình, chấm điểm theo tier list cộng đồng,
-và gợi ý 1–5 đội ra trận cùng lúc từ kho bạn sở hữu.
+Là một **danh mục đội hình meta** tra cứu theo mùa (S1–S3): các đội meta và chiến pháp chia
+theo mùa; mỗi đội có tướng + chiến pháp (kèm lựa chọn thay thế), cộng điểm và trận pháp.
+Có trang "5 đội đồng thời" (bộ 5 đội ra trận) và bộ lọc theo kho tướng/chiến pháp của
+profile ("ghép được / còn thiếu"). Không còn chấm điểm tự động hay engine gợi ý.
 
-- **Dữ liệu:** hiện có **mùa S1**. **Dữ liệu S2 đang chờ** (cùng với tên chiến pháp /
-  thuật ngữ tiếng Việt và danh sách tướng S2 — xem mục "Cập nhật dữ liệu game").
+- **Dữ liệu:** có đội hình meta cho **S1, S2, S3** (chia theo mùa). S4+ và sự kiện là kế hoạch
+  sau. Một số tướng/chiến pháp mới (S2/S3) hiện là **mục chờ rà** (chỉ có tên, chưa đủ chỉ
+  số/hiệu ứng) — được đánh dấu "cần rà" trong giao diện. Xem mục "Cập nhật dữ liệu game".
 - **Nền tảng:** Vite + React + TypeScript (web) · Cloudflare Pages Functions (`functions/api/`, API) ·
   Cloudflare D1 (cơ sở dữ liệu profile). Chạy trọn trên **gói miễn phí của Cloudflare**.
-- Thiết kế chi tiết: `docs/specs/2026-12-19-team-builder-design.md`.
+- Thiết kế hiện hành: `docs/specs/2026-12-22-meta-catalog-redesign.md`.
+  (Bản cũ `docs/specs/2026-12-19-team-builder-design.md` mô tả engine chấm điểm đã bị bỏ.)
 
-> **Lưu ý về điểm số:** điểm chỉ phản ánh **tier list theo meta cộng đồng**, KHÔNG phải
-> sức mạnh thật trong game. Dùng để tham khảo tương đối, không phải con số tuyệt đối.
+> **Lưu ý về tier:** mỗi đội meta mang một **tier** (T0, T0.5, …) lấy từ tier list cộng đồng
+> (Kim Hạo). Tier chỉ để tham khảo tương đối, KHÔNG phải sức mạnh tuyệt đối trong game;
+> ứng dụng không tự chấm điểm.
 
 ---
 
@@ -26,10 +31,10 @@ npm install
 ### Chỉ giao diện (web tĩnh, không cần D1)
 
 ```bash
-npm run dev        # Vite dev server — giao diện + dữ liệu game, KHÔNG có profile/API
+npm run dev        # Vite dev server — danh mục đội hình meta, KHÔNG có profile/API
 ```
 
-Dùng được mọi thứ trừ profile và lọc theo kho (đội đã lưu nằm trong trình duyệt).
+Xem được toàn bộ danh mục đội hình meta, trừ profile và bộ lọc theo kho.
 
 ### Đầy đủ web + API + D1 cục bộ
 
@@ -41,7 +46,7 @@ npm run dev:pages      # wrangler pages dev dist --d1=DB  (web + Functions + D1 
 
 `db:migrate:local` chạy `wrangler d1 execute DB --local --file=migrations/0001_init.sql`.
 Cờ `--local` bảo đảm chỉ ghi vào SQLite cục bộ trong `.wrangler/`, **không** đụng tài khoản
-Cloudflare. Sau khi áp schema, `npm run dev:pages` cho phép tạo profile, lưu kho và xem gợi ý.
+Cloudflare. Sau khi áp schema, `npm run dev:pages` cho phép tạo profile, lưu kho tướng/chiến pháp đang có và lọc "ghép được" trên danh mục meta.
 
 ---
 
@@ -132,7 +137,9 @@ npx wrangler d1 execute team-builder --remote \
 
 ## Cập nhật dữ liệu game
 
-Dữ liệu tướng / chiến pháp sinh ra từ pipeline trong `scripts/` (nguồn → chuẩn hoá → kiểm tra).
+Dữ liệu tướng / chiến pháp / đội hình sinh ra từ pipeline trong `scripts/` (nguồn → chuẩn hoá → kiểm tra).
+Đội và bộ chiến pháp lấy từ Excel cẩm nang qua `scripts/extract_meta.py`; ảnh chân dung qua
+`scripts/extract_images.py`.
 Chạy lại khi có dữ liệu mới:
 
 ```bash
@@ -143,5 +150,5 @@ npm test   # smoke-data / validate-data test chạy trong đây
 Xem `scripts/` cho từng bước (`fetch-sgmdtx.mjs`, `parse-sgmdtx.mjs`, `merge-sgmdtx.mjs`,
 `validate-data.mjs`, `apply-translations.mjs`, …).
 
-**Đang chờ liên minh duyệt:** tên chiến pháp / thuật ngữ tiếng Việt và danh sách **tướng S2**.
-Hiện chỉ có dữ liệu **S1**; thêm S2 khi liên minh chốt.
+**Trạng thái:** đã có dữ liệu **S1–S3**; **S4+ và sự kiện** là bước sau. Một số tướng/chiến pháp
+mới là **stub chờ rà** (chỉ có tên, chưa đủ chỉ số/hiệu ứng) — bổ sung dần khi có dữ liệu.
