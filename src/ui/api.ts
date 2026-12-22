@@ -68,11 +68,19 @@ async function request<T>(
     if (token) headers['authorization'] = `Bearer ${token}`
   }
 
-  const res = await fetch(path, {
-    method: opts.method ?? 'GET',
-    headers,
-    body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
-  })
+  let res: Response
+  try {
+    res = await fetch(path, {
+      method: opts.method ?? 'GET',
+      headers,
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+    })
+  } catch {
+    // fetch ném TypeError khi không gọi được máy chủ (mất mạng, DNS, CORS,
+    // Function timeout…). Quy về ApiError status 0 với thông báo rõ ràng để
+    // UI nhắc người dùng kiểm tra mạng rồi thử lại, thay vì lỗi chung chung.
+    throw new ApiError('Không kết nối được máy chủ — kiểm tra mạng rồi thử lại.', 0)
+  }
 
   let data: unknown = null
   const text = await res.text()

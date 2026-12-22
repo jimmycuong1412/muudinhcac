@@ -116,6 +116,38 @@ describe('Profile page', () => {
     expect(arg).not.toContain('trieu-van')
   })
 
+  it('(N1) tạo profile khi mất mạng (ApiError status 0) hiện thông báo kiểm tra mạng, không phải lỗi chung', async () => {
+    vi.mocked(api.createProfile).mockRejectedValue(
+      new ApiError('Không kết nối được máy chủ — kiểm tra mạng rồi thử lại.', 0),
+    )
+    const store = createStore()
+
+    render(<Profile store={store} generals={generals} tactics={[]} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Tạo profile' }))
+    fireEvent.change(screen.getByLabelText(/tên hiển thị/i), { target: { value: 'Tào Tháo' } })
+    fireEvent.change(screen.getByLabelText(/^mã pin$/i), { target: { value: '1234' } })
+    fireEvent.change(screen.getByLabelText(/nhắc lại|xác nhận/i), { target: { value: '1234' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Tạo' }))
+
+    expect(await screen.findByText(/không kết nối được máy chủ/i)).toBeInTheDocument()
+    // KHÔNG hiện thông báo fallback chung chung.
+    expect(screen.queryByText(/^Không tạo được profile$/)).toBeNull()
+  })
+
+  it('(N2) tạo profile trùng tên (409) hiện thông báo của máy chủ', async () => {
+    vi.mocked(api.createProfile).mockRejectedValue(new ApiError('Tên đã có người dùng', 409))
+    const store = createStore()
+
+    render(<Profile store={store} generals={generals} tactics={[]} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Tạo profile' }))
+    fireEvent.change(screen.getByLabelText(/tên hiển thị/i), { target: { value: 'Jimmy' } })
+    fireEvent.change(screen.getByLabelText(/^mã pin$/i), { target: { value: '1234' } })
+    fireEvent.change(screen.getByLabelText(/nhắc lại|xác nhận/i), { target: { value: '1234' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Tạo' }))
+
+    expect(await screen.findByText(/tên đã có người dùng/i)).toBeInTheDocument()
+  })
+
   it('(3) đăng nhập trả 429 đang khoá thì hiện thời gian còn lại', async () => {
     vi.mocked(api.login).mockRejectedValue(
       new ApiError('Profile đang bị khoá', 429, { locked: true, remainingMs: 5 * 60 * 1000 }),
