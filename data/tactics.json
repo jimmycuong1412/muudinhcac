@@ -1,7 +1,7 @@
 [
   {
     "id": "self-gia-cat-luong",
-    "nameVi": "草船借箭",
+    "nameVi": "Thảo Thuyền Tá Tiễn",
     "nameCn": "草船借箭",
     "season": 1,
     "type": "Chỉ Huy",
@@ -26,7 +26,7 @@
   },
   {
     "id": "self-chu-du",
-    "nameVi": "临机制胜",
+    "nameVi": "Lâm Cơ Chế Thắng",
     "nameCn": "临机制胜",
     "season": 1,
     "type": "Chỉ Huy",
@@ -51,7 +51,7 @@
   },
   {
     "id": "self-ma-sieu",
-    "nameVi": "纵马横枪",
+    "nameVi": "Túng Mã Hoành Thương",
     "nameCn": "纵马横枪",
     "season": 1,
     "type": "Bị Động",
@@ -76,7 +76,7 @@
   },
   {
     "id": "self-trieu-van",
-    "nameVi": "七进七出",
+    "nameVi": "Thất Tiến Thất Xuất",
     "nameCn": "七进七出",
     "season": 1,
     "type": "Bị Động",
@@ -101,7 +101,7 @@
   },
   {
     "id": "self-quan-vu",
-    "nameVi": "威震华夏",
+    "nameVi": "Uy Chấn Hoa Hạ",
     "nameCn": "威震华夏",
     "season": 1,
     "type": "Chủ Động",
@@ -126,7 +126,7 @@
   },
   {
     "id": "self-truong-phi",
-    "nameVi": "万人之敌",
+    "nameVi": "Vạn Nhân Chi Địch",
     "nameCn": "万人之敌",
     "season": 1,
     "type": "Chủ Động",
@@ -151,7 +151,7 @@
   },
   {
     "id": "self-truong-giac",
-    "nameVi": "黄天当立",
+    "nameVi": "Hoàng Thiên Đương Lập",
     "nameCn": "黄天当立",
     "season": 1,
     "type": "Chủ Động",
@@ -176,7 +176,7 @@
   },
   {
     "id": "self-ton-thuong-huong",
-    "nameVi": "弓腰姬",
+    "nameVi": "Cung Yêu Cơ",
     "nameCn": "弓腰姬",
     "season": 1,
     "type": "Đột Kích",
@@ -201,7 +201,7 @@
   },
   {
     "id": "self-lu-bo",
-    "nameVi": "骁勇无前",
+    "nameVi": "Kiêu Dũng Vô Tiền",
     "nameCn": "骁勇无前",
     "season": 1,
     "type": "Chủ Động",
@@ -226,7 +226,7 @@
   },
   {
     "id": "self-hoang-trung",
-    "nameVi": "定军扬威",
+    "nameVi": "Định Quân Dương Uy",
     "nameCn": "定军扬威",
     "season": 1,
     "type": "Đột Kích",
@@ -251,7 +251,7 @@
   },
   {
     "id": "self-quach-gia",
-    "nameVi": "算无遗策",
+    "nameVi": "Toán Vô Di Sách",
     "nameCn": "算无遗策",
     "season": 1,
     "type": "Chỉ Huy",
@@ -276,7 +276,7 @@
   },
   {
     "id": "self-dong-trac",
-    "nameVi": "权倾朝野",
+    "nameVi": "Quyền Khuynh Triều Dã",
     "nameCn": "权倾朝野",
     "season": 1,
     "type": "Chỉ Huy",
@@ -301,7 +301,7 @@
   },
   {
     "id": "self-vien-thieu",
-    "nameVi": "合聚群雄",
+    "nameVi": "Hợp Tụ Quần Hùng",
     "nameCn": "合聚群雄",
     "season": 1,
     "type": "Chỉ Huy",
@@ -326,7 +326,7 @@
   },
   {
     "id": "self-dieu-thuyen",
-    "nameVi": "闭月",
+    "nameVi": "Bế Nguyệt",
     "nameCn": "闭月",
     "season": 1,
     "type": "Bị Động",
@@ -351,7 +351,7 @@
   },
   {
     "id": "self-tao-thao",
-    "nameVi": "乱世奸雄",
+    "nameVi": "Loạn Thế Gian Hùng",
     "nameCn": "乱世奸雄",
     "season": 1,
     "type": "Chỉ Huy",
@@ -376,7 +376,7 @@
   },
   {
     "id": "self-ton-quyen",
-    "nameVi": "虎踞江东",
+    "nameVi": "Hổ Cứ Giang Đông",
     "nameCn": "虎踞江东",
     "season": 1,
     "type": "Chỉ Huy",
@@ -401,7 +401,7 @@
   },
   {
     "id": "self-hoang-cai",
-    "nameVi": "苦肉计",
+    "nameVi": "Khổ Nhục Kế",
     "nameCn": "苦肉计",
     "season": 1,
     "type": "Chủ Động",
@@ -426,7 +426,7 @@
   },
   {
     "id": "self-dai-kieu",
-    "nameVi": "国色",
+    "nameVi": "Quốc Sắc",
     "nameCn": "国色",
     "season": 1,
     "type": "Chỉ Huy",
@@ -451,7 +451,7 @@
   },
   {
     "id": "self-luu-bi",
-    "nameVi": "携民渡江",
+    "nameVi": "Huề Dân Độ Giang",
     "nameCn": "携民渡江",
     "season": 1,
     "type": "Chỉ Huy",
@@ -476,7 +476,7 @@
   },
   {
     "id": "self-ton-sach",
-    "nameVi": "制霸江东",
+    "nameVi": "Chế Bá Giang Đông",
     "nameCn": "制霸江东",
     "season": 1,
     "type": "Chủ Động",
@@ -501,7 +501,7 @@
   },
   {
     "id": "self-ha-hau-uyen",
-    "nameVi": "神速奔袭",
+    "nameVi": "Thần Tốc Bôn Tập",
     "nameCn": "神速奔袭",
     "season": 1,
     "type": "Bị Động",
@@ -526,7 +526,7 @@
   },
   {
     "id": "self-trinh-duc",
-    "nameVi": "勇冠贲育",
+    "nameVi": "Dũng Quán Bôn Dục",
     "nameCn": "勇冠贲育",
     "season": 1,
     "type": "Chủ Động",
@@ -551,7 +551,7 @@
   },
   {
     "id": "self-truong-cap",
-    "nameVi": "大破街亭",
+    "nameVi": "Đại Phá Nhai Đình",
     "nameCn": "大破街亭",
     "season": 1,
     "type": "Chủ Động",
@@ -576,7 +576,7 @@
   },
   {
     "id": "self-truong-bao",
-    "nameVi": "妖风大作",
+    "nameVi": "Yêu Phong Đại Tác",
     "nameCn": "妖风大作",
     "season": 1,
     "type": "Chủ Động",
@@ -601,7 +601,7 @@
   },
   {
     "id": "self-bang-duc",
-    "nameVi": "陷阵蹈难",
+    "nameVi": "Hãm Trận Đạo Nạn",
     "nameCn": "陷阵蹈难",
     "season": 1,
     "type": "Bị Động",
@@ -626,7 +626,7 @@
   },
   {
     "id": "self-thai-su-tu",
-    "nameVi": "弦无虚发",
+    "nameVi": "Huyền Vô Hư Phát",
     "nameCn": "弦无虚发",
     "season": 1,
     "type": "Bị Động",
@@ -651,7 +651,7 @@
   },
   {
     "id": "self-ly-nho",
-    "nameVi": "鸩饮毒弑",
+    "nameVi": "Trấm Ẩm Độc Thí",
     "nameCn": "鸩饮毒弑",
     "season": 1,
     "type": "Chủ Động",
@@ -676,7 +676,7 @@
   },
   {
     "id": "self-lu-mong",
-    "nameVi": "白衣渡江",
+    "nameVi": "Bạch Y Độ Giang",
     "nameCn": "白衣渡江",
     "season": 1,
     "type": "Chủ Động",
@@ -701,7 +701,7 @@
   },
   {
     "id": "self-cam-ninh",
-    "nameVi": "锦帆渠魁",
+    "nameVi": "Cẩm Phàm Cừ Khôi",
     "nameCn": "锦帆渠魁",
     "season": 1,
     "type": "Bị Động",
@@ -726,7 +726,7 @@
   },
   {
     "id": "self-dien-vi",
-    "nameVi": "古之恶来",
+    "nameVi": "Cổ Chi Ác Lai",
     "nameCn": "古之恶来",
     "season": 1,
     "type": "Bị Động",
@@ -751,7 +751,7 @@
   },
   {
     "id": "self-ha-hau-don",
-    "nameVi": "刚烈",
+    "nameVi": "Cương Liệt",
     "nameCn": "刚烈",
     "season": 1,
     "type": "Bị Động",
@@ -776,7 +776,7 @@
   },
   {
     "id": "self-tu-thinh",
-    "nameVi": "百里疑城",
+    "nameVi": "Bách Lý Nghi Thành",
     "nameCn": "百里疑城",
     "season": 1,
     "type": "Chỉ Huy",
@@ -801,7 +801,7 @@
   },
   {
     "id": "self-trinh-pho",
-    "nameVi": "兴王定霸",
+    "nameVi": "Hưng Vương Định Bá",
     "nameCn": "兴王定霸",
     "season": 1,
     "type": "Chỉ Huy",
@@ -826,7 +826,7 @@
   },
   {
     "id": "self-chu-thuong",
-    "nameVi": "忠烈勇武",
+    "nameVi": "Trung Liệt Dũng Vũ",
     "nameCn": "忠烈勇武",
     "season": 1,
     "type": "Bị Động",
@@ -851,7 +851,7 @@
   },
   {
     "id": "self-tao-nhan",
-    "nameVi": "固镇襄樊",
+    "nameVi": "Cố Trấn Tương Phàn",
     "nameCn": "固镇襄樊",
     "season": 1,
     "type": "Chỉ Huy",
@@ -876,7 +876,7 @@
   },
   {
     "id": "self-dang-ngai",
-    "nameVi": "屯田令",
+    "nameVi": "Đồn Điền Lệnh",
     "nameCn": "屯田令",
     "season": 1,
     "type": "Chỉ Huy",
@@ -901,7 +901,7 @@
   },
   {
     "id": "self-hoang-nguyet-anh",
-    "nameVi": "木牛流马",
+    "nameVi": "Mộc Ngưu Lưu Mã",
     "nameCn": "木牛流马",
     "season": 1,
     "type": "Chỉ Huy",
@@ -926,7 +926,7 @@
   },
   {
     "id": "self-thai-van-co",
-    "nameVi": "悲愤诗",
+    "nameVi": "Bi Phẫn Thi",
     "nameCn": "悲愤诗",
     "season": 1,
     "type": "Chủ Động",
@@ -951,7 +951,7 @@
   },
   {
     "id": "self-lo-tuc",
-    "nameVi": "划湘分荆",
+    "nameVi": "Hoạch Tương Phân Kinh",
     "nameCn": "划湘分荆",
     "season": 1,
     "type": "Chủ Động",
@@ -976,7 +976,7 @@
   },
   {
     "id": "self-tieu-kieu",
-    "nameVi": "天香",
+    "nameVi": "Thiên Hương",
     "nameCn": "天香",
     "season": 1,
     "type": "Chủ Động",
@@ -1001,7 +1001,7 @@
   },
   {
     "id": "self-hoa-da",
-    "nameVi": "麻沸散",
+    "nameVi": "Ma Phí Tán",
     "nameCn": "麻沸散",
     "season": 1,
     "type": "Chỉ Huy",
@@ -1026,7 +1026,7 @@
   },
   {
     "id": "self-hua-chu",
-    "nameVi": "裸衣血战",
+    "nameVi": "Khỏa Y Huyết Chiến",
     "nameCn": "裸衣血战",
     "season": 1,
     "type": "Bị Động",
@@ -1051,7 +1051,7 @@
   },
   {
     "id": "self-truong-lieu",
-    "nameVi": "风袭逍遥",
+    "nameVi": "Phong Tập Tiêu Dao",
     "nameCn": "风袭逍遥",
     "season": 1,
     "type": "Bị Động",
@@ -1076,7 +1076,7 @@
   },
   {
     "id": "self-vu-cam",
-    "nameVi": "持军毅重",
+    "nameVi": "Trì Quân Nghị Trọng",
     "nameCn": "持军毅重",
     "season": 1,
     "type": "Bị Động",
@@ -1101,7 +1101,7 @@
   },
   {
     "id": "self-tu-hoang",
-    "nameVi": "长驱直入",
+    "nameVi": "Trường Khu Trực Nhập",
     "nameCn": "长驱直入",
     "season": 1,
     "type": "Chủ Động",
@@ -1126,7 +1126,7 @@
   },
   {
     "id": "self-tuan-uc",
-    "nameVi": "建计举人",
+    "nameVi": "Kiến Kế Cử Nhân",
     "nameCn": "建计举人",
     "season": 1,
     "type": "Chỉ Huy",
@@ -1151,7 +1151,7 @@
   },
   {
     "id": "self-chan-co",
-    "nameVi": "流风回雪",
+    "nameVi": "Lưu Phong Hồi Tuyết",
     "nameCn": "流风回雪",
     "season": 1,
     "type": "Chỉ Huy",
@@ -1176,7 +1176,7 @@
   },
   {
     "id": "self-trau-thi",
-    "nameVi": "顾盼生姿",
+    "nameVi": "Cố Phán Sinh Tư",
     "nameCn": "顾盼生姿",
     "season": 1,
     "type": "Bị Động",
@@ -1201,7 +1201,7 @@
   },
   {
     "id": "self-ton-kien",
-    "nameVi": "武烈破虏",
+    "nameVi": "Vũ Liệt Phá Lỗ",
     "nameCn": "武烈破虏",
     "season": 1,
     "type": "Chủ Động",
@@ -1226,7 +1226,7 @@
   },
   {
     "id": "self-nhan-luong",
-    "nameVi": "膂力过人",
+    "nameVi": "Lữ Lực Quá Nhân",
     "nameCn": "膂力过人",
     "season": 1,
     "type": "Đột Kích",
@@ -1251,7 +1251,7 @@
   },
   {
     "id": "self-van-xu",
-    "nameVi": "交锋震威",
+    "nameVi": "Giao Phong Chấn Uy",
     "nameCn": "交锋震威",
     "season": 1,
     "type": "Đột Kích",
@@ -1276,7 +1276,7 @@
   },
   {
     "id": "self-hoa-hung",
-    "nameVi": "耀武扬威",
+    "nameVi": "Diệu Vũ Dương Uy",
     "nameCn": "耀武扬威",
     "season": 1,
     "type": "Chủ Động",
@@ -1301,7 +1301,7 @@
   },
   {
     "id": "self-tu-thu",
-    "nameVi": "折节学问",
+    "nameVi": "Chiết Tiết Học Vấn",
     "nameCn": "折节学问",
     "season": 1,
     "type": "Chủ Động",
@@ -1326,7 +1326,7 @@
   },
   {
     "id": "self-quan-binh",
-    "nameVi": "龙吟四海",
+    "nameVi": "Long Ngâm Tứ Hải",
     "nameCn": "龙吟四海",
     "season": 1,
     "type": "Bị Động",
@@ -1351,7 +1351,7 @@
   },
   {
     "id": "self-tao-chan",
-    "nameVi": "渊然难测",
+    "nameVi": "Uyên Nhiên Nan Trắc",
     "nameCn": "渊然难测",
     "season": 1,
     "type": "Chỉ Huy",
@@ -1399,7 +1399,7 @@
   },
   {
     "id": "self-chu-thai",
-    "nameVi": "不屈意志",
+    "nameVi": "Bất Khuất Ý Chí",
     "nameCn": "不屈意志",
     "season": 1,
     "type": "Bị Động",
@@ -1424,7 +1424,7 @@
   },
   {
     "id": "self-tuan-du",
-    "nameVi": "十二奇策",
+    "nameVi": "Thập Nhị Kỳ Sách",
     "nameCn": "十二奇策",
     "season": 1,
     "type": "Chủ Động",
@@ -1449,7 +1449,7 @@
   },
   {
     "id": "self-gia-hu",
-    "nameVi": "诡道玄机",
+    "nameVi": "Quỷ Đạo Huyền Cơ",
     "nameCn": "诡道玄机",
     "season": 1,
     "type": "Chỉ Huy",
