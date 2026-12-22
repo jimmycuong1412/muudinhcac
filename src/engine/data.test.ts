@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { loadGameData } from './data'
+import { gameData } from '../ui/data'
 
 const stat = { base: 1, growth: 0.1 }
 const general = (over: Record<string, unknown> = {}) => ({
@@ -16,6 +17,7 @@ const bond = (over: Record<string, unknown> = {}) => ({ id: 'b1', nameVi: 'B', m
 const raw = (o: Record<string, unknown> = {}) => ({
   generals: [general()], tactics: [tactic], bonds: [bond()], formations: [],
   lineups: [{ name: 'L', tier: 'T0', generalIds: ['g1'], alternates: [], note: '' }],
+  metaTeams: [], metaTeamSets: [],
   config: {}, ...o,
 })
 
@@ -52,5 +54,36 @@ describe('loadGameData', () => {
     const lineups = [{ name: 'L', tier: 'T0', generalIds: ['g1'], alternates: [], note: '',
       loadout: { tacticIds: ['tac_bad'] } }]
     expect(() => loadGameData(raw({ lineups }))).toThrow(/tac_bad/)
+  })
+
+  it('does not throw for stub generals (needsReview / empty selfTacticId)', () => {
+    const stub = general({ id: 'stub1', selfTacticId: '', bondIds: [], needsReview: true })
+    expect(() => loadGameData(raw({ generals: [general(), stub] }))).not.toThrow()
+    const stub2 = general({ id: 'stub2', selfTacticId: '', bondIds: [], needsReview: false })
+    expect(() => loadGameData(raw({ generals: [general(), stub2] }))).not.toThrow()
+  })
+  it('still validates real generals with invalid non-empty selfTacticId', () => {
+    expect(() => loadGameData(raw({ generals: [general({ selfTacticId: 'zzz', needsReview: false })] }))).toThrow(/zzz/)
+  })
+  const mm = { generalId: null, generalNameVi: 'X', tactic1: {}, tactic2: {}, statPlan: '' }
+  const team = (members: unknown[]) => ({ id: 'm1', season: 1, seasonSheet: 'S1', index: 1,
+    nameVi: 'M', tier: 'T0', formation: {}, members, needsReview: false })
+  it('loads metaTeams and metaTeamSets (null generalId allowed)', () => {
+    const d = loadGameData(raw({
+      metaTeams: [team([mm, mm, mm])],
+      metaTeamSets: [{ id: 's1', season: 1, nameVi: 'S', teams: [1, 2, 3, 4, 5].map(() => ({ nameVi: 'T', formationVi: '', members: [] })) }],
+    }))
+    expect(d.metaTeams).toHaveLength(1)
+    expect(d.metaTeamSets).toHaveLength(1)
+  })
+  it('throws when a metaTeam has != 3 members', () => {
+    expect(() => loadGameData(raw({ metaTeams: [team([mm, mm])] }))).toThrow(/m1/)
+  })
+  it('throws when a metaTeamSet does not have 5 teams', () => {
+    expect(() => loadGameData(raw({ metaTeamSets: [{ id: 's1', season: 1, nameVi: 'S', teams: [] }] }))).toThrow(/s1/)
+  })
+  it('real ui/data loads: 117 metaTeams, 11 metaTeamSets', () => {
+    expect(gameData.metaTeams).toHaveLength(117)
+    expect(gameData.metaTeamSets).toHaveLength(11)
   })
 })
