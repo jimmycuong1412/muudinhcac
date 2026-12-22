@@ -9,22 +9,16 @@ import type { SeasonMode } from './store'
 export type NavTab =
   | 'generals'
   | 'tactics'
-  | 'builder'
-  | 'teamset'
-  | 'compare'
-  | 'lineups'
   | 'metateams'
+  | 'metateamsets'
   | 'profile'
 
 /** Thứ tự + nhãn tiếng Việt của các tab (một nguồn sự thật). */
 export const NAV_TABS: { id: NavTab; label: string }[] = [
   { id: 'generals', label: 'Tướng' },
   { id: 'tactics', label: 'Chiến pháp' },
-  { id: 'builder', label: 'Ghép đội' },
-  { id: 'teamset', label: 'Bộ đội' },
-  { id: 'compare', label: 'So sánh' },
-  { id: 'lineups', label: 'Đội mẫu' },
   { id: 'metateams', label: 'Đội hình meta' },
+  { id: 'metateamsets', label: '5 đội đồng thời' },
 ]
 
 export interface NavProps {
