@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest'
 import { render, screen, cleanup, fireEvent, within } from '@testing-library/react'
 import type { MetaTeam } from '../../engine/types'
 import { MetaTeams, teamOwnership } from './MetaTeams'
+import { gameData } from '../data'
 
 afterEach(cleanup)
 
@@ -61,27 +62,27 @@ describe('teamOwnership', () => {
 
 describe('MetaTeams page', () => {
   it('hiện đội S1 với tên + hạng', () => {
-    render(<MetaTeams />)
+    render(<MetaTeams data={gameData} />)
     expect(screen.getAllByText('Chu Du Bạo Pháp').length).toBeGreaterThan(0)
     expect(screen.getAllByText('T0').length).toBeGreaterThan(0)
   })
   it('đổi sang S2 bỏ đội chỉ có ở S1', () => {
-    render(<MetaTeams />)
+    render(<MetaTeams data={gameData} />)
     fireEvent.click(screen.getByRole('button', { name: 'S2' }))
     expect(screen.queryByText('Chu Du Bạo Pháp')).toBeNull()
     expect(screen.getAllByTestId('meta-team-card').length).toBeGreaterThan(0)
   })
   it('tìm không dấu theo tên tướng', () => {
-    render(<MetaTeams />)
+    render(<MetaTeams data={gameData} />)
     fireEvent.change(screen.getByLabelText('Tìm đội'), { target: { value: 'chu du' } })
     expect(screen.getAllByText('Chu Du Bạo Pháp').length).toBeGreaterThan(0)
   })
   it('đội needsReview có nhãn "cần rà"', () => {
-    render(<MetaTeams />)
+    render(<MetaTeams data={gameData} />)
     expect(screen.getAllByText('cần rà').length).toBeGreaterThan(0)
   })
   it('lọc hạng thu hẹp danh sách', () => {
-    render(<MetaTeams />)
+    render(<MetaTeams data={gameData} />)
     const before = screen.getAllByTestId('meta-team-card').length
     fireEvent.change(screen.getByLabelText('Hạng'), { target: { value: 'T1.5' } })
     const cards = screen.getAllByTestId('meta-team-card')
@@ -89,7 +90,7 @@ describe('MetaTeams page', () => {
     for (const c of cards) expect(within(c).getByTestId('tier-badge').textContent).toBe('T1.5')
   })
   it('mặc định ẩn đội còn thiếu; bỏ tick thì hiện lại kèm badge thiếu', () => {
-    render(<MetaTeams inventory={['tao-thao']} />)
+    render(<MetaTeams data={gameData} inventory={['tao-thao']} />)
     // Mặc định: đội thiếu Tào Tháo bị ẩn → không có badge "thiếu:".
     expect(screen.queryByText(/^thiếu:/)).toBeNull()
     const hiddenCount = screen.getAllByTestId('meta-team-card').length

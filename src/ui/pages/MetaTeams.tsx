@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { GameData, MetaTeam, MetaTeamMember, TacticChoice, General } from '../../engine/types'
-import { gameData } from '../data'
+import { useGameDataOr } from '../GameDataContext'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { assetUrl } from '../assets'
 import { matchesQuery } from '../search'
@@ -150,7 +150,8 @@ export interface MetaTeamsProps {
   inventoryTactics?: string[]
 }
 
-export function MetaTeams({ data = gameData, inventory = [], inventoryTactics = [] }: MetaTeamsProps) {
+export function MetaTeams({ data: dataProp, inventory = [], inventoryTactics = [] }: MetaTeamsProps) {
+  const data = useGameDataOr(dataProp, (d) => d)
   const [season, setSeason] = useState<1 | 2 | 3>(1)
   const [tier, setTier] = useState('')
   const [query, setQuery] = useState('')

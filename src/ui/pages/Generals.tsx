@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Faction, General, Quality, Role, Tier, TroopType } from '../../engine/types'
-import { generals as allGenerals } from '../data'
+import { useGameDataOr } from '../GameDataContext'
 import { matchesQuery } from '../search'
 import { filterByInventory } from '../store'
 import { GeneralAvatar } from '../components/GeneralAvatar'
@@ -16,7 +16,7 @@ const ROLES: readonly Role[] = ['DPS', 'Tank', 'Support']
 const QUALITIES: readonly Quality[] = ['Cam', 'Tím', 'Lam']
 
 export interface GeneralsProps {
-  /** Danh sách tướng (mặc định: dữ liệu game thật). */
+  /** Danh sách tướng (mặc định: dữ liệu game từ GameDataProvider). */
   generals?: General[]
   /** Id tướng profile KHÔNG có (spec §8). Dùng cho bộ lọc "chỉ cái tôi có". */
   inventory?: string[]
@@ -24,7 +24,8 @@ export interface GeneralsProps {
   onSelect?: (id: string) => void
 }
 
-export function Generals({ generals = allGenerals, inventory = [], onSelect }: GeneralsProps) {
+export function Generals({ generals: generalsProp, inventory = [], onSelect }: GeneralsProps) {
+  const generals = useGameDataOr(generalsProp, (d) => d.generals)
   const [tab, setTab] = useState<SeasonTab>('Tất cả')
   const [faction, setFaction] = useState('')
   const [troop, setTroop] = useState('')

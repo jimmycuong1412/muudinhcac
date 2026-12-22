@@ -1,5 +1,4 @@
-import type { Tactic } from '../../engine/types'
-import { tactics as allTactics } from '../data'
+import type { GameData, Tactic } from '../../engine/types'
 import { ReviewBadge } from '../components/badges'
 
 export interface TacticDetailProps {
@@ -59,6 +58,6 @@ export function TacticDetail({ tactic, onBack }: TacticDetailProps) {
   )
 }
 
-export function findTactic(id: string): Tactic | undefined {
-  return allTactics.find((t) => t.id === id)
+export function findTactic(data: GameData, id: string): Tactic | undefined {
+  return data.byId.tactics.get(id)
 }

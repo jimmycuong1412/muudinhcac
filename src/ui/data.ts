@@ -9,7 +9,12 @@ import rawMetaTeams from '../../data/meta-teams.json'
 import rawMetaTeamSets from '../../data/meta-team-sets.json'
 import config from '../../data/config.json'
 
-/** Dữ liệu game đã gói sẵn, qua loadGameData (kiểm tra toàn vẹn tham chiếu). */
+export { loadGameData }
+
+/**
+ * Bản dữ liệu JSON gói sẵn, CHỈ dùng làm fixture cho test. Code chạy thật nạp qua
+ * GameDataProvider (`/api/gamedata`) — không import file này (sẽ kéo JSON vào bundle).
+ */
 export const gameData: GameData = loadGameData({
   generals: rawGenerals,
   tactics: rawTactics,
@@ -22,7 +27,7 @@ export const gameData: GameData = loadGameData({
 })
 export const gameConfig = gameData.config
 
-/** Các export tiện dụng cho tầng UI (đã qua loadGameData). */
+/** Các export tiện dụng (đã qua loadGameData). */
 export const generals = gameData.generals
 export const tactics = gameData.tactics
 export const bonds = gameData.bonds

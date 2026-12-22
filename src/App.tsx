@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './ui/ui.css'
+import { GameDataProvider, useGameData } from './ui/GameDataContext'
 import { store } from './ui/store'
 import { Nav, type NavTab } from './ui/Nav'
 import { Footer } from './ui/Footer'
@@ -16,6 +17,18 @@ type Tab = NavTab
 /** Điều hướng bằng state cục bộ (không dùng router). */
 
 export default function App() {
+  return (
+    <main className="tb-app">
+      <GameDataProvider>
+        <AppContent />
+      </GameDataProvider>
+    </main>
+  )
+}
+
+/** Phần giao diện chính — chỉ render khi dữ liệu game đã nạp xong. */
+function AppContent() {
+  const gameData = useGameData()
   const [tab, setTab] = useState<Tab>('metateams')
   const [generalId, setGeneralId] = useState<string | null>(null)
   const [tacticId, setTacticId] = useState<string | null>(null)
@@ -27,8 +40,8 @@ export default function App() {
 
   const { inventory, inventoryTactics, profile } = snapshot
 
-  const selectedGeneral = generalId ? findGeneral(generalId) : undefined
-  const selectedTactic = tacticId ? findTactic(tacticId) : undefined
+  const selectedGeneral = generalId ? findGeneral(gameData, generalId) : undefined
+  const selectedTactic = tacticId ? findTactic(gameData, tacticId) : undefined
 
   // Chọn một tab từ Nav: reset các màn chi tiết để không kẹt ở trang con.
   const selectTab = (next: Tab) => {
@@ -38,7 +51,7 @@ export default function App() {
   }
 
   return (
-    <main className="tb-app">
+    <>
       <Nav
         tab={tab}
         onSelectTab={selectTab}
@@ -74,6 +87,6 @@ export default function App() {
       {tab === 'profile' && <Profile store={store} />}
 
       <Footer />
-    </main>
+    </>
   )
 }

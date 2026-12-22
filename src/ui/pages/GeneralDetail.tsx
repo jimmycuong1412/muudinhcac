@@ -1,10 +1,11 @@
-import type { General } from '../../engine/types'
-import { byId, generals as allGenerals, lineups as allLineups } from '../data'
+import type { GameData, General } from '../../engine/types'
+import { useGameDataOr } from '../GameDataContext'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { ReviewBadge, AssumedRoleBadge } from '../components/badges'
 
 export interface GeneralDetailProps {
   general: General
+  data?: GameData
   onBack?: () => void
   /** Mở trang chi tiết một tướng khác (ví dụ thành viên duyên phận). */
   onSelectGeneral?: (id: string) => void
@@ -17,7 +18,8 @@ const STAT_LABELS: { key: keyof General['stats']; label: string }[] = [
   { key: 'tocDo', label: 'Tốc Độ' },
 ]
 
-export function GeneralDetail({ general, onBack, onSelectGeneral }: GeneralDetailProps) {
+export function GeneralDetail({ general, data, onBack, onSelectGeneral }: GeneralDetailProps) {
+  const { byId, lineups: allLineups } = useGameDataOr(data, (d) => d)
   const selfTactic = byId.tactics.get(general.selfTacticId)
   const bonds = general.bondIds.map((id) => byId.bonds.get(id)).filter((b): b is NonNullable<typeof b> => !!b)
   const lineups = allLineups.filter((l) => l.generalIds.includes(general.id))
@@ -136,7 +138,7 @@ export function GeneralDetail({ general, onBack, onSelectGeneral }: GeneralDetai
   )
 }
 
-/** Tra cứu tướng theo id từ dữ liệu game thật (tiện cho router App). */
-export function findGeneral(id: string): General | undefined {
-  return allGenerals.find((g) => g.id === id)
+/** Tra cứu tướng theo id (tiện cho router App). */
+export function findGeneral(data: GameData, id: string): General | undefined {
+  return data.byId.generals.get(id)
 }

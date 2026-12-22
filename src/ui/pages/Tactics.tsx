@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Quality, Tactic, TacticType, TroopType } from '../../engine/types'
-import { tactics as allTactics } from '../data'
+import { useGameDataOr } from '../GameDataContext'
 import { matchesQuery } from '../search'
 import { SelectFilter, SearchBox, Toggle } from '../components/filters'
 import { ReviewBadge } from '../components/badges'
@@ -18,7 +18,8 @@ export interface TacticsProps {
   onSelect?: (id: string) => void
 }
 
-export function Tactics({ tactics = allTactics, inventory = [], onSelect }: TacticsProps) {
+export function Tactics({ tactics: tacticsProp, inventory = [], onSelect }: TacticsProps) {
+  const tactics = useGameDataOr(tacticsProp, (d) => d.tactics)
   const [tab, setTab] = useState<SeasonTab>('Tất cả')
   const [type, setType] = useState('')
   const [trait, setTrait] = useState('')

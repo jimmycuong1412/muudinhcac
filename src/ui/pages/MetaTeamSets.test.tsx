@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest'
 import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import type { MetaTeamSet } from '../../engine/types'
 import { MetaTeamSets, setOwnership } from './MetaTeamSets'
+import { gameData } from '../data'
 
 afterEach(cleanup)
 
@@ -40,7 +41,7 @@ describe('setOwnership', () => {
 
 describe('MetaTeamSets page', () => {
   it('S1 có 3 bộ, mỗi bộ 5 đội; S2 có 6 bộ', () => {
-    render(<MetaTeamSets />)
+    render(<MetaTeamSets data={gameData} />)
     const sets = screen.getAllByTestId('meta-set')
     expect(sets).toHaveLength(3)
     expect(screen.getAllByTestId('meta-set-team')).toHaveLength(15)

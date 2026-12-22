@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Faction, General, Tactic } from '../../engine/types'
-import { generals as allGenerals, tactics as allTactics } from '../data'
+import { useGameDataOr } from '../GameDataContext'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { store as sharedStore, type Store } from '../store'
 import * as api from '../api'
@@ -41,7 +41,9 @@ export interface ProfileProps {
 
 type Mode = 'login' | 'create'
 
-export function Profile({ store = sharedStore, generals = allGenerals, tactics = allTactics }: ProfileProps) {
+export function Profile({ store = sharedStore, generals: generalsProp, tactics: tacticsProp }: ProfileProps) {
+  const generals = useGameDataOr(generalsProp, (d) => d.generals)
+  const tactics = useGameDataOr(tacticsProp, (d) => d.tactics)
   const [profile, setProfileState] = useState(() => store.get().profile)
 
   // Đồng bộ profile cục bộ ↔ store.
