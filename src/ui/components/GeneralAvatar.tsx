@@ -50,7 +50,8 @@ export function GeneralAvatar({ general, size = 56, className }: GeneralAvatarPr
     )
   }
 
-  const letter = nameVi.trim().charAt(0).toUpperCase()
+  // Không có ảnh → placeholder nhã: bóng người mờ trên nền tối trung tính,
+  // viền nhạt theo phe (không còn khối màu + chữ cái trông như lỗi).
   return (
     <span
       data-testid="avatar-placeholder"
@@ -62,14 +63,22 @@ export function GeneralAvatar({ general, size = 56, className }: GeneralAvatarPr
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: factionColor(faction),
-        color: '#fff',
-        fontWeight: 700,
-        fontSize: Math.round(size * 0.45),
+        background: 'rgba(148, 163, 184, 0.12)',
+        border: `1px solid ${factionColor(faction)}55`,
+        color: 'rgba(148, 163, 184, 0.65)',
         userSelect: 'none',
       }}
     >
-      {letter}
+      <svg
+        width={Math.round(size * 0.6)}
+        height={Math.round(size * 0.6)}
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.42 0-8 2.69-8 6v1h16v-1c0-3.31-3.58-6-8-6Z" />
+      </svg>
     </span>
   )
 }

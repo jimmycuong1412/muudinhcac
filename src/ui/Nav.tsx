@@ -1,9 +1,7 @@
-import type { SeasonMode } from './store'
-
 /* ===========================================================================
- * Thanh điều hướng trên cùng (spec §10): các link tab cho mọi trang + ô CHỌN
- * MÙA (Mùa 1 / Mùa 2, nối với store.seasonMode) + ô PROFILE (hiện tên đã đăng
- * nhập, hoặc link "đăng nhập" dẫn tới tab Profile). Tách từ thanh tab cũ của App.
+ * Thanh điều hướng trên cùng (spec §10): các link tab cho mọi trang + ô PROFILE
+ * (hiện tên đã đăng nhập, hoặc link "đăng nhập" dẫn tới tab Profile).
+ * (Ô chọn mùa toàn cục đã bỏ: các trang tự giữ bộ lọc mùa riêng.)
  * ======================================================================== */
 
 export type NavTab =
@@ -24,13 +22,11 @@ export const NAV_TABS: { id: NavTab; label: string }[] = [
 export interface NavProps {
   tab: NavTab
   onSelectTab: (tab: NavTab) => void
-  seasonMode: SeasonMode
-  onSeasonChange: (m: SeasonMode) => void
   /** Tên người đã đăng nhập, hoặc null. */
   profileName: string | null
 }
 
-export function Nav({ tab, onSelectTab, seasonMode, onSeasonChange, profileName }: NavProps) {
+export function Nav({ tab, onSelectTab, profileName }: NavProps) {
   return (
     <header className="tb-topbar">
       <strong className="tb-brand">Xếp đội Tam Quốc</strong>
@@ -49,20 +45,6 @@ export function Nav({ tab, onSelectTab, seasonMode, onSeasonChange, profileName 
       </nav>
 
       <div className="tb-topbar-right">
-        {/* --- Chọn mùa (nối store.seasonMode) --- */}
-        <label className="tb-season-picker">
-          Mùa
-          <select
-            aria-label="Chọn mùa"
-            data-testid="season-picker"
-            value={seasonMode}
-            onChange={(e) => onSeasonChange(Number(e.target.value) as SeasonMode)}
-          >
-            <option value={1}>Mùa 1</option>
-            <option value={2}>Mùa 2</option>
-          </select>
-        </label>
-
         {/* --- Ô profile --- */}
         <div className="tb-profile-slot" data-testid="profile-slot">
           {profileName ? (

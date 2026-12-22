@@ -65,8 +65,10 @@ describe('Generals page', () => {
     expect(img).toHaveAttribute('alt', 'Triệu Vân')
 
     const withoutImage = screen.getByText('Quan Vũ').closest('[data-testid="general-card"]')!
-    expect(within(withoutImage as HTMLElement).queryByRole('img')).toBeNull()
+    // Không có ảnh → placeholder nhã (icon bóng người), không còn chữ cái.
     const placeholder = within(withoutImage as HTMLElement).getByTestId('avatar-placeholder')
-    expect(placeholder).toHaveTextContent('Q')
+    expect(placeholder).toHaveAttribute('aria-label', 'Quan Vũ')
+    expect(placeholder.querySelector('svg')).not.toBeNull()
+    expect(placeholder).not.toHaveTextContent('Q')
   })
 })

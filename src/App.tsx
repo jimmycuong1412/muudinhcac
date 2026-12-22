@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './ui/ui.css'
-import { store, type SeasonMode } from './ui/store'
+import { store } from './ui/store'
 import { Nav, type NavTab } from './ui/Nav'
 import { Footer } from './ui/Footer'
 import { Generals } from './ui/pages/Generals'
@@ -25,7 +25,7 @@ export default function App() {
   const [snapshot, setSnapshot] = useState(() => store.get())
   useEffect(() => store.subscribe(setSnapshot), [])
 
-  const { inventory, inventoryTactics, seasonMode, profile } = snapshot
+  const { inventory, inventoryTactics, profile } = snapshot
 
   const selectedGeneral = generalId ? findGeneral(generalId) : undefined
   const selectedTactic = tacticId ? findTactic(tacticId) : undefined
@@ -42,8 +42,6 @@ export default function App() {
       <Nav
         tab={tab}
         onSelectTab={selectTab}
-        seasonMode={seasonMode}
-        onSeasonChange={(m: SeasonMode) => store.setSeasonMode(m)}
         profileName={profile?.name ?? null}
       />
 
