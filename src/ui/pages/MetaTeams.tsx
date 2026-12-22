@@ -54,25 +54,37 @@ function MemberBlock({ m, data }: { m: MetaTeamMember; data: GameData }) {
     m.uuTienVi && ['Ưu tiên', m.uuTienVi],
   ].filter(Boolean) as [string, string][]
   return (
-    <div className="tb-meta-member" style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
-      <GeneralAvatar general={avatar} size={48} />
-      <div>
-        <strong>{m.generalNameVi}</strong>
-        {m.extraNamesVi?.length ? <span> (hoặc {m.extraNamesVi.join(', ')})</span> : null}
-        <div>Chiến pháp 1: {choiceText(m.tactic1.primaryVi, m.tactic1.alternatesVi)}</div>
-        <div>Chiến pháp 2: {choiceText(m.tactic2.primaryVi, m.tactic2.alternatesVi)}</div>
-        <div>Cộng điểm: {m.statPlan}</div>
-        {extras.length > 0 && (
-          <details>
-            <summary>Chi tiết</summary>
-            {extras.map(([k, v]) => (
-              <div key={k}>
-                {k}: {v}
-              </div>
-            ))}
-          </details>
-        )}
+    <div className="tb-meta-member">
+      <div className="tb-meta-member-head">
+        <GeneralAvatar general={avatar} size={44} />
+        <div className="tb-meta-member-name">
+          <strong>{m.generalNameVi}</strong>
+          {m.extraNamesVi?.length ? (
+            <span className="tb-meta-member-alt"> (hoặc {m.extraNamesVi.join(', ')})</span>
+          ) : null}
+        </div>
       </div>
+      <ul className="tb-meta-tactics">
+        <li>
+          <span className="tb-meta-tactic-label">CP1</span>
+          <span>{choiceText(m.tactic1.primaryVi, m.tactic1.alternatesVi)}</span>
+        </li>
+        <li>
+          <span className="tb-meta-tactic-label">CP2</span>
+          <span>{choiceText(m.tactic2.primaryVi, m.tactic2.alternatesVi)}</span>
+        </li>
+      </ul>
+      <div className="tb-meta-statplan">Cộng điểm: {m.statPlan}</div>
+      {extras.length > 0 && (
+        <details className="tb-meta-extras">
+          <summary>Chi tiết</summary>
+          {extras.map(([k, v]) => (
+            <div key={k}>
+              {k}: {v}
+            </div>
+          ))}
+        </details>
+      )}
     </div>
   )
 }
@@ -93,33 +105,33 @@ function TeamCard({
   const formation = f.primaryId ? data.formations.find((x) => x.id === f.primaryId) : undefined
   return (
     <article className="tb-card tb-meta-card" data-testid="meta-team-card">
-      <header style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-        <h3 style={{ margin: 0 }}>{team.nameVi}</h3>
+      <header className="tb-meta-head">
+        <h3 className="tb-meta-title">{team.nameVi}</h3>
         <span className="tb-badge" data-testid="tier-badge">
           {team.tier}
         </span>
         {team.needsReview && <span className="tb-badge tb-badge-warn">cần rà</span>}
         {own.ok ? (
-          <span className="tb-badge tb-badge-ok" style={{ color: '#16a34a' }}>
-            ghép được
-          </span>
+          <span className="tb-badge tb-badge-ok">ghép được</span>
         ) : (
-          <span className="tb-badge tb-badge-miss" style={{ color: '#dc2626' }}>
+          <span className="tb-badge tb-badge-miss">
             {own.missingGeneralNames.length
               ? `thiếu: ${own.missingGeneralNames.join(', ')}`
               : 'thiếu: chiến pháp'}
           </span>
         )}
+        <span className="tb-meta-formation">
+          {formation?.image && (
+            <img src={assetUrl(formation.image)} alt={f.primaryVi} height={24} />
+          )}
+          Trận pháp: {choiceText(f.primaryVi, f.alternatesVi)}
+        </span>
       </header>
-      <div className="tb-meta-formation">
-        {formation?.image && (
-          <img src={assetUrl(formation.image)} alt={f.primaryVi} height={32} style={{ marginRight: 6 }} />
-        )}
-        Trận pháp: {choiceText(f.primaryVi, f.alternatesVi)}
+      <div className="tb-meta-members">
+        {team.members.map((m, i) => (
+          <MemberBlock key={i} m={m} data={data} />
+        ))}
       </div>
-      {team.members.map((m, i) => (
-        <MemberBlock key={i} m={m} data={data} />
-      ))}
       {team.note && (
         <div className="tb-meta-note">
           <strong>Ghi chú</strong>
@@ -142,17 +154,27 @@ export function MetaTeams({ data = gameData, inventory = [], inventoryTactics = 
   const [season, setSeason] = useState<1 | 2 | 3>(1)
   const [tier, setTier] = useState('')
   const [query, setQuery] = useState('')
+  // Mặc định ẩn các đội còn thiếu tướng/chiến pháp so với kho profile.
+  const [hideIncomplete, setHideIncomplete] = useState(true)
 
   const missingGenerals = useMemo(() => new Set(inventory), [inventory])
   const missingTactics = useMemo(() => new Set(inventoryTactics), [inventoryTactics])
 
   const seasonTeams = useMemo(() => data.metaTeams.filter((t) => t.season === season), [data, season])
   const tiers = useMemo(() => [...new Set(seasonTeams.map((t) => t.tier))], [seasonTeams])
-  const shown = seasonTeams.filter(
+
+  const matchFilters = seasonTeams.filter(
     (t) =>
       (tier === '' || t.tier === tier) &&
       matchesQuery(query, t.nameVi, ...t.members.map((m) => m.generalNameVi)),
   )
+  // Số đội bị ẩn vì thiếu (chỉ tính trong phần đã lọc mùa/hạng/tìm).
+  const incompleteCount = matchFilters.filter(
+    (t) => !teamOwnership(t, missingGenerals, missingTactics).ok,
+  ).length
+  const shown = hideIncomplete
+    ? matchFilters.filter((t) => teamOwnership(t, missingGenerals, missingTactics).ok)
+    : matchFilters
 
   return (
     <section className="tb-page tb-meta">
@@ -191,8 +213,21 @@ export function MetaTeams({ data = gameData, inventory = [], inventoryTactics = 
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
+        <label className="tb-meta-toggle">
+          <input
+            type="checkbox"
+            checked={hideIncomplete}
+            onChange={(e) => setHideIncomplete(e.target.checked)}
+          />
+          Ẩn đội còn thiếu
+        </label>
       </div>
-      <p>{shown.length} đội</p>
+      <p>
+        {shown.length} đội
+        {hideIncomplete && incompleteCount > 0 && (
+          <span className="tb-meta-count"> · đang ẩn {incompleteCount} đội thiếu</span>
+        )}
+      </p>
       <div className="tb-meta-list">
         {shown.map((t) => (
           <TeamCard

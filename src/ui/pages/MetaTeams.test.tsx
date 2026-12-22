@@ -88,8 +88,14 @@ describe('MetaTeams page', () => {
     expect(cards.length).toBeLessThan(before)
     for (const c of cards) expect(within(c).getByTestId('tier-badge').textContent).toBe('T1.5')
   })
-  it('hiện badge thiếu khi thiếu tướng', () => {
+  it('mặc định ẩn đội còn thiếu; bỏ tick thì hiện lại kèm badge thiếu', () => {
     render(<MetaTeams inventory={['tao-thao']} />)
+    // Mặc định: đội thiếu Tào Tháo bị ẩn → không có badge "thiếu:".
+    expect(screen.queryByText(/^thiếu:/)).toBeNull()
+    const hiddenCount = screen.getAllByTestId('meta-team-card').length
+    // Bỏ tick "Ẩn đội còn thiếu" → hiện tất cả, có badge thiếu.
+    fireEvent.click(screen.getByLabelText('Ẩn đội còn thiếu'))
     expect(screen.getAllByText(/^thiếu:/).length).toBeGreaterThan(0)
+    expect(screen.getAllByTestId('meta-team-card').length).toBeGreaterThan(hiddenCount)
   })
 })
