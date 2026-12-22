@@ -13,6 +13,7 @@ export type NavTab =
   | 'teamset'
   | 'compare'
   | 'lineups'
+  | 'metateams'
   | 'profile'
 
 /** Thứ tự + nhãn tiếng Việt của các tab (một nguồn sự thật). */
@@ -23,6 +24,7 @@ export const NAV_TABS: { id: NavTab; label: string }[] = [
   { id: 'teamset', label: 'Bộ đội' },
   { id: 'compare', label: 'So sánh' },
   { id: 'lineups', label: 'Đội mẫu' },
+  { id: 'metateams', label: 'Đội hình meta' },
 ]
 
 export interface NavProps {

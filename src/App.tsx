@@ -13,6 +13,7 @@ import { Builder, teamFromHash, emptyTeam } from './ui/pages/Builder'
 import { TeamSet } from './ui/pages/TeamSet'
 import { Compare, type CompareCandidate } from './ui/pages/Compare'
 import { Lineups } from './ui/pages/Lineups'
+import { MetaTeams } from './ui/pages/MetaTeams'
 import { Profile } from './ui/pages/Profile'
 
 type Tab = NavTab
@@ -163,6 +164,10 @@ export default function App() {
             setTab('builder')
           }}
         />
+      )}
+
+      {tab === 'metateams' && (
+        <MetaTeams inventory={inventory} inventoryTactics={inventoryTactics} />
       )}
 
       {tab === 'profile' && <Profile store={store} />}
