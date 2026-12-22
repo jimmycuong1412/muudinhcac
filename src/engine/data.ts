@@ -56,5 +56,5 @@ export function loadGameData(raw: unknown): GameData {
       if (!t.has(id)) throw new Error(`Đội "${l.name}": loadout.tacticIds "${id}" không tồn tại`)
   }
 
-  return { generals, tactics, bonds, formations, lineups, config, byId: { generals: g, tactics: t, bonds: b } }
+  return { generals, tactics, bonds, formations, lineups, metaTeams: [], metaTeamSets: [], config, byId: { generals: g, tactics: t, bonds: b } }
 }

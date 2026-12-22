@@ -1,4 +1,4 @@
-export type Season = 1 | 2
+export type Season = 1 | 2 | 3
 export type Faction = 'Ngụy' | 'Thục' | 'Ngô' | 'Quần'
 export type TroopType = 'Khiên' | 'Thương/Giáo' | 'Cung' | 'Kỵ'
 export type Quality = 'Cam' | 'Tím' | 'Lam'
@@ -112,12 +112,74 @@ export interface Config {
   suggestKeepTop?: number
 }
 
+export interface TacticChoice {
+  primaryVi: string
+  alternatesVi: string[]
+  primaryId: string | null
+  alternateIds: string[]
+}
+
+export interface FormationChoice {
+  primaryVi: string
+  alternatesVi: string[]
+  primaryId: string | null
+}
+
+export interface MetaTeamMember {
+  generalId: string | null
+  generalNameVi: string
+  tactic1: TacticChoice
+  tactic2: TacticChoice
+  statPlan: string
+  troopTypeVi?: string
+  traitVi?: string
+  thaoLuoc?: string[]
+}
+
+export interface MetaTeam {
+  id: string
+  season: Season
+  seasonSheet: string
+  index: number
+  nameVi: string
+  /** Plain string, not the Tier enum: source tiers include T0.3, T0.8, T1.2, T1.5. */
+  tier: string
+  variantTag?: string
+  formation: FormationChoice
+  members: MetaTeamMember[]
+  note?: string
+  needsReview: boolean
+}
+
+export interface MetaTeamSetTeamMember {
+  generalId: string | null
+  generalNameVi: string
+  tactic1Vi: string
+  tactic2Vi: string
+}
+
+export interface MetaTeamSetTeam {
+  nameVi: string
+  formationVi: string
+  members: MetaTeamSetTeamMember[]
+}
+
+export interface MetaTeamSet {
+  id: string
+  season: Season
+  nameVi: string
+  teams: MetaTeamSetTeam[]
+  note?: string
+}
+
 export interface GameData {
   generals: General[]
   tactics: Tactic[]
   bonds: Bond[]
   formations: Formation[]
   lineups: Lineup[]
+  metaTeams: MetaTeam[]
+  metaTeamSets: MetaTeamSet[]
   config: Config
   byId: {
     generals: Map<string, General>

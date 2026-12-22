@@ -123,6 +123,8 @@ function makeData(opts: {
     bonds,
     formations,
     lineups: [],
+    metaTeams: [],
+    metaTeamSets: [],
     config: opts.config ?? cfg(),
     byId: {
       generals: new Map(generals.map((g) => [g.id, g])),

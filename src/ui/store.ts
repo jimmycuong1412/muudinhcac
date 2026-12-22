@@ -1,7 +1,7 @@
 import { suggestTeamSets } from '../engine/suggest'
 import type { Team } from '../engine/team'
 import type { TeamSet } from '../engine/teamset'
-import type { Config, GameData } from '../engine/types'
+import type { Config, GameData, Season } from '../engine/types'
 
 export type SeasonMode = 1 | 2
 
@@ -31,7 +31,7 @@ export const initialState: UiState = {
 }
 
 /** Mùa 1 → chỉ S1; Mùa 2 → S1 + S2 (mục 10). */
-export function filterBySeason<T extends { season: 1 | 2 }>(items: T[], mode: SeasonMode): T[] {
+export function filterBySeason<T extends { season: Season }>(items: T[], mode: SeasonMode): T[] {
   return mode === 1 ? items.filter((i) => i.season === 1) : items.filter((i) => i.season === 1 || i.season === 2)
 }
 
