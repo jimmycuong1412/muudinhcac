@@ -1,141 +1,96 @@
-import type { GameData, General } from '../../engine/types'
+import { useEffect, useRef, useState } from 'react'
+import type { GameData, General, MetaTeam } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
 import { GeneralAvatar } from '../components/GeneralAvatar'
-import { ReviewBadge, AssumedRoleBadge } from '../components/badges'
 import { AdminEditButton } from '../admin/AdminEditModal'
+import { Toggle } from '../components/filters'
+import { TeamCard, teamOwnership } from './MetaTeams'
 
 export interface GeneralDetailProps {
   general: General
   data?: GameData
+  /** id tướng THIẾU. */
+  inventory?: string[]
+  /** id chiến pháp THIẾU. */
+  inventoryTactics?: string[]
   onBack?: () => void
-  /** Mở trang chi tiết một tướng khác (ví dụ thành viên duyên phận). */
-  onSelectGeneral?: (id: string) => void
 }
 
-const STAT_LABELS: { key: keyof General['stats']; label: string }[] = [
-  { key: 'voLuc', label: 'Võ Lực' },
-  { key: 'triLuc', label: 'Trí Lực' },
-  { key: 'thongSoai', label: 'Thống Soái' },
-  { key: 'tocDo', label: 'Tốc Độ' },
-]
+/** Thứ tự hạng: T0 < T0.5+ < T0.5 < T0.5- < T1 …; hạng không đọc được đứng cuối. */
+function tierRank(tier: string): number {
+  const m = /^T(\d+(?:\.\d+)?)([+-]?)/.exec(tier)
+  if (!m) return Infinity
+  return Number(m[1]) + (m[2] === '+' ? -0.01 : m[2] === '-' ? 0.01 : 0)
+}
 
-export function GeneralDetail({ general, data, onBack, onSelectGeneral }: GeneralDetailProps) {
-  const { byId, lineups: allLineups } = useGameDataOr(data, (d) => d)
-  const selfTactic = byId.tactics.get(general.selfTacticId)
-  const bonds = general.bondIds.map((id) => byId.bonds.get(id)).filter((b): b is NonNullable<typeof b> => !!b)
-  const lineups = allLineups.filter((l) => l.generalIds.includes(general.id))
+/** Đội có dùng tướng này, kể cả ở vai phương án thay thế. */
+function usesGeneral(team: MetaTeam, g: General): boolean {
+  return team.members.some((m) => m.generalId === g.id || m.extraNamesVi?.includes(g.nameVi))
+}
+
+/** Bấm vào một tướng: các đội hình meta liên quan, mọi mùa, xếp từ T0 xuống. */
+export function GeneralDetail({ general, data: dataProp, inventory = [], inventoryTactics = [], onBack }: GeneralDetailProps) {
+  const data = useGameDataOr(dataProp, (d) => d)
+  const teams = data.metaTeams
+    .filter((t) => usesGeneral(t, general))
+    // Cùng hạng thì theo mùa, rồi theo thứ tự trong bảng. (|| 0 vì Infinity - Infinity = NaN.)
+    .sort((a, b) => (tierRank(a.tier) - tierRank(b.tier) || 0) || a.season - b.season || a.index - b.index)
+  const missingGenerals = new Set(inventory)
+  const missingTactics = new Set(inventoryTactics)
+  // Mặc định hiện tất cả; bật thì chỉ còn đội ghép được với kho của profile.
+  const [hideIncomplete, setHideIncomplete] = useState(false)
+  const shown = hideIncomplete ? teams.filter((t) => teamOwnership(t, missingGenerals, missingTactics).ok) : teams
+  const hidden = teams.length - shown.length
+
+  // Danh sách tướng dài: mở từ cuối trang thì kéo về đầu danh sách đội.
+  const top = useRef<HTMLElement>(null)
+  useEffect(() => {
+    top.current?.scrollIntoView?.()
+  }, [general.id])
 
   return (
-    <section className="tb-detail">
-      {onBack && (
-        <button className="tb-back" onClick={onBack}>
-          ← Về danh sách
-        </button>
-      )}
-      <AdminEditButton key={general.id} kind="generals" entity={general} />
+    <section className="tb-page tb-meta" ref={top}>
+      <div className="tb-detail-bar">
+        {onBack && (
+          <button className="tb-back" onClick={onBack}>
+            ← Về danh sách
+          </button>
+        )}
+        <AdminEditButton key={general.id} kind="generals" entity={general} />
+      </div>
 
       <div className="tb-detail-head">
-        <GeneralAvatar general={general} size={96} />
+        <GeneralAvatar general={general} size={64} />
         <div>
           <h2 style={{ margin: 0 }}>
             {general.nameVi} <span className="tb-card-cn">{general.nameCn}</span>
           </h2>
           <div className="tb-card-meta">
-            {general.faction} · {general.role} · {general.tier ?? 'chưa xếp'} · {general.quality} ·{' '}
-            {general.troopTypes.join(', ')}
-          </div>
-          <div className="tb-badges">
-            <ReviewBadge show={general.needsReview} />
-            <AssumedRoleBadge general={general} />
+            {teams.length} đội hình meta
+            {hidden > 0 && ` · đang ẩn ${hidden} đội thiếu`}
           </div>
         </div>
+        {teams.length > 0 && <Toggle label="Ẩn đội còn thiếu" checked={hideIncomplete} onChange={setHideIncomplete} />}
       </div>
 
-      <div className="tb-stats">
-        {STAT_LABELS.map(({ key, label }) => {
-          const s = general.stats[key]
-          return (
-            <div className="tb-stat" key={key}>
-              {label}
-              <b>{s.base}</b>
-              <small className="tb-card-meta">tăng {s.growth}/cấp</small>
-            </div>
-          )
-        })}
-      </div>
-
-      <div className="tb-section">
-        <h3>Chiến pháp tự mang</h3>
-        {selfTactic ? (
-          <div>
-            <b>{selfTactic.nameVi}</b> ({selfTactic.type}) — phát động {Math.round(selfTactic.triggerRate * 100)}%
-            <p className="tb-card-meta" style={{ marginTop: 4 }}>
-              {selfTactic.effectMax || selfTactic.effectMin}
-            </p>
-          </div>
-        ) : (
-          <p className="tb-card-meta">Chưa có dữ liệu.</p>
-        )}
-      </div>
-
-      <div className="tb-section">
-        <h3>Duyên phận</h3>
-        {bonds.length === 0 ? (
-          <p className="tb-card-meta">Không có.</p>
-        ) : (
-          <ul>
-            {bonds.map((b) => (
-              <li key={b.id}>
-                <b>{b.nameVi}</b> — {b.effect}
-                <div className="tb-card-meta">
-                  Thành viên:{' '}
-                  {b.memberIds.map((id, i) => {
-                    const m = byId.generals.get(id)
-                    const name = m?.nameVi ?? id
-                    return (
-                      <span key={id}>
-                        {i > 0 && ', '}
-                        {m && onSelectGeneral ? (
-                          <button className="tb-link" onClick={() => onSelectGeneral(id)}>
-                            {name}
-                          </button>
-                        ) : (
-                          name
-                        )}
-                      </span>
-                    )
-                  })}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-
-      {general.note && (
-        <div className="tb-section">
-          <h3>Ghi chú meta</h3>
-          <p className="tb-card-meta">{general.note}</p>
+      {teams.length === 0 ? (
+        <p className="tb-empty">Chưa có đội hình meta nào dùng tướng này.</p>
+      ) : shown.length === 0 ? (
+        <p className="tb-empty">Bạn chưa ghép đủ đội nào trong số này.</p>
+      ) : (
+        <div className="tb-meta-list">
+          {shown.map((t) => (
+            <TeamCard
+              key={t.id}
+              team={t}
+              data={data}
+              missingGenerals={missingGenerals}
+              missingTactics={missingTactics}
+              showSeason
+            />
+          ))}
         </div>
       )}
-
-      <div className="tb-section">
-        <h3>Đội mẫu có tướng này</h3>
-        {lineups.length === 0 ? (
-          <p className="tb-card-meta">Không có.</p>
-        ) : (
-          <ul>
-            {lineups.map((l) => (
-              <li key={l.name}>
-                <b>{l.name}</b> ({l.tier}) —{' '}
-                {l.generalIds
-                  .map((id) => byId.generals.get(id)?.nameVi ?? id)
-                  .join(', ')}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
     </section>
   )
 }

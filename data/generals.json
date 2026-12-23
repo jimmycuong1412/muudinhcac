@@ -927,7 +927,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/truong-cap.jpg",
     "needsReview": false
   },
   {
@@ -1043,7 +1043,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/thai-su-tu.jpg",
     "needsReview": false
   },
   {
@@ -1082,7 +1082,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/ly-nho.jpg",
     "needsReview": false
   },
   {
@@ -1122,7 +1122,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/lu-mong.jpg",
     "needsReview": false
   },
   {
@@ -1163,7 +1163,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/cam-ninh.jpg",
     "needsReview": false
   },
   {
@@ -1320,7 +1320,7 @@
     "role": "Tank",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/trinh-pho.jpg",
     "needsReview": false
   },
   {
@@ -1359,7 +1359,7 @@
     "role": "Tank",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/chu-thuong.jpg",
     "needsReview": false
   },
   {
@@ -1630,7 +1630,7 @@
     "role": "Support",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/hoa-da.jpg",
     "needsReview": false
   },
   {
@@ -1670,7 +1670,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/hua-chu.jpg",
     "needsReview": false
   },
   {
@@ -1749,7 +1749,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/vu-cam.jpg",
     "needsReview": false
   },
   {
@@ -1789,7 +1789,7 @@
     "role": "Tank",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/tu-hoang.jpg",
     "needsReview": false
   },
   {
@@ -1867,7 +1867,7 @@
     "role": "Support",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/chan-lac.jpg",
     "needsReview": false
   },
   {
@@ -1906,7 +1906,7 @@
     "role": "Support",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/trau-thi.jpg",
     "needsReview": false
   },
   {
@@ -1984,7 +1984,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/nhan-luong.jpg",
     "needsReview": false
   },
   {
@@ -2062,7 +2062,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/hoa-hung.jpg",
     "needsReview": false
   },
   {
@@ -2140,7 +2140,7 @@
     "role": "DPS",
     "roleSource": "meta",
     "note": "",
-    "image": null,
+    "image": "img/generals/quan-binh.jpg",
     "needsReview": false
   },
   {

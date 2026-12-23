@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Faction, General, Tactic } from '../../engine/types'
+import type { General, Tactic } from '../../engine/types'
+import { groupByFaction } from '../groupByFaction'
 import { useGameDataOr } from '../GameDataContext'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { store as sharedStore, type Store } from '../store'
 import * as api from '../api'
 
 /** Thứ tự phe dùng để nhóm danh sách tướng (khớp trang Tướng). */
-const FACTIONS: readonly Faction[] = ['Ngụy', 'Thục', 'Ngô', 'Quần']
 
 /** Nhắc nhở passkey chỉ là khoá nhẹ (spec §8). */
 const PIN_REMINDER = 'Mã PIN chỉ là khoá nhẹ — ĐỪNG dùng trùng mã PIN của dịch vụ khác.'
@@ -270,17 +270,8 @@ function InventoryScreen({ store, name, generals, tactics }: InventoryScreenProp
   const missingTacticSet = useMemo(() => new Set(missingTactics), [missingTactics])
   const editable = loadState === 'ready'
 
-  // Nhóm tướng theo phe, giữ thứ tự FACTIONS; phe rỗng được bỏ qua.
-  const generalsByFaction = useMemo(() => {
-    const groups = new Map<Faction, General[]>()
-    for (const f of FACTIONS) groups.set(f, [])
-    for (const g of generals) {
-      const arr = groups.get(g.faction)
-      if (arr) arr.push(g)
-      else groups.set(g.faction, [g]) // phe lạ (phòng xa) vẫn hiện
-    }
-    return [...groups.entries()].filter(([, arr]) => arr.length > 0)
-  }, [generals])
+  // Nhóm tướng theo phe (cùng cách chia với trang Tướng).
+  const generalsByFaction = useMemo(() => groupByFaction(generals), [generals])
 
   const allGeneralIds = useMemo(() => generals.map((g) => g.id), [generals])
   const allTacticIds = useMemo(() => tactics.map((t) => t.id), [tactics])

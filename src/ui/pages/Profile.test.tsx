@@ -342,6 +342,33 @@ describe('Profile page', () => {
     expect(within(screen.getByTestId('inv-faction-Ngụy')).getByTestId('inv-general-tao-thao')).toBeInTheDocument()
   })
 
+  it('(B5) tướng chưa có phe tách nhóm theo mùa, xếp sau các phe theo thứ tự mùa', async () => {
+    const store = createStore({ profile: { id: 'A', name: 'A', isAdmin: false } })
+    vi.mocked(api.getToken).mockReturnValue('tok')
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
+    // Dữ liệu thật có faction null; cố ý đưa mùa 3 lên trước để kiểm thứ tự.
+    const noFaction = null as unknown as General['faction']
+    const list: General[] = [
+      gen({ id: 'nhac-tien', nameVi: 'Nhạc Tiến', nameCn: '', season: 3, faction: noFaction }),
+      gen({ id: 'chan-lac', nameVi: 'Chân Lạc', nameCn: '', season: 1, faction: noFaction }),
+      gen({ id: 'luc-ton', nameVi: 'Lục Tốn', nameCn: '', season: 2, faction: noFaction }),
+      ...multiFaction,
+    ]
+
+    render(<Profile store={store} generals={list} tactics={[]} />)
+
+    expect(await screen.findByTestId('inv-faction-Tướng SS1')).toBeInTheDocument()
+    expect(within(screen.getByTestId('inv-faction-Tướng SS2')).getByTestId('inv-general-luc-ton')).toBeInTheDocument()
+    const order = screen.getAllByTestId(/^inv-faction-(?!all|none)/).map((e) => e.getAttribute('data-testid'))
+    expect(order).toEqual([
+      'inv-faction-Ngụy',
+      'inv-faction-Thục',
+      'inv-faction-Tướng SS1',
+      'inv-faction-Tướng SS2',
+      'inv-faction-Tướng SS3',
+    ])
+  })
+
   it('(A1) đăng nhập xong lấy cờ isAdmin từ /api/me vào profile', async () => {
     vi.mocked(api.login).mockResolvedValue({ token: 't', name: 'jimmy' })
     vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })

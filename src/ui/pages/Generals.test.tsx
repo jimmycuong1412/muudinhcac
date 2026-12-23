@@ -48,6 +48,41 @@ describe('Generals page', () => {
     expect(screen.queryByText('Quan Vũ')).not.toBeInTheDocument()
   })
 
+  it('(2c) tab S3 chỉ còn tướng S3', () => {
+    const s3 = gen({ id: 'tu-ma-y', nameVi: 'Tư Mã Ý', nameCn: '司马懿', season: 3, faction: 'Ngụy' })
+    render(<Generals generals={[...fixtures, s3]} />)
+    fireEvent.click(screen.getByRole('button', { name: 'S3' }))
+    expect(screen.getAllByTestId('general-card')).toHaveLength(1)
+    expect(screen.getByText('Tư Mã Ý')).toBeInTheDocument()
+  })
+
+  it('(2b) tướng chia nhóm theo phe, tướng chưa có phe theo mùa, nhóm rỗng không hiện', () => {
+    // Dữ liệu thật có faction null.
+    const noFaction = null as unknown as General['faction']
+    const list = [
+      gen({ id: 'luc-ton', nameVi: 'Lục Tốn', nameCn: '', season: 2, faction: noFaction }),
+      gen({ id: 'chu-du', nameVi: 'Chu Du', nameCn: '周瑜', season: 1, faction: 'Ngô' }),
+      ...fixtures,
+      gen({ id: 'tao-thao', nameVi: 'Tào Tháo', nameCn: '曹操', season: 1, faction: 'Ngụy' }),
+    ]
+    render(<Generals generals={list} />)
+
+    const groups = () => screen.getAllByTestId(/^general-group-/).map((e) => e.getAttribute('data-testid'))
+    expect(groups()).toEqual([
+      'general-group-Ngụy',
+      'general-group-Thục',
+      'general-group-Ngô',
+      'general-group-Tướng SS2',
+    ])
+    const thuc = screen.getByTestId('general-group-Thục')
+    expect(within(thuc).getByRole('heading', { name: /Thục/ })).toHaveTextContent('(3)')
+    expect(within(thuc).getAllByTestId('general-card')).toHaveLength(3)
+
+    // Lọc còn một người → chỉ còn đúng nhóm của người đó.
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'chu du' } })
+    expect(groups()).toEqual(['general-group-Ngô'])
+  })
+
   it('(3) gõ "trieu van" (không dấu) lọc ra Triệu Vân', () => {
     render(<Generals generals={fixtures} />)
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'trieu van' } })

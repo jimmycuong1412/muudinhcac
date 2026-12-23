@@ -9,14 +9,16 @@ export type NavTab =
   | 'tactics'
   | 'metateams'
   | 'metateamsets'
+  | 'khaihoang'
   | 'profile'
 
 /** Thứ tự + nhãn tiếng Việt của các tab (một nguồn sự thật). */
 export const NAV_TABS: { id: NavTab; label: string }[] = [
-  { id: 'generals', label: 'Tướng' },
-  { id: 'tactics', label: 'Chiến pháp' },
   { id: 'metateams', label: 'Đội hình meta' },
+  { id: 'generals', label: 'Tướng' },
+  // 'tactics' (Chiến pháp) đang ẩn theo yêu cầu; thêm lại dòng ở đây để hiện.
   { id: 'metateamsets', label: '5 đội đồng thời' },
+  { id: 'khaihoang', label: 'Khai hoang' },
 ]
 
 export interface NavProps {

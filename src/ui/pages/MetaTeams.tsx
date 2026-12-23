@@ -92,16 +92,19 @@ function MemberBlock({ m, data }: { m: MetaTeamMember; data: GameData }) {
   )
 }
 
-function TeamCard({
+export function TeamCard({
   team,
   data,
   missingGenerals,
   missingTactics,
+  showSeason = false,
 }: {
   team: MetaTeam
   data: GameData
   missingGenerals: Set<string>
   missingTactics: Set<string>
+  /** Gắn nhãn mùa, dùng khi danh sách trộn nhiều mùa. */
+  showSeason?: boolean
 }) {
   const own = teamOwnership(team, missingGenerals, missingTactics)
   const f = team.formation
@@ -110,6 +113,7 @@ function TeamCard({
     <article className="tb-card tb-meta-card" data-testid="meta-team-card">
       <header className="tb-meta-head">
         <h3 className="tb-meta-title">{team.nameVi}</h3>
+        {showSeason && <span className="tb-badge">{`S${team.season}`}</span>}
         <span className="tb-badge" data-testid="tier-badge">
           {team.tier}
         </span>

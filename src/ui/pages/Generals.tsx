@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import type { Faction, General, Quality, Role, Tier, TroopType } from '../../engine/types'
+import type { General, Quality, Role, Tier, TroopType } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
+import { FACTIONS, groupByFaction } from '../groupByFaction'
 import { matchesQuery } from '../search'
 import { AdminEditButton } from '../admin/AdminEditModal'
 import { useAdmin } from '../admin/useAdmin'
@@ -9,9 +10,8 @@ import { GeneralAvatar } from '../components/GeneralAvatar'
 import { SelectFilter, SearchBox, Toggle } from '../components/filters'
 import { ReviewBadge, AssumedRoleBadge } from '../components/badges'
 
-type SeasonTab = 'S1' | 'S2' | 'Tất cả'
+type SeasonTab = 'S1' | 'S2' | 'S3' | 'Tất cả'
 
-const FACTIONS: readonly Faction[] = ['Ngụy', 'Thục', 'Ngô', 'Quần']
 const TROOP_TYPES: readonly TroopType[] = ['Khiên', 'Thương/Giáo', 'Cung', 'Kỵ']
 const TIERS: readonly Tier[] = ['T0', 'T0.3', 'T0.5', 'T1']
 const ROLES: readonly Role[] = ['DPS', 'Tank', 'Support']
@@ -42,6 +42,7 @@ export function Generals({ generals: generalsProp, inventory = [], onSelect }: G
     let items = generals
     if (tab === 'S1') items = items.filter((g) => g.season === 1)
     else if (tab === 'S2') items = items.filter((g) => g.season === 2)
+    else if (tab === 'S3') items = items.filter((g) => g.season === 3)
     if (ownedOnly) items = filterByInventory(items, inventory)
     if (faction) items = items.filter((g) => g.faction === faction)
     if (troop) items = items.filter((g) => g.troopTypes.includes(troop as TroopType))
@@ -57,7 +58,7 @@ export function Generals({ generals: generalsProp, inventory = [], onSelect }: G
       <h2>Tướng</h2>
 
       <div className="tb-tabs" role="tablist" aria-label="Mùa ra tướng">
-        {(['S1', 'S2', 'Tất cả'] as SeasonTab[]).map((t) => (
+        {(['S1', 'S2', 'S3', 'Tất cả'] as SeasonTab[]).map((t) => (
           <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}>
             {t}
           </button>
@@ -77,40 +78,47 @@ export function Generals({ generals: generalsProp, inventory = [], onSelect }: G
       {list.length === 0 ? (
         <p className="tb-empty">Không có tướng nào khớp bộ lọc.</p>
       ) : (
-        <div className="tb-grid">
-          {list.map((g) => {
-            const card = (
-              <button
-                key={g.id}
-                type="button"
-                className="tb-card"
-                data-testid="general-card"
-                onClick={() => onSelect?.(g.id)}
-              >
-                <GeneralAvatar general={g} />
-                <span className="tb-card-body">
-                  <span className="tb-card-name">{g.nameVi}</span>
-                  <span className="tb-card-cn">{g.nameCn}</span>
-                  <span className="tb-card-meta">
-                    {g.faction} · {g.role} · {g.tier ?? 'chưa xếp'} · {g.troopTypes.join(', ')}
-                  </span>
-                  <span className="tb-badges">
-                    <ReviewBadge show={g.needsReview} />
-                    <AssumedRoleBadge general={g} />
-                  </span>
-                </span>
-              </button>
-            )
-            if (!isAdmin) return card
-            // Thẻ đã là <button> nên nút Sửa đứng cạnh, không lồng vào trong.
-            return (
-              <div key={g.id} className="tb-admin-cell">
-                {card}
-                <AdminEditButton kind="generals" entity={g} />
-              </div>
-            )
-          })}
-        </div>
+        groupByFaction(list).map(([group, members]) => (
+          <div key={group} className="tb-group" data-testid={`general-group-${group}`}>
+            <h3 className="tb-group-title">
+              {group} <span className="tb-inv-count">({members.length})</span>
+            </h3>
+            <div className="tb-grid">
+              {members.map((g) => {
+                const card = (
+                  <button
+                    key={g.id}
+                    type="button"
+                    className="tb-card"
+                    data-testid="general-card"
+                    onClick={() => onSelect?.(g.id)}
+                  >
+                    <GeneralAvatar general={g} />
+                    <span className="tb-card-body">
+                      <span className="tb-card-name">{g.nameVi}</span>
+                      <span className="tb-card-cn">{g.nameCn}</span>
+                      <span className="tb-card-meta">
+                        {g.faction} · {g.role} · {g.tier ?? 'chưa xếp'} · {g.troopTypes.join(', ')}
+                      </span>
+                      <span className="tb-badges">
+                        <ReviewBadge show={g.needsReview} />
+                        <AssumedRoleBadge general={g} />
+                      </span>
+                    </span>
+                  </button>
+                )
+                if (!isAdmin) return card
+                // Thẻ đã là <button> nên nút Sửa đứng cạnh, không lồng vào trong.
+                return (
+                  <div key={g.id} className="tb-admin-cell">
+                    {card}
+                    <AdminEditButton kind="generals" entity={g} />
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        ))
       )}
     </section>
   )

@@ -8,10 +8,10 @@ export function useAdmin(store: Store = sharedStore): boolean {
 }
 
 /**
- * Sau khi tải lại trang, store trống dù token còn. Nếu chủ phiên là admin thì khôi phục
- * profile + kho ngay để nút quản trị hiện ở mọi trang; người khác giữ nguyên như cũ.
+ * Sau khi tải lại trang, store trống dù token còn trong trình duyệt. Khôi phục profile + kho
+ * ngay cho mọi người để không phải đăng nhập lại (phiên máy chủ sống 90 ngày).
  */
-export function useAdminSession(store: Store = sharedStore): void {
+export function useSessionRestore(store: Store = sharedStore): void {
   useEffect(() => {
     const token = api.getToken()
     if (!token || store.get().profile) return
@@ -19,9 +19,9 @@ export function useAdminSession(store: Store = sharedStore): void {
     Promise.resolve(api.getMe())
       .then((me) => {
         // Trong lúc chờ có thể đã đăng xuất hoặc đăng nhập người khác.
-        if (!alive || !me?.isAdmin || store.get().profile || api.getToken() !== token) return
+        if (!alive || !me || store.get().profile || api.getToken() !== token) return
         store.set({
-          profile: { id: me.name, name: me.name, isAdmin: true },
+          profile: { id: me.name, name: me.name, isAdmin: me.isAdmin === true },
           inventory: me.inventory.generals,
           inventoryTactics: me.inventory.tactics,
         })

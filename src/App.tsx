@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './ui/ui.css'
 import { GameDataProvider, useGameData } from './ui/GameDataContext'
 import { store } from './ui/store'
-import { useAdminSession } from './ui/admin/useAdmin'
+import { useSessionRestore } from './ui/admin/useAdmin'
 import { Nav, type NavTab } from './ui/Nav'
 import { Footer } from './ui/Footer'
 import { Generals } from './ui/pages/Generals'
@@ -12,13 +12,14 @@ import { TacticDetail, findTactic } from './ui/pages/TacticDetail'
 import { MetaTeams } from './ui/pages/MetaTeams'
 import { MetaTeamSets } from './ui/pages/MetaTeamSets'
 import { Profile } from './ui/pages/Profile'
+import { KhaiHoang } from './ui/pages/KhaiHoang'
 
 type Tab = NavTab
 
 /** Điều hướng bằng state cục bộ (không dùng router). */
 
 export default function App() {
-  useAdminSession()
+  useSessionRestore()
   return (
     <main className="tb-app">
       <GameDataProvider>
@@ -64,8 +65,9 @@ function AppContent() {
         (selectedGeneral ? (
           <GeneralDetail
             general={selectedGeneral}
+            inventory={inventory}
+            inventoryTactics={inventoryTactics}
             onBack={() => setGeneralId(null)}
-            onSelectGeneral={setGeneralId}
           />
         ) : (
           <Generals inventory={inventory} onSelect={setGeneralId} />
@@ -85,6 +87,8 @@ function AppContent() {
       {tab === 'metateamsets' && (
         <MetaTeamSets inventory={inventory} inventoryTactics={inventoryTactics} />
       )}
+
+      {tab === 'khaihoang' && <KhaiHoang />}
 
       {tab === 'profile' && <Profile store={store} />}
 
