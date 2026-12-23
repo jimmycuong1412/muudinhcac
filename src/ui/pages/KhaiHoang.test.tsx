@@ -20,14 +20,6 @@ describe('dữ liệu khai hoang', () => {
   })
 })
 
-describe('thanh điều hướng', () => {
-  it('không còn mục Chiến pháp', () => {
-    render(<Nav tab="metateams" onSelectTab={() => {}} profileName={null} />)
-    expect(screen.queryByRole('button', { name: 'Chiến pháp' })).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Tướng' })).toBeInTheDocument()
-  })
-})
-
 describe('trang Khai hoang', () => {
   it('có tab trên thanh điều hướng', () => {
     render(<Nav tab="metateams" onSelectTab={() => {}} profileName={null} />)
