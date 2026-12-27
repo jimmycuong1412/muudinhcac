@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import './ui/ui.css'
 import { GameDataProvider, useGameData } from './ui/GameDataContext'
 import { store } from './ui/store'
 import { useSessionRestore } from './ui/admin/useAdmin'
-import { Nav, type NavTab } from './ui/Nav'
+import { Nav } from './ui/Nav'
+import { navigate, useRoute } from './ui/route'
+import { logout } from './ui/session'
 import { Footer } from './ui/Footer'
 import { Generals } from './ui/pages/Generals'
 import { GeneralDetail, findGeneral } from './ui/pages/GeneralDetail'
@@ -12,11 +14,10 @@ import { TacticDetail, findTactic } from './ui/pages/TacticDetail'
 import { MetaTeams } from './ui/pages/MetaTeams'
 import { MetaTeamSets } from './ui/pages/MetaTeamSets'
 import { Profile } from './ui/pages/Profile'
+import { AdminProfiles } from './ui/pages/AdminProfiles'
 import { KhaiHoang } from './ui/pages/KhaiHoang'
 
-type Tab = NavTab
-
-/** Điều hướng bằng state cục bộ (không dùng router). */
+/** Điều hướng theo đường dẫn sau dấu # (xem ui/route.ts), không dùng thư viện router. */
 
 export default function App() {
   useSessionRestore()
@@ -32,33 +33,34 @@ export default function App() {
 /** Phần giao diện chính — chỉ render khi dữ liệu game đã nạp xong. */
 function AppContent() {
   const gameData = useGameData()
-  const [tab, setTab] = useState<Tab>('metateams')
-  const [generalId, setGeneralId] = useState<string | null>(null)
-  const [tacticId, setTacticId] = useState<string | null>(null)
+  const route = useRoute()
+  const { tab, generalId, tacticId, teamId } = route
 
   // Trạng thái store phản ứng: mùa / profile / kho / bộ đội đổi → App render lại,
   // nên Nav (chọn mùa, ô profile) và ô profile luôn cập nhật.
-  const [snapshot, setSnapshot] = useState(() => store.get())
-  useEffect(() => store.subscribe(setSnapshot), [])
-
-  const { inventory, inventoryTactics, profile } = snapshot
+  // useSyncExternalStore đọc lại sau khi đăng ký, nên không lỡ thay đổi xảy ra giữa lúc
+  // dựng và lúc đăng ký (vd phiên đăng nhập được khôi phục đúng lúc đó).
+  const { inventory, inventoryTactics, profile } = useSyncExternalStore(store.subscribe, store.get)
 
   const selectedGeneral = generalId ? findGeneral(gameData, generalId) : undefined
   const selectedTactic = tacticId ? findTactic(gameData, tacticId) : undefined
-
-  // Chọn một tab từ Nav: reset các màn chi tiết để không kẹt ở trang con.
-  const selectTab = (next: Tab) => {
-    setTab(next)
-    if (next === 'generals') setGeneralId(null)
-    if (next === 'tactics') setTacticId(null)
-  }
 
   return (
     <>
       <Nav
         tab={tab}
-        onSelectTab={selectTab}
+        onSelectTab={(next) => navigate({ tab: next })}
         profileName={profile?.name ?? null}
+        isAdmin={profile?.isAdmin === true}
+        onAccount={(action) => {
+          if (action === 'logout') {
+            // Rời màn kho chiến pháp/đổi PIN để lần đăng nhập sau về kho tướng.
+            if (tab === 'profile') navigate({ tab: 'profile' })
+            void logout(store)
+          } else {
+            navigate(action === 'generals' ? { tab: 'profile' } : { tab: 'profile', view: action })
+          }
+        }}
       />
 
       {tab === 'generals' &&
@@ -67,21 +69,21 @@ function AppContent() {
             general={selectedGeneral}
             inventory={inventory}
             inventoryTactics={inventoryTactics}
-            onBack={() => setGeneralId(null)}
+            onBack={() => navigate({ tab: 'generals' })}
           />
         ) : (
-          <Generals inventory={inventory} onSelect={setGeneralId} />
+          <Generals inventory={inventory} onSelect={(id) => navigate({ tab: 'generals', generalId: id })} />
         ))}
 
       {tab === 'tactics' &&
         (selectedTactic ? (
-          <TacticDetail tactic={selectedTactic} onBack={() => setTacticId(null)} />
+          <TacticDetail tactic={selectedTactic} onBack={() => navigate({ tab: 'tactics' })} />
         ) : (
-          <Tactics inventory={inventoryTactics} onSelect={setTacticId} />
+          <Tactics inventory={inventoryTactics} onSelect={(id) => navigate({ tab: 'tactics', tacticId: id })} />
         ))}
 
       {tab === 'metateams' && (
-        <MetaTeams inventory={inventory} inventoryTactics={inventoryTactics} />
+        <MetaTeams inventory={inventory} inventoryTactics={inventoryTactics} teamId={teamId} />
       )}
 
       {tab === 'metateamsets' && (
@@ -90,7 +92,12 @@ function AppContent() {
 
       {tab === 'khaihoang' && <KhaiHoang />}
 
-      {tab === 'profile' && <Profile store={store} />}
+      {tab === 'profile' &&
+        (route.view === 'manage' && profile?.isAdmin ? (
+          <AdminProfiles />
+        ) : (
+          <Profile store={store} view={route.view} onClosePin={() => navigate({ tab: 'profile' })} />
+        ))}
 
       <Footer />
     </>

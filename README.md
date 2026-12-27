@@ -108,6 +108,21 @@ Security → WAF → Rate limiting rules, nhắm vào hai đường dẫn đó.
 
 ---
 
+## Captcha khi tạo profile (Cloudflare Turnstile)
+
+Captcha chỉ bật khi có **đủ hai khoá**; thiếu một thì tạo profile như bình thường.
+
+1. Trong dashboard Cloudflare, mục **Turnstile**, tạo một widget cho tên miền của trang
+   (vd `team-builder-61p.pages.dev`), chế độ **Managed**.
+2. Dán **Site Key** (công khai) vào `TURNSTILE_SITE_KEY` trong `wrangler.toml`.
+3. Nạp **Secret Key** (bí mật, không ghi vào repo) — lệnh sẽ hỏi giá trị, dán vào rồi Enter:
+   ```powershell
+   .\scripts\wrangler-run.ps1 pages secret put TURNSTILE_SECRET_KEY --project-name team-builder
+   ```
+4. Build rồi deploy lại. Sau đó mở tab "Tạo profile": phải thấy ô captcha.
+
+---
+
 ## Đặt lại passkey (quên mã) — chủ liên minh làm
 
 Không có khôi phục tự động. Passkey băm bằng PBKDF2 nên **không thể đọc ngược**; cách đặt

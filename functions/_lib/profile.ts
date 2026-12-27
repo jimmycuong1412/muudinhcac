@@ -26,6 +26,8 @@ export interface ProfileRow {
   created_at: number;
   updated_at: number;
   is_admin: number;
+  /** 1 = tài khoản chủ (admin đầu tiên), không ai khác đụng được. */
+  is_owner: number;
 }
 
 /** Lỗi ném ra khi name_key đã tồn tại. */
@@ -120,6 +122,7 @@ export async function createProfile(
     created_at: now,
     updated_at: now,
     is_admin: 0,
+    is_owner: 0,
   };
 }
 
@@ -221,6 +224,13 @@ export async function updatePin(
   await db
     .prepare('UPDATE profiles SET pin_salt = ?2, pin_hash = ?3, updated_at = ?4 WHERE id = ?1')
     .bind(id, pinSaltHex, pinHash, now)
+    .run();
+}
+
+export async function setAdmin(db: D1Database, id: string, isAdmin: boolean): Promise<void> {
+  await db
+    .prepare('UPDATE profiles SET is_admin = ?2, updated_at = ?3 WHERE id = ?1')
+    .bind(id, isAdmin ? 1 : 0, Date.now())
     .run();
 }
 

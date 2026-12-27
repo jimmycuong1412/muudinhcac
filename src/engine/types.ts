@@ -29,6 +29,17 @@ export interface General {
   /** Đường dẫn ảnh chân dung (ví dụ `img/generals/gia-cat-luong.png`), hoặc null nếu chưa có ảnh. */
   image?: string | null
   needsReview: boolean
+  /** Số liệu hay dùng, lấy từ MDTH Wiki. */
+  usage?: GeneralUsage
+}
+
+export interface GeneralUsage {
+  /** Slug trang tướng tương ứng trên MDTH Wiki. */
+  wiki: string
+  /** Chiến pháp hay được mang cùng tướng, kèm số lần. */
+  tactics: { name: string; count: number }[]
+  troops?: string
+  statPlan?: string
 }
 
 export type TacticType =
@@ -54,6 +65,8 @@ export interface Tactic {
   effectMax: string
   isSelfOnly: boolean
   needsReview: boolean
+  /** Slug trang chiến pháp tương ứng trên MDTH Wiki. */
+  wiki?: string
 }
 
 export interface Bond {

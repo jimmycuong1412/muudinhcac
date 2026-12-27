@@ -1,16 +1,46 @@
-import type { GameData, Tactic } from '../../engine/types'
+import { useEffect, useMemo, useRef } from 'react'
+import type { GameData, General, MetaTeam, Tactic } from '../../engine/types'
+import { useGameDataOr } from '../GameDataContext'
+import { toHash } from '../route'
+import { tacticUsage } from '../tacticUsage'
+import { GeneralAvatar } from '../components/GeneralAvatar'
 import { ReviewBadge } from '../components/badges'
+import { TacticGroups } from '../components/TacticGroup'
 import { AdminEditButton } from '../admin/AdminEditModal'
+
+const WIKI = 'https://wikimdth2.netlify.app/chien-phap/'
 
 export interface TacticDetailProps {
   tactic: Tactic
+  metaTeams?: MetaTeam[]
+  generals?: General[]
   onBack?: () => void
 }
 
-export function TacticDetail({ tactic, onBack }: TacticDetailProps) {
+export function TacticDetail({ tactic, metaTeams: metaTeamsProp, generals: generalsProp, onBack }: TacticDetailProps) {
+  const metaTeams = useGameDataOr(metaTeamsProp, (d) => d.metaTeams)
+  const generals = useGameDataOr(generalsProp, (d) => d.generals)
+  const { teams, carriers } = useMemo(() => tacticUsage(metaTeams)(tactic.id), [metaTeams, tactic.id])
+  const byId = useMemo(() => new Map(generals.map((g) => [g.id, g])), [generals])
   const sameEffect = tactic.effectMin === tactic.effectMax
+  const wikiUrl = tactic.wiki ? `${WIKI}${encodeURIComponent(tactic.wiki)}/` : null
+
+  // Mở từ một thẻ đội ở cuối trang thì vẫn thấy đầu trang chi tiết.
+  const top = useRef<HTMLElement>(null)
+  useEffect(() => {
+    top.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [tactic.id])
+
+  const stats: [string, string][] = [
+    ['Loại kích hoạt', tactic.type],
+    ['Tỉ lệ phát động', tactic.triggerRate > 0 ? `${Math.round(tactic.triggerRate * 100)}%` : '—'],
+    ['Phẩm chất', tactic.quality || '—'],
+    ['Mùa', `S${tactic.season}`],
+  ]
+  if (tactic.damageStat) stats.push(['Sát thương theo', tactic.damageStat])
+
   return (
-    <section className="tb-detail">
+    <section className="tb-detail" ref={top}>
       {onBack && (
         <button className="tb-back" onClick={onBack}>
           ← Về danh sách
@@ -21,40 +51,103 @@ export function TacticDetail({ tactic, onBack }: TacticDetailProps) {
       <h2 style={{ margin: 0 }}>
         {tactic.nameVi} <span className="tb-card-cn">{tactic.nameCn}</span>
       </h2>
-      <div className="tb-card-meta">
-        {tactic.type} · {tactic.quality} · {tactic.traits.join(', ')}
-        {tactic.isSelfOnly ? ' · chiến pháp tự mang' : ''}
-      </div>
-      <div className="tb-badges">
+      <div className="tb-tactic-tags">
+        <TacticGroups traits={tactic.traits} />
+        {tactic.isSelfOnly && <span className="tb-card-meta">chiến pháp tự mang</span>}
         <ReviewBadge show={tactic.needsReview} />
       </div>
 
       <div className="tb-stats">
-        <div className="tb-stat">
-          Tỉ lệ phát động
-          <b>{Math.round(tactic.triggerRate * 100)}%</b>
-        </div>
-        <div className="tb-stat">
-          Sát thương theo
-          <b>{tactic.damageStat ?? '—'}</b>
-        </div>
+        {stats.map(([label, value]) => (
+          <div key={label} className="tb-stat">
+            {label}
+            <b>{value}</b>
+          </div>
+        ))}
       </div>
 
       <div className="tb-section">
-        <h3>Binh chủng phù hợp</h3>
-        <p className="tb-card-meta">{tactic.troopTypes.join(', ') || '—'}</p>
-      </div>
-
-      <div className="tb-section">
-        <h3>Hiệu ứng sơ cấp</h3>
-        <p className="tb-card-meta">{tactic.effectMin}</p>
+        <h3>{sameEffect ? 'Hiệu ứng' : 'Hiệu ứng sơ cấp'}</h3>
+        <p className="tb-tactic-effect">
+          {tactic.effectMin ||
+            (wikiUrl ? (
+              <a href={wikiUrl} target="_blank" rel="noreferrer">
+                Đọc mô tả trên MDTH Wiki ↗
+              </a>
+            ) : (
+              'Chưa có mô tả.'
+            ))}
+        </p>
       </div>
 
       {!sameEffect && (
         <div className="tb-section">
           <h3>Hiệu ứng mãn cấp</h3>
-          <p className="tb-card-meta">{tactic.effectMax}</p>
+          <p className="tb-tactic-effect">{tactic.effectMax}</p>
         </div>
+      )}
+
+      {tactic.troopTypes.length > 0 && (
+        <div className="tb-section">
+          <h3>Binh chủng phù hợp</h3>
+          <p className="tb-card-meta">{tactic.troopTypes.join(', ')}</p>
+        </div>
+      )}
+
+      {carriers.length > 0 && (
+        <div className="tb-section">
+          <h3>Tướng hay mang</h3>
+          <div className="tb-carriers">
+            {carriers.map(({ generalId, count }) => {
+              const g = byId.get(generalId)
+              if (!g) return null
+              return (
+                <a
+                  key={generalId}
+                  className="tb-carrier"
+                  data-testid="tactic-carrier"
+                  href={toHash({ tab: 'generals', generalId })}
+                >
+                  <GeneralAvatar general={g} size={32} />
+                  <span>{g.nameVi}</span>
+                  <b>×{count}</b>
+                </a>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      <div className="tb-section">
+        <h3>Đội đang dùng ({teams.length})</h3>
+        {teams.length === 0 ? (
+          <p className="tb-card-meta">Chưa đội meta nào dùng.</p>
+        ) : (
+          <ul className="tb-tactic-teams">
+            {teams.map((team) => (
+              <li key={team.id}>
+                <a href={toHash({ tab: 'metateams', teamId: team.id })}>
+                  <span>
+                    <strong>{team.nameVi}</strong>
+                    <span className="tb-card-meta">{team.members.map((m) => m.generalNameVi).join(' · ')}</span>
+                  </span>
+                  <span className="tb-badges">
+                    <span className="tb-badge">S{team.season}</span>
+                    <span className="tb-badge">{team.tier}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {tactic.effectMin && wikiUrl && (
+        <p>
+          <a href={wikiUrl} target="_blank" rel="noreferrer">
+            Xem thêm trên MDTH Wiki ↗
+          </a>
+        </p>
       )}
     </section>
   )

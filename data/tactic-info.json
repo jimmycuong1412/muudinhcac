@@ -1,0 +1,682 @@
+{
+  "ne-tranh-nhue-khi": {
+    "name": "Né Tránh Nhuệ Khí",
+    "type": "Chỉ Huy",
+    "traits": [
+      "Phòng Ngự"
+    ],
+    "wiki": "evasive-maneuver",
+    "triggerRate": 1,
+    "quality": "Tím",
+    "effect": "Trong 4 hiệp đầu, bản thân và 1 đồng đội ngẫu nhiên giảm 13%→26% ST phải chịu."
+  },
+  "chan-duong-luong-dich": {
+    "name": "Chặn Đường Lương Địch",
+    "type": "Chỉ Huy",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "supply-line-cut",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Đầu hiệp, gây Cạn Lương cho 1 địch trong 2 hiệp. Cuối hiệp, gây 55%→110% ST Mưu Lược lên địch đang Cạn Lương."
+  },
+  "vung-nhu-ban-thach": {
+    "name": "Vững Như Bàn Thạch",
+    "type": "Chủ Động",
+    "traits": [
+      "Phòng Ngự"
+    ],
+    "wiki": "unyielding-defense",
+    "triggerRate": 0.55,
+    "quality": "Cam",
+    "effect": "Khiêu Khích toàn quân địch và giảm 15%→30% ST bản thân phải chịu trong 2 hiệp."
+  },
+  "cuong-phong-noi-len": {
+    "name": "Cuồng Phong Nổi Lên",
+    "type": "Chủ Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "raging-gale",
+    "effect": "Đầu hiệp 2 và hiệp 4, cả địch và ta vào trạng thái Bão Tố trong 2 hiệp. Đầu hiệp lẻ có 60% gây 50%→100% ST Mưu Lược lên toàn quân địch. Đầu hiệp chẵn có 60% gây 140%→280% ST Mưu Lược lên 1 địch ngẫu nhiên.\nMô tả hiệu ứng chưa đầy đủ."
+  },
+  "lieu-su-nhu-than": {
+    "name": "Liệu Sự Như Thần",
+    "type": "Chủ Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "foresight",
+    "triggerRate": 0.45,
+    "quality": "Cam",
+    "effect": "Gây 90%→180% ST Mưu Lược lên 2 địch ngẫu nhiên, có 50% kèm Hết Kế trong 1 hiệp."
+  },
+  "lua-ruc-dot-doanh": {
+    "name": "Lửa Rực Đốt Doanh",
+    "type": "Chủ Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "burning-camps",
+    "triggerRate": 0.45,
+    "quality": "Cam",
+    "effect": "Gây 40%→80% ST Mưu Lược cho toàn quân địch và thêm Hỏa Công trong 2 hiệp. Sau đó Đốt Doanh 3 lần, mỗi lần gây 40%→80% ST Mưu Lược lên 1 địch ngẫu nhiên. ST Đốt Doanh tăng 30% nếu mục tiêu có Bão Tố."
+  },
+  "hoa-vu": {
+    "name": "Hỏa Vũ",
+    "type": "Chủ Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "flaming-arrows",
+    "effect": "Gây 75%→150% ST Binh Đao lên toàn bộ địch và gây Hỏa Công trong 2 hiệp."
+  },
+  "hien-tai-pho-ta": {
+    "name": "Hiền Tài Phò Tá",
+    "type": "Bị Động",
+    "traits": [
+      "Phụ Trợ"
+    ],
+    "wiki": "kingmaker-talent",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Bản thân tăng 12%→24% xác suất Kỳ Mưu (phụ thuộc Trí Lực). Sau khi gây ST Mưu Lược, có 50% tăng 5→10 điểm Trí Lực của bản thân trong 2 hiệp, cộng dồn 4 lần."
+  },
+  "noi-cuoi-diet-dich": {
+    "name": "Nói Cười Diệt Địch",
+    "type": "Chủ Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "deadly-rhetoric",
+    "effect": "Khi quân địch bị thêm trạng thái bất lợi, có 60% gây 55%→110% ST Mưu Lược lên 1 mục tiêu ngẫu nhiên bên địch. Mỗi hiệp kích hoạt tối đa 2 lần."
+  },
+  "duc-giap-ha-khien": {
+    "name": "Đúc Giáp Hạ Khiên",
+    "type": "Chỉ Huy",
+    "traits": [
+      "Phòng Ngự"
+    ],
+    "wiki": "disarm",
+    "triggerRate": 1,
+    "quality": "Tím",
+    "effect": "Trong 3 hiệp đầu, toàn quân ta có 32.5%→65% xác suất nhận 1 tầng Chống Cự."
+  },
+  "vach-duong-chi-loi": {
+    "name": "Vạch Đường Chỉ Lối",
+    "type": "Chủ Động",
+    "traits": [
+      "Văn Võ"
+    ],
+    "wiki": "strategic-vision",
+    "triggerRate": 0.5,
+    "quality": "Cam",
+    "effect": "Đơn vị ta có Võ Lực cao nhất gây 40%→80% ST Binh Đao lên toàn bộ địch. Đơn vị ta có Trí Lực cao nhất gây 40%→80% ST Mưu Lược lên toàn bộ địch."
+  },
+  "khong-the-ngan-chan": {
+    "name": "Không Thể Ngăn Chặn",
+    "type": "Bị Động",
+    "traits": [
+      "Phụ Trợ"
+    ],
+    "wiki": "unstoppable-force",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Tăng 8%→16% Phá Giáp và 17.5%→35% ST gây ra cho bản thân."
+  },
+  "gio-lanh-tru-benh": {
+    "name": "Gió Lành Trừ Bệnh",
+    "type": "Chủ Động",
+    "traits": [
+      "Trị Liệu"
+    ],
+    "wiki": "cleansing-wind",
+    "triggerRate": 0.6,
+    "quality": "Cam",
+    "effect": "Xua tan 1 trạng thái Debuff cho 2 đơn vị ta ngẫu nhiên và hồi Binh Lực cho họ. TL Trị Liệu 90%→180%, chịu ảnh hưởng của Trí Lực."
+  },
+  "bach-chien-bat-bai": {
+    "name": "Bách Chiến Bất Bại",
+    "type": "Chỉ Huy",
+    "traits": [
+      "Phụ Trợ"
+    ],
+    "wiki": "unwavering-in-battle",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Khi đơn vị ta có Thống Lĩnh, Trí Lực hoặc Võ Lực cao nhất chịu ST, có 60% tăng 3.5→3.89 điểm thuộc tính tương ứng. Cộng dồn tối đa 8 lần đến hết trận, có thể kích hoạt trên cùng một mục tiêu."
+  },
+  "het-long-tuong-tro": {
+    "name": "Hết Lòng Tương Trợ",
+    "type": "Bị Động",
+    "traits": [
+      "Trị Liệu"
+    ],
+    "wiki": "selfless-aid",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Trước khi bản thân chịu ST, có 50% hồi Binh Lực cho 2 đồng đội. TL Trị Liệu 25%→50%, chịu ảnh hưởng của Trí Lực và Thống Lĩnh."
+  },
+  "bat-chien": {
+    "name": "Bát Chiến",
+    "type": "Chủ Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "war-on-all-fronts",
+    "triggerRate": 0.55,
+    "quality": "Cam",
+    "effect": "Gây 65%→130% ST Binh Đao lên toàn quân địch và gây Sợ Hãi trong 2 hiệp."
+  },
+  "the-che-tre": {
+    "name": "Thế Chẻ Tre",
+    "type": "Chủ Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "overwhelming-force",
+    "triggerRate": 0.5,
+    "quality": "Cam",
+    "effect": "Tăng 20% Hội Tâm của bản thân trong 2 hiệp, sau đó gây 70%→77.78% ST Binh Đao cho toàn quân địch."
+  },
+  "nuoc-dim-bay-quan": {
+    "name": "Nước Dìm Bảy Quân",
+    "type": "Chủ Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "flood-raid",
+    "triggerRate": 0.4,
+    "quality": "Cam",
+    "effect": "Chuẩn bị 1 hiệp. Gây Lũ Lụt cho toàn bộ địch trong 2 hiệp và gây 130%→144.44% ST Binh Đao. Hết Kế và Tước Vũ Khí được xét độc lập, mỗi trạng thái có 32.5%→36.11% xác suất và duy trì 1 hiệp."
+  },
+  "mot-ke-quyet-thang": {
+    "name": "Một Kế Quyết Thắng",
+    "type": "Chủ Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "decisive-gambit",
+    "triggerRate": 0.35,
+    "quality": "Tím",
+    "effect": "Chuẩn bị 1 hiệp, gây 110%→220% ST Mưu Lược lên 2 địch ngẫu nhiên và gây Suy Yếu trong 2 hiệp. Nếu mục tiêu đã Suy Yếu, gây thêm 25%→50% ST Mưu Lược."
+  },
+  "boc-lot-tan-nhan": {
+    "name": "Bóc Lột Tàn Nhẫn",
+    "type": "Bị Động",
+    "traits": [
+      "Phòng Ngự"
+    ],
+    "wiki": "oppressive-levy",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Sau khi thêm hiệu quả bất lợi, hồi Binh Lực bản thân (TL Trị Liệu 20%→40%, chịu ảnh hưởng của Trí Lực và Thống Lĩnh) và giảm 5%→10% ST phải chịu trong 2 hiệp. Giảm ST cộng dồn tối đa 4 lần. Mỗi hiệp kích hoạt tối đa 10 lần."
+  },
+  "than-linh-giup-suc": {
+    "name": "Thần Linh Giúp Sức",
+    "type": "Bị Động",
+    "traits": [
+      "Phụ Trợ"
+    ],
+    "wiki": "divine-favor",
+    "triggerRate": 1,
+    "quality": "Tím",
+    "effect": "Tăng 4%→8% tỷ lệ kích hoạt Chiến Pháp Chủ Động và tăng 7.5%→15% ST Chiến Pháp Chủ Động."
+  },
+  "thanh-nang-cap-cuu": {
+    "name": "Thanh Nang Cấp Cứu",
+    "type": "Chủ Động",
+    "traits": [
+      "Trị Liệu"
+    ],
+    "wiki": "swift-remedy",
+    "triggerRate": 0.55,
+    "quality": "",
+    "effect": "Xóa 3 trạng thái bất lợi của đơn vị ta có Binh Lực thấp nhất và hồi Binh Lực cho đơn vị đó. TL Trị Liệu 130%→260%, chịu ảnh hưởng của Trí Lực."
+  },
+  "mac-giap-cam-binh": {
+    "name": "Mặc Giáp Cầm Binh",
+    "type": "Chỉ Huy",
+    "traits": [
+      "Phụ Trợ"
+    ],
+    "wiki": "armed-advance",
+    "triggerRate": 1,
+    "quality": "",
+    "effect": "Khi bắt đầu đấu, 1 đơn vị ta ngẫu nhiên (ưu tiên Hàng Trước) nhận Khoác Giáp, hồi Binh Lực trước khi hành động (TL Trị Liệu 40%→80%, chịu ảnh hưởng của Trí Lực và Thống Lĩnh của mục tiêu) và giảm 10%→20% ST Binh Đao phải chịu.\nMô tả hiệu ứng chưa đầy đủ."
+  },
+  "chi-lon-vuot-kho": {
+    "name": "Chí Lớn Vượt Khó",
+    "type": "Chủ Động",
+    "traits": [
+      "Phụ Trợ"
+    ],
+    "wiki": "dauntless-will",
+    "triggerRate": 0.7,
+    "quality": "Cam",
+    "effect": "Tăng 22.5%→45% Liên Kích và 20% Chiêu Hàng cho 2 đồng đội trong 2 hiệp."
+  },
+  "khinh-trang-chi-vien": {
+    "name": "Khinh Trang Chi Viện",
+    "type": "Đột Kích",
+    "traits": [
+      "Phòng Ngự"
+    ],
+    "wiki": "swift-reinforce",
+    "triggerRate": 0.5,
+    "quality": "Cam",
+    "effect": "Sau Đánh Thường, thêm 1 tầng Chống Cự cho 2 đơn vị ta ngẫu nhiên, đồng thời giảm 10%→20% ST phải chịu trong 2 hiệp."
+  },
+  "binh-quy-than-toc": {
+    "name": "Binh Quý Thần Tốc",
+    "type": "Đột Kích",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "celerity-in-arms",
+    "triggerRate": 0.4,
+    "quality": "Cam",
+    "effect": "Sau Đánh Thường, tăng 15→30 điểm Chủ Động của bản thân trong 2 hiệp và gây 90%→180% ST Binh Đao lên 2 địch ngẫu nhiên. ST chịu thêm ảnh hưởng từ Chủ Động."
+  },
+  "danh-bat-ngo": {
+    "name": "Đánh Bất Ngờ",
+    "type": "Chủ Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "sudden-strike",
+    "triggerRate": 0.55,
+    "quality": "Cam",
+    "effect": "Gây 175%→350% ST Mưu Lược lên 1 địch ngẫu nhiên. Nếu mục tiêu mang trạng thái bất lợi, ST lần này tăng 25%."
+  },
+  "van-vo-song-toan": {
+    "name": "Văn Võ Song Toàn",
+    "type": "Chủ Động",
+    "traits": [
+      "Văn Võ"
+    ],
+    "wiki": "mind-and-might",
+    "effect": "Gây 110%→220% ST Mưu Lược lên địch có Võ Lực cao nhất và 110%→220% ST Binh Đao lên địch có Trí Lực cao nhất."
+  },
+  "xa-than-vi-nghia": {
+    "name": "Xả Thân Vì Nghĩa",
+    "type": "Chỉ Huy",
+    "traits": [
+      "Phụ Trợ"
+    ],
+    "wiki": "righteous-sacrifice",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Trong 2 hiệp đầu, toàn quân ta tăng 15%→30% tỷ lệ Liên Kích. Đơn vị ta có Võ Lực cao nhất nhận Tỉnh Táo, bản thân nhận Tước Vũ Khí, duy trì 2 hiệp."
+  },
+  "thiet-ky-can-quet": {
+    "name": "Thiết Kỵ Càn Quét",
+    "type": "Đột Kích",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "iron-cavalry-charge",
+    "triggerRate": 0.4,
+    "quality": "Cam",
+    "effect": "Sau Đánh Thường, bản thân tăng 10%→20% xác suất Hội Tâm trong 2 hiệp, sau đó gây 200%→400% ST Binh Đao lên mục tiêu hiện tại. Dù có phát động hay không, hệ số ST này giảm 25% mỗi hiệp."
+  },
+  "lay-tinh-che-dong": {
+    "name": "Lấy Tĩnh Chế Động",
+    "type": "Bị Động",
+    "traits": [
+      "Phòng Ngự"
+    ],
+    "wiki": "calm-control",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Hiệp lẻ, bản thân không thể Đánh Thường. Bản thân và 1 đồng đội ngẫu nhiên giảm 10%→20% ST Binh Đao, ST Đánh Thường và ST Chiến Pháp Truy Kích phải chịu (phụ thuộc Thống Lĩnh). Hiệp chẵn, bản thân không thể phát động Chiến Pháp Chủ Động.\nMô tả hiệu ứng chưa đầy đủ."
+  },
+  "uy-danh-hien-hach": {
+    "name": "Uy Danh Hiển Hách",
+    "type": "Chủ Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "great-renown",
+    "triggerRate": 0.5,
+    "quality": "Cam",
+    "effect": "Tăng 30% Chiêu Hàng của bản thân trong 2 hiệp, sau đó gây 110%→220% ST Binh Đao lên 2 địch ngẫu nhiên."
+  },
+  "ky-mon-don-giap": {
+    "name": "Kỳ Môn Độn Giáp",
+    "type": "Chủ Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "qimen-arts",
+    "triggerRate": 0.4,
+    "quality": "Cam",
+    "effect": "Chuẩn bị 1 hiệp, gây 125%→250% ST Mưu Lược lên toàn quân địch và có 12.5%→25% xác suất gây Kinh Sợ trong 1 hiệp. Mỗi loại Trạng Thái Dị Thường trên mục tiêu tăng 25% hệ số ST và 8% xác suất Kinh Sợ, tối đa 5 lần."
+  },
+  "ban-kich-vien-mon": {
+    "name": "Bắn Kích Viên Môn",
+    "type": "Chủ Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "halberd-shot",
+    "effect": "Sau Đánh Thường, gây 110%→220% ST Binh Đao lên mục tiêu. Nếu bản thân ở Hàng Sau, có 75% tăng 5%→10% tỷ lệ kích hoạt Chiến Pháp Chủ Động cho bản thân trong 2 hiệp, cộng dồn tối đa 3 lần."
+  },
+  "quet-sach-quan-thu": {
+    "name": "Quét Sạch Quân Thù",
+    "type": "Đột Kích",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "sweeping-advance",
+    "triggerRate": 0.45,
+    "quality": "Cam",
+    "effect": "Sau Đánh Thường, gây 60%→120% ST Binh Đao lên toàn quân địch. Sau khi thi triển thành công, ST Chiến Pháp Truy Kích tăng 8%, cộng dồn 5 lần và duy trì đến hết trận."
+  },
+  "tram-tuong-doat-co": {
+    "name": "Trảm Tướng Đoạt Cờ",
+    "type": "Chủ Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "sever-and-seize",
+    "triggerRate": 0.55,
+    "quality": "Cam",
+    "effect": "Gây 110%→220% ST Binh Đao lên địch có Thống Lĩnh thấp nhất và gây Cạn Lương trong 2 hiệp. Nếu mục tiêu đang Cạn Lương, gây thêm 40%→80% ST Binh Đao."
+  },
+  "don-suc-cho": {
+    "name": "Dồn Sức Chờ",
+    "type": "Chỉ Huy",
+    "traits": [
+      "Phụ Trợ"
+    ],
+    "wiki": "poised-strike",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Đầu mỗi hiệp, tăng 3.5%→7% ST gây ra cho 2 đồng đội, có thể cộng dồn và duy trì đến hết trận."
+  },
+  "dung-quan-tam-quan": {
+    "name": "Dũng Quán Tam Quân",
+    "type": "Bị Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "peerless-valor",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Bản thân tăng 15%→30% Chiêu Hàng. Sau Đánh Thường, ST Binh Đao bản thân gây ra tăng 3%→6%, cộng dồn tối đa 6 lần. Tích lũy đủ 3 lần Đánh Thường thì gây 100%→200% ST Binh Đao lên 1 địch ngẫu nhiên."
+  },
+  "lap-ke": {
+    "name": "Lập Kế",
+    "type": "Chủ Động",
+    "traits": [
+      "Phụ Trợ"
+    ],
+    "wiki": "strategic-command",
+    "triggerRate": 0.45,
+    "quality": "Cam",
+    "effect": "Giảm 12.5→25 điểm Võ Lực, Trí Lực, Thống Lĩnh và Chủ Động của 2 địch ngẫu nhiên trong 2 hiệp. Hiệu quả phụ thuộc Trí Lực và cộng dồn được 2 lần."
+  },
+  "thu-quan-nghi-ngoi": {
+    "name": "Thu Quân Nghỉ Ngơi",
+    "type": "Bị Động",
+    "traits": [
+      "Trị Liệu"
+    ],
+    "wiki": "peace-accord",
+    "triggerRate": 1,
+    "quality": "Tím",
+    "effect": "Cuối mỗi hiệp, hồi Binh Lực cho toàn bộ Hàng Trước phe ta. TL Trị Liệu 45%→90%, chịu ảnh hưởng Trí Lực."
+  },
+  "set-danh-tren-dau": {
+    "name": "Sét Đánh Trên Đầu",
+    "type": "Chủ Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "thunder-strike",
+    "effect": "Chuẩn bị 1 hiệp, gây 80%→160% ST Mưu Lược lên 1 địch ngẫu nhiên, thi triển 5 lần. Lần đánh trúng mục tiêu có Lũ Lụt được tăng 40% ST."
+  },
+  "cang-thang-cang-manh": {
+    "name": "Càng Thắng Càng Mạnh",
+    "type": "Bị Động",
+    "traits": [
+      "Văn Võ"
+    ],
+    "wiki": "strength-through-victory",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Sau khi gây ST Binh Đao, bản thân tăng 8→16 điểm Võ Lực, cộng dồn tối đa 8 tầng. Sau khi gây ST Mưu Lược, bản thân tăng 8→16 điểm Trí Lực, cộng dồn tối đa 8 tầng."
+  },
+  "vuot-kho-diet-dich": {
+    "name": "Vượt Khó Diệt Địch",
+    "type": "Bị Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "crushing-advance",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Bản thân tăng 20% Hội Tâm. Sau khi kết thúc hành động mỗi hiệp, gây 55%→110% ST Binh Đao lên 2 mục tiêu địch ngẫu nhiên."
+  },
+  "vung-nhu-thanh-dong": {
+    "name": "Vững Như Thành Đồng",
+    "type": "Chỉ Huy",
+    "traits": [
+      "Phòng Ngự"
+    ],
+    "wiki": "impregnable",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Bản thân tăng 10%→20% Thống Lĩnh. Từ hiệp 2, đầu mỗi hiệp có 30%→60% xác suất (phụ thuộc Thống Lĩnh) Khiêu Khích ngẫu nhiên 2–3 địch trong 2 hiệp."
+  },
+  "thua-co-len-vao": {
+    "name": "Thừa Cơ Lẻn Vào",
+    "type": "Chủ Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "seize-the-opening",
+    "effect": "Sau Đánh Thường, gây Hỗn Loạn lên 1 địch ngẫu nhiên trong 1 hiệp và gây 90%→180% ST Mưu Lược. Nếu mục tiêu đang Hỗn Loạn, gây 50%→100% ST Mưu Lược lên 1 đồng đội ngẫu nhiên của mục tiêu."
+  },
+  "giau-minh-cho-thoi": {
+    "name": "Giấu Mình Chờ Thời",
+    "type": "Bị Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "concealed-strength",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Tăng 3%→6% tỷ lệ kích hoạt Chiến Pháp Chủ Động vốn có (phụ thuộc Trí Lực). Đầu mỗi hiệp tăng 4%→8% ST Mưu Lược của bản thân, có thể cộng dồn đến hết trận."
+  },
+  "biet-nguoi-kheo-dung": {
+    "name": "Biết Người Khéo Dùng",
+    "type": "Chủ Động",
+    "traits": [
+      "Phòng Ngự"
+    ],
+    "wiki": "keen-judgment",
+    "triggerRate": 0.75,
+    "quality": "Cam",
+    "effect": "Đơn vị có Trí Lực cao nhất quân ta giảm 12.5%→25% ST phải chịu (phụ thuộc Trí Lực) trong 2 hiệp, đồng thời nhận 1 tầng Chống Cự."
+  },
+  "bien-hoa-khon-luong": {
+    "name": "Biến Hóa Khôn Lường",
+    "type": "Chỉ Huy",
+    "traits": [
+      "Trị Liệu"
+    ],
+    "wiki": "dual-tactics",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Từ hiệp 2, đầu hiệp có 65% hồi Binh Lực cho 2 đồng minh ngẫu nhiên (TL Trị Liệu 75%→150%, chịu ảnh hưởng của Trí Lực). Cuối hiệp có 65% gây 75%→150% ST Mưu Lược lên 2 địch ngẫu nhiên."
+  },
+  "gio-cuon-may-tan": {
+    "name": "Gió Cuốn Mây Tàn",
+    "type": "Chủ Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "sweeping-gale",
+    "effect": "Gây 95%→190% ST Binh Đao lên 2 địch ngẫu nhiên. Nếu mục tiêu đang có Bão Tố, ST bản thân gây ra tăng 7.5%→15% trong 2 hiệp, cộng dồn tối đa 2 lần. Khi bản thân có Bão Tố, tăng Né Tránh.\nMô tả hiệu ứng chưa đầy đủ."
+  },
+  "dang-ve-dung-manh": {
+    "name": "Dáng Vẻ Dũng Mãnh",
+    "type": "Chủ Động",
+    "traits": [
+      "Phụ Trợ"
+    ],
+    "wiki": "valiant-stance",
+    "effect": "Bản thân tăng 30%→60% Liên Kích và tăng 5%→10% ST gây ra."
+  },
+  "pha-tran-giai-vay": {
+    "name": "Phá Trận Giải Vây",
+    "type": "Chủ Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "piercing-charge",
+    "triggerRate": 0.55,
+    "quality": "Cam",
+    "effect": "Chuẩn bị 1 hiệp, khiến 1 địch ngẫu nhiên tăng 15%→16.67% ST phải chịu trong 2 hiệp, sau đó gây 220%→244.44% ST Binh Đao lên mục tiêu. Nếu phát động ở hiệp đầu thì không cần chuẩn bị."
+  },
+  "dung-cam-vo-song": {
+    "name": "Dũng Cảm Vô Song",
+    "type": "Bị Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "unstoppable-charge",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Sau Đánh Thường, có 60% gây cho 2 đồng đội của mục tiêu ST Lan Truyền bằng 50%→100% Đánh Thường. Nếu Võ Lực bản thân cao hơn mục tiêu, gây thêm 15%→30% ST Binh Đao."
+  },
+  "dung-muu-ly-gian": {
+    "name": "Dùng Mưu Ly Gián",
+    "type": "Chủ Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "master-spy",
+    "triggerRate": 0.45,
+    "quality": "Cam",
+    "effect": "Gây Hỗn Loạn cho 1 địch ngẫu nhiên trong 1 hiệp và gây 150%→300% ST Mưu Lược. Nếu mục tiêu đang Hỗn Loạn, gây thêm 75%→150% ST Mưu Lược."
+  },
+  "lua-chay-ngut-troi": {
+    "name": "Lửa Cháy Ngút Trời",
+    "type": "Chủ Động",
+    "traits": [
+      "Văn Võ"
+    ],
+    "wiki": "blazing-flames",
+    "triggerRate": 0.5,
+    "quality": "Cam",
+    "effect": "Gây Hỏa Công lên toàn quân địch trong 2 hiệp, đồng thời gây 45%→90% ST Mưu Lược và ST Binh Đao."
+  },
+  "muon-gio-be-mang": {
+    "name": "Mượn Gió Bẻ Măng",
+    "type": "Chủ Động",
+    "traits": [
+      "Văn Võ"
+    ],
+    "wiki": "predatory-strike",
+    "effect": "Chuẩn bị 1 hiệp, gây 110%→220% ST Mưu Lược và ST Binh Đao lên 2 địch ngẫu nhiên. Nếu mục tiêu đang có Hỏa Công, gây Hỗn Loạn trong 2 hiệp."
+  },
+  "hieu-ro-thuc-hu": {
+    "name": "Hiểu Rõ Thực Hư",
+    "type": "Chủ Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "proven-strength",
+    "triggerRate": 0.45,
+    "quality": "Cam",
+    "effect": "Cướp từ 2 địch ngẫu nhiên 10→20 điểm Trí Lực và Thống Lĩnh (phụ thuộc Trí Lực) trong 2 hiệp, đồng thời gây 70%→140% ST Mưu Lược."
+  },
+  "ren-giap-luyen-quan": {
+    "name": "Rèn Giáp Luyện Quân",
+    "type": "Bị Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "military-preparation",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Tăng 25%→27.78% Phản Kích cho bản thân (phụ thuộc Võ Lực). Sau Đánh Thường thành công, giảm 2.5%→2.78% ST Binh Đao phải chịu trong 2 hiệp, cộng dồn tối đa 6 lần.\nTăng 25%→50% Phản Kích cho bản thân (phụ thuộc Võ Lực). Sau Đánh Thường thành công, giảm 2.5%→5% ST Binh Đao phải chịu trong 2 hiệp, cộng dồn tối đa 6 lần."
+  },
+  "dong-long-vuot-kho": {
+    "name": "Đồng Lòng Vượt Khó",
+    "type": "Chỉ Huy",
+    "traits": [
+      "Trị Liệu"
+    ],
+    "wiki": "united-front",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Mỗi hiệp khi hành động, hồi Binh Lực cho bản thân và 1 đồng đội ngẫu nhiên. TL Trị Liệu 45%→90%, chịu ảnh hưởng của Trí Lực và Thống Lĩnh."
+  },
+  "kim-thanh": {
+    "name": "Kim Thành",
+    "type": "Chỉ Huy",
+    "traits": [
+      "Phòng Ngự"
+    ],
+    "wiki": "fortress-of-steel",
+    "triggerRate": 1,
+    "quality": "Cam",
+    "effect": "Đầu hiệp, toàn quân ta có 40%→80% xác suất nhận 1 tầng Chống Cự. Xác suất giảm 8% sau mỗi hiệp."
+  },
+  "nhu-tam-gio-xuan": {
+    "name": "Như Tắm Gió Xuân",
+    "type": "Bị Động",
+    "traits": [
+      "Trị Liệu"
+    ],
+    "wiki": "revitalizing-breeze",
+    "triggerRate": 1,
+    "quality": "Tím",
+    "effect": "Mỗi hiệp khi hành động, hồi Binh Lực cho bản thân. TL Trị Liệu 70%→140%, chịu ảnh hưởng của Trí Lực và Thống Lĩnh."
+  },
+  "quan-sat-tinh-tuong": {
+    "name": "Quan Sát Tinh Tường",
+    "type": "Chủ Động",
+    "traits": [
+      "Trị Liệu"
+    ],
+    "wiki": "piercing-insight",
+    "effect": "Hồi Binh Lực cho 1 tướng ta ngẫu nhiên (ưu tiên Hàng Trước), TL Trị Liệu 130%→260%, chịu ảnh hưởng của Trí Lực. Mục tiêu nhận Tỉnh Táo trong 2 hiệp."
+  },
+  "dot-kich-linh-hoat": {
+    "name": "Đột Kích Linh Hoạt",
+    "type": "Chủ Động",
+    "traits": [
+      "Binh Đao"
+    ],
+    "wiki": "adaptive-assault",
+    "triggerRate": 0.4,
+    "quality": "Cam",
+    "effect": "Gây 180%→360% ST Binh Đao lên 1 địch ngẫu nhiên. Chiến Pháp cần chuẩn bị tiếp theo của bản thân bỏ qua 1 hiệp chuẩn bị. Hiệu ứng có thể cộng dồn."
+  },
+  "pha-de-diet-dich": {
+    "name": "Phá Đê Diệt Địch",
+    "type": "Chủ Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "flood-assault",
+    "effect": "Gây 50%→100% ST Mưu Lược cho 2 địch ngẫu nhiên. Nếu mục tiêu đang Lũ Lụt, gây thêm 30%→60% ST Mưu Lược. Nếu chưa có, gây Lũ Lụt trong 2 hiệp."
+  },
+  "duoi-giac-cung-duong": {
+    "name": "Đuổi Giặc Cùng Đường",
+    "type": "Bị Động",
+    "traits": [
+      "Mưu Lược"
+    ],
+    "wiki": "calculated-pursuit",
+    "triggerRate": 1,
+    "quality": "Tím",
+    "effect": "Sau khi gây ST Mưu Lược, có 30%→60% gây 1 lần Đánh Thường lên 1 địch ngẫu nhiên. Mỗi hiệp kích hoạt tối đa 1 lần."
+  }
+}

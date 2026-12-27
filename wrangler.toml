@@ -15,3 +15,8 @@ database_id = "02288fda-f8ff-46bf-8a76-2149806eac3e"
 [[r2_buckets]]
 binding = "IMAGES"
 bucket_name = "team-builder-images"
+
+# Captcha khi tạo profile (Cloudflare Turnstile). Đây là khoá CÔNG KHAI; để trống = tắt captcha.
+# Khoá bí mật KHÔNG ghi ở đây: nạp bằng `wrangler pages secret put TURNSTILE_SECRET_KEY`.
+[vars]
+TURNSTILE_SITE_KEY = "0x4AAAAAAG959rcnX24j__pS"

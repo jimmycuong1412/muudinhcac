@@ -1,10 +1,11 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest'
-import { render, screen, cleanup, within, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, cleanup, within, fireEvent, waitFor, act } from '@testing-library/react'
 import type { General } from '../../engine/types'
 
 // MOCK toàn bộ client api — test KHÔNG chạm mạng.
 vi.mock('../api', () => ({
   createProfile: vi.fn(),
+  getSignupConfig: vi.fn(),
   login: vi.fn(),
   logout: vi.fn(),
   getMe: vi.fn(),
@@ -200,7 +201,7 @@ describe('Profile page', () => {
     vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: ['hoa-công'] })
     vi.mocked(api.putInventory).mockResolvedValue({ generals: ['quan-vu'], tactics: ['hoa-công'] })
 
-    render(<Profile store={store} generals={generals} tactics={tactics} />)
+    const { rerender } = render(<Profile store={store} view="tactics" generals={generals} tactics={tactics} />)
 
     // Chờ nạp xong: tactic THIẾU không tích.
     const tacticRow = await screen.findByTestId('inv-tactic-hoa-công')
@@ -208,7 +209,8 @@ describe('Profile page', () => {
       expect((within(tacticRow).getByRole('checkbox') as HTMLInputElement).checked).toBe(false)
     })
 
-    // Toggle 1 general → PUT phải GIỮ tactic THIẾU, không gửi [].
+    // Sang kho tướng, toggle 1 general → PUT phải GIỮ tactic THIẾU, không gửi [].
+    rerender(<Profile store={store} view="generals" generals={generals} tactics={tactics} />)
     fireEvent.click(within(screen.getByTestId('inv-general-quan-vu')).getByRole('checkbox'))
     await waitFor(() => {
       expect(api.putInventory).toHaveBeenCalled()
@@ -234,12 +236,11 @@ describe('Profile page', () => {
     expect(api.putInventory).not.toHaveBeenCalled()
   })
 
-  it('(I3) save lỗi → hiện "chưa lưu được"; logout lỗi vẫn clear phiên về màn đăng nhập', async () => {
+  it('(I3) save lỗi → hiện "chưa lưu được"', async () => {
     const store = createStore({ profile: { id: 'Tào Tháo', name: 'Tào Tháo', isAdmin: false } })
     vi.mocked(api.getToken).mockReturnValue('tok')
     vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
     vi.mocked(api.putInventory).mockRejectedValue(new ApiError('Lỗi mạng', 500))
-    vi.mocked(api.logout).mockRejectedValue(new ApiError('Lỗi mạng', 500))
 
     render(<Profile store={store} generals={generals} tactics={[]} />)
 
@@ -247,12 +248,6 @@ describe('Profile page', () => {
     fireEvent.click(within(quanVu).getByRole('checkbox'))
     // Báo chưa lưu được.
     expect(await screen.findByText(/chưa lưu được/i)).toBeInTheDocument()
-
-    // Logout lỗi mạng → vẫn về màn đăng nhập (clear local state).
-    fireEvent.click(screen.getByRole('button', { name: /đăng xuất/i }))
-    await waitFor(() => {
-      expect(store.get().profile).toBeNull()
-    })
   })
 
   it('(I3b) save 401 (hết phiên) → clear session, quay về màn đăng nhập', async () => {
@@ -311,62 +306,74 @@ describe('Profile page', () => {
     expect(missingGenerals).toEqual([])
   })
 
-  it('(B3) "Bỏ hết" theo phe Thục chỉ đánh THIẾU tướng Thục, không chạm Ngụy', async () => {
+  const noFaction = null as unknown as General['faction'] // dữ liệu thật có faction null
+  // Cùng phe Thục ở hai mùa + tướng chưa có phe; cố ý đưa mùa 3 lên trước để kiểm thứ tự.
+  const multiSeason: General[] = [
+    gen({ id: 'nhac-tien', nameVi: 'Nhạc Tiến', nameCn: '', season: 3, faction: noFaction }),
+    gen({ id: 'chan-lac', nameVi: 'Chân Lạc', nameCn: '', season: 1, faction: noFaction }),
+    gen({ id: 'luc-ton', nameVi: 'Lục Tốn', nameCn: '', season: 2, faction: noFaction }),
+    gen({ id: 'khuong-duy', nameVi: 'Khương Duy', nameCn: '', season: 2, faction: 'Thục' }),
+    ...multiFaction,
+  ]
+
+  async function showInventory(generals: General[], missing: string[] = []) {
     const store = createStore({ profile: { id: 'A', name: 'A', isAdmin: false } })
     vi.mocked(api.getToken).mockReturnValue('tok')
-    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: missing, tactics: [] })
     vi.mocked(api.putInventory).mockResolvedValue({ generals: [], tactics: [] })
+    render(<Profile store={store} generals={generals} tactics={[]} />)
+    const all = await screen.findByTestId('inv-generals-all')
+    await waitFor(() => expect((all as HTMLButtonElement).disabled).toBe(false))
+  }
 
-    render(<Profile store={store} generals={multiFaction} tactics={[]} />)
-
-    const btn = await screen.findByTestId('inv-faction-none-Thục')
-    await waitFor(() => expect((btn as HTMLButtonElement).disabled).toBe(false))
-    fireEvent.click(btn)
-
+  const lastMissing = async () => {
     await waitFor(() => expect(api.putInventory).toHaveBeenCalled())
-    const [missingGenerals] = vi.mocked(api.putInventory).mock.calls.at(-1)!
-    expect([...missingGenerals].sort()).toEqual(['quan-vu', 'trieu-van'])
-    expect(missingGenerals).not.toContain('tao-thao')
+    return [...vi.mocked(api.putInventory).mock.calls.at(-1)![0]].sort()
+  }
+
+  it('(B6) tướng tạm ẩn không hiện trong kho và không tính vào số đếm', async () => {
+    const hidden = gen({ id: 'tuan-du', nameVi: 'Tuân Du', nameCn: '', season: 1, faction: 'Ngụy' })
+    // Kho cũ có thể đang ghi "thiếu" tướng đã ẩn; số đếm không được lệch theo.
+    await showInventory([...multiFaction, hidden], ['tuan-du'])
+    expect(screen.queryByTestId('inv-general-tuan-du')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 3, name: /^Tướng/ })).toHaveTextContent('(3/3)')
   })
 
-  it('(B4) tướng hiện theo nhóm phe (Ngụy và Thục có mặt)', async () => {
-    const store = createStore({ profile: { id: 'A', name: 'A', isAdmin: false } })
-    vi.mocked(api.getToken).mockReturnValue('tok')
-    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
-
-    render(<Profile store={store} generals={multiFaction} tactics={[]} />)
-
-    expect(await screen.findByTestId('inv-faction-Thục')).toBeInTheDocument()
-    expect(screen.getByTestId('inv-faction-Ngụy')).toBeInTheDocument()
-    // Tào Tháo (Ngụy) phải nằm trong nhóm Ngụy.
-    expect(within(screen.getByTestId('inv-faction-Ngụy')).getByTestId('inv-general-tao-thao')).toBeInTheDocument()
+  it('(B3) "Bỏ hết" theo phe Thục của SS1 không chạm Ngụy, cũng không chạm Thục mùa khác', async () => {
+    await showInventory(multiSeason)
+    fireEvent.click(screen.getByTestId('inv-faction-none-1-Thục'))
+    expect(await lastMissing()).toEqual(['quan-vu', 'trieu-van'])
   })
 
-  it('(B5) tướng chưa có phe tách nhóm theo mùa, xếp sau các phe theo thứ tự mùa', async () => {
-    const store = createStore({ profile: { id: 'A', name: 'A', isAdmin: false } })
-    vi.mocked(api.getToken).mockReturnValue('tok')
-    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
-    // Dữ liệu thật có faction null; cố ý đưa mùa 3 lên trước để kiểm thứ tự.
-    const noFaction = null as unknown as General['faction']
-    const list: General[] = [
-      gen({ id: 'nhac-tien', nameVi: 'Nhạc Tiến', nameCn: '', season: 3, faction: noFaction }),
-      gen({ id: 'chan-lac', nameVi: 'Chân Lạc', nameCn: '', season: 1, faction: noFaction }),
-      gen({ id: 'luc-ton', nameVi: 'Lục Tốn', nameCn: '', season: 2, faction: noFaction }),
-      ...multiFaction,
-    ]
-
-    render(<Profile store={store} generals={list} tactics={[]} />)
-
-    expect(await screen.findByTestId('inv-faction-Tướng SS1')).toBeInTheDocument()
-    expect(within(screen.getByTestId('inv-faction-Tướng SS2')).getByTestId('inv-general-luc-ton')).toBeInTheDocument()
-    const order = screen.getAllByTestId(/^inv-faction-(?!all|none)/).map((e) => e.getAttribute('data-testid'))
+  it('(B4) chia theo mùa trước, trong mỗi mùa mới chia theo phe; tướng chưa có phe xếp cuối mùa', async () => {
+    await showInventory(multiSeason)
+    const order = screen
+      .getAllByTestId(/^inv-(season|faction)-(?!all|none)/)
+      .map((e) => e.getAttribute('data-testid'))
     expect(order).toEqual([
-      'inv-faction-Ngụy',
-      'inv-faction-Thục',
-      'inv-faction-Tướng SS1',
-      'inv-faction-Tướng SS2',
-      'inv-faction-Tướng SS3',
+      'inv-season-1',
+      'inv-faction-1-Ngụy',
+      'inv-faction-1-Thục',
+      'inv-faction-1-Chưa rõ phe',
+      'inv-season-2',
+      'inv-faction-2-Thục',
+      'inv-faction-2-Chưa rõ phe',
+      'inv-season-3',
+      'inv-faction-3-Chưa rõ phe',
     ])
+    const s2 = screen.getByTestId('inv-season-2')
+    expect(within(s2).getByRole('heading', { level: 4 })).toHaveTextContent('SS2 (2/2)')
+    expect(within(s2).getByTestId('inv-general-luc-ton')).toBeInTheDocument()
+    expect(within(s2).queryByTestId('inv-general-trieu-van')).not.toBeInTheDocument()
+  })
+
+  it('(B5) "Bỏ hết" / "Chọn hết" của một mùa chỉ đổi tướng mùa đó', async () => {
+    await showInventory(multiSeason, ['tao-thao'])
+    fireEvent.click(screen.getByTestId('inv-season-none-2'))
+    expect(await lastMissing()).toEqual(['khuong-duy', 'luc-ton', 'tao-thao'])
+    fireEvent.click(screen.getByTestId('inv-season-all-2'))
+    await waitFor(() => expect(api.putInventory).toHaveBeenCalledTimes(2))
+    expect(await lastMissing()).toEqual(['tao-thao'])
   })
 
   it('(A1) đăng nhập xong lấy cờ isAdmin từ /api/me vào profile', async () => {
@@ -386,5 +393,120 @@ describe('Profile page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Vào' }))
 
     await waitFor(() => expect(store.get().profile?.isAdmin).toBe(true))
+  })
+})
+
+describe('captcha khi tạo profile', () => {
+  let pass: (token: string) => void
+  let fail: (code: string) => void
+  const widget = { render: vi.fn(), reset: vi.fn(), remove: vi.fn() }
+
+  beforeEach(() => {
+    widget.render.mockImplementation((_el: unknown, opts: { callback: (t: string) => void; 'error-callback': (c: string) => void }) => {
+      pass = opts.callback
+      fail = opts['error-callback']
+      return 'w1'
+    })
+    widget.reset.mockReset()
+    window.turnstile = widget
+    vi.mocked(api.getSignupConfig).mockResolvedValue({ turnstileSiteKey: 'site-key' })
+  })
+  afterEach(() => { delete window.turnstile })
+
+  async function fillCreateForm() {
+    render(<Profile store={createStore()} generals={generals} tactics={[]} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Tạo profile' }))
+    fireEvent.change(screen.getByLabelText(/tên hiển thị/i), { target: { value: 'Tào Tháo' } })
+    fireEvent.change(screen.getByLabelText(/^mã pin$/i), { target: { value: '1234' } })
+    fireEvent.change(screen.getByLabelText(/nhắc lại/i), { target: { value: '1234' } })
+    await waitFor(() => expect(widget.render).toHaveBeenCalled())
+  }
+  const submit = () => fireEvent.click(screen.getByRole('button', { name: 'Tạo' }))
+
+  it('chưa qua captcha thì không gửi; qua rồi thì gửi kèm mã', async () => {
+    vi.mocked(api.createProfile).mockResolvedValue({ token: 't', name: 'Tào Tháo' })
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
+    await fillCreateForm()
+
+    submit()
+    expect(await screen.findByRole('alert')).toHaveTextContent(/captcha/i)
+    expect(api.createProfile).not.toHaveBeenCalled()
+
+    act(() => pass('tok-1'))
+    submit()
+    await waitFor(() =>
+      expect(api.createProfile).toHaveBeenCalledWith({ name: 'Tào Tháo', pin: '1234', captchaToken: 'tok-1' }),
+    )
+  })
+
+  it('tạo không thành thì làm mới captcha, phải xác nhận lại', async () => {
+    vi.mocked(api.createProfile).mockRejectedValue(new ApiError('Tên đã có người dùng', 409))
+    await fillCreateForm()
+    act(() => pass('tok-1'))
+    submit()
+    await waitFor(() => expect(widget.reset).toHaveBeenCalledWith('w1'))
+
+    submit()
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(/captcha/i))
+    expect(api.createProfile).toHaveBeenCalledTimes(1)
+  })
+
+  it('captcha báo lỗi thì chỉ cách xử lý kèm mã lỗi; qua được thì xoá thông báo', async () => {
+    await fillCreateForm()
+    act(() => fail('600010'))
+    const alert = screen.getByRole('alert')
+    expect(alert).toHaveTextContent('600010')
+    expect(alert).toHaveTextContent(/Chrome, Safari hoặc Edge/)
+
+    act(() => pass('tok-1'))
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('đăng nhập không cần captcha', () => {
+    render(<Profile store={createStore()} generals={generals} tactics={[]} />)
+    expect(screen.queryByTestId('captcha')).not.toBeInTheDocument()
+  })
+})
+
+describe('kho tướng và kho chiến pháp tách riêng', () => {
+  const tactics = [{ id: 'hoa-cong', nameVi: 'Hoả Công' }] as unknown as Parameters<typeof Profile>[0]['tactics']
+
+  async function show(view?: 'generals' | 'tactics' | 'pin' | 'manage') {
+    const store = createStore({ profile: { id: 'A', name: 'A', isAdmin: false } })
+    vi.mocked(api.getToken).mockReturnValue('tok')
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
+    render(<Profile store={store} view={view} generals={generals} tactics={tactics} />)
+    await act(async () => {})
+  }
+  const title = () => screen.getByRole('heading', { level: 2 }).textContent
+
+  it('mặc định là kho tướng, không kèm chiến pháp', async () => {
+    await show()
+    expect(title()).toBe('Kho tướng của A')
+    expect(screen.getByTestId('inv-general-quan-vu')).toBeInTheDocument()
+    expect(screen.queryByTestId('inv-tactic-hoa-cong')).not.toBeInTheDocument()
+  })
+
+  it('người không phải admin mở đường dẫn quản lý thì về kho tướng', async () => {
+    await show('manage')
+    expect(title()).toBe('Kho tướng của A')
+    expect(screen.getByTestId('inv-general-quan-vu')).toBeInTheDocument()
+  })
+
+  it('kho chiến pháp chỉ có chiến pháp', async () => {
+    await show('tactics')
+    expect(title()).toBe('Kho chiến pháp của A')
+    expect(screen.getByTestId('inv-tactic-hoa-cong')).toBeInTheDocument()
+    expect(screen.queryByTestId('inv-general-quan-vu')).not.toBeInTheDocument()
+  })
+
+  it('đổi mã PIN là màn riêng; hai kho không còn nút Đổi mã PIN, Đăng xuất', async () => {
+    await show('pin')
+    expect(title()).toBe('Đổi mã PIN')
+    expect(screen.getByLabelText('Mã PIN hiện tại')).toBeInTheDocument()
+    expect(screen.queryByTestId('inv-general-quan-vu')).not.toBeInTheDocument()
+    cleanup()
+    await show()
+    expect(screen.queryByRole('button', { name: /đổi mã pin|đăng xuất/i })).not.toBeInTheDocument()
   })
 })

@@ -44,6 +44,8 @@ export function GeneralAvatar({ general, size = 56, className }: GeneralAvatarPr
         alt={nameVi}
         width={size}
         height={size}
+        loading="lazy"
+        decoding="async"
         style={boxStyle}
         className={className}
       />

@@ -13,9 +13,9 @@
  *  - quy đổi polarity kho (round-trip) + loại id rác.
  */
 import { env } from 'cloudflare:test';
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { onRequestPost as createProfileHandler } from './profiles';
+import { onRequestGet as signupConfigGet, onRequestPost as createProfileHandler } from './profiles';
 import { onRequestPost as loginHandler } from './login';
 import { onRequestPost as logoutHandler } from './logout';
 import { onRequestGet as meGet, onRequestDelete as meDelete } from './me';
@@ -45,10 +45,10 @@ beforeAll(async () => {
 // các field còn lại của EventContext (waitUntil, next, ...) được stub để khớp kiểu.
 type Handler = PagesFunction<{ DB: D1Database }>;
 
-function call(handler: Handler, request: Request): Promise<Response> {
+function call(handler: Handler, request: Request, vars: Record<string, string> = {}): Promise<Response> {
   const ctx = {
     request,
-    env: env as unknown as { DB: D1Database },
+    env: { ...(env as unknown as { DB: D1Database }), ...vars },
     params: {},
     data: {},
     functionPath: new URL(request.url).pathname,
@@ -217,6 +217,12 @@ describe('xác thực phiên', () => {
 // 6. PUT /me/inventory với id rác → bị loại; polarity round-trip
 // ---------------------------------------------------------------------------
 describe('kho (inventory)', () => {
+  it('tài khoản mới được chọn sẵn tất cả tướng và chiến pháp', async () => {
+    const token = await createProfile('NewUser', '1234');
+    const get = await call(inventoryGet, jsonReq('http://x/api/me/inventory', 'GET', undefined, token));
+    expect(await get.json()).toEqual({ generals: [], tactics: [] }); // THIẾU rỗng = có hết
+  });
+
   it('id rác bị loại khi đọc lại', async () => {
     const token = await createProfile('InvUser', '1234');
     const realGen = [...GENERAL_IDS][0];
@@ -441,5 +447,55 @@ describe('cờ admin', () => {
     const res = await call(meGet, jsonReq('http://x/api/me', 'GET', undefined, token));
     const data = (await res.json()) as { isAdmin: boolean };
     expect(data.isAdmin).toBe(true);
+  });
+});
+
+describe('captcha khi tạo profile (Turnstile)', () => {
+  const keys = { TURNSTILE_SITE_KEY: 'site-key', TURNSTILE_SECRET_KEY: 'secret-key' };
+  const create = (body: Record<string, unknown>, vars: Record<string, string> = keys) =>
+    call(createProfileHandler, jsonReq('http://x/api/profiles', 'POST', { name: 'Capt', pin: '1234', ...body }), vars);
+  const profileCount = async () =>
+    (await db.prepare('SELECT COUNT(*) AS n FROM profiles').first<{ n: number }>())!.n;
+  const siteverify = (success: boolean) =>
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ success })));
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it('chỉ bật khi có đủ cả hai khoá; không bao giờ trả khoá bí mật ra ngoài', async () => {
+    const config = async (vars: Record<string, string>) =>
+      (await call(signupConfigGet, new Request('http://x/api/profiles'), vars)).json();
+    expect(await config(keys)).toEqual({ turnstileSiteKey: 'site-key' });
+    expect(await config({})).toEqual({ turnstileSiteKey: null });
+    expect(await config({ TURNSTILE_SITE_KEY: 'site-key' })).toEqual({ turnstileSiteKey: null });
+    expect(await config({ TURNSTILE_SECRET_KEY: 'secret-key' })).toEqual({ turnstileSiteKey: null });
+    // Thiếu khoá thì tạo profile như cũ, không đòi captcha.
+    expect((await create({}, { TURNSTILE_SECRET_KEY: 'secret-key' })).status).toBe(201);
+  });
+
+  it('thiếu mã captcha → 400, không hỏi Cloudflare, không tạo profile', async () => {
+    const spy = siteverify(true);
+    expect((await create({})).status).toBe(400);
+    expect(spy).not.toHaveBeenCalled();
+    expect(await profileCount()).toBe(0);
+  });
+
+  it('mã sai → 400; mã đúng → tạo được, gửi đúng khoá bí mật và mã đi kiểm', async () => {
+    siteverify(false);
+    expect((await create({ captchaToken: 'bad' })).status).toBe(400);
+    expect(await profileCount()).toBe(0);
+
+    vi.restoreAllMocks();
+    const spy = siteverify(true);
+    expect((await create({ captchaToken: 'good' })).status).toBe(201);
+    const [url, init] = spy.mock.calls[0];
+    expect(url).toBe('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+    const sent = new URLSearchParams(String((init as RequestInit).body));
+    expect([sent.get('secret'), sent.get('response')]).toEqual(['secret-key', 'good']);
+  });
+
+  it('không gọi được Cloudflare → 503, không tạo profile', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    expect((await create({ captchaToken: 'good' })).status).toBe(503);
+    expect(await profileCount()).toBe(0);
   });
 });

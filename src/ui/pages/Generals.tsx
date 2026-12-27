@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { General, Quality, Role, Tier, TroopType } from '../../engine/types'
+import { visibleGenerals } from '../hiddenGenerals'
 import { useGameDataOr } from '../GameDataContext'
 import { FACTIONS, groupByFaction } from '../groupByFaction'
 import { matchesQuery } from '../search'
@@ -27,7 +28,8 @@ export interface GeneralsProps {
 }
 
 export function Generals({ generals: generalsProp, inventory = [], onSelect }: GeneralsProps) {
-  const generals = useGameDataOr(generalsProp, (d) => d.generals)
+  const allGenerals = useGameDataOr(generalsProp, (d) => d.generals)
+  const generals = useMemo(() => visibleGenerals(allGenerals), [allGenerals])
   const [tab, setTab] = useState<SeasonTab>('Tất cả')
   const [faction, setFaction] = useState('')
   const [troop, setTroop] = useState('')
@@ -37,6 +39,9 @@ export function Generals({ generals: generalsProp, inventory = [], onSelect }: G
   const [ownedOnly, setOwnedOnly] = useState(false)
   const [query, setQuery] = useState('')
   const isAdmin = useAdmin()
+  // Trên điện thoại các ô lọc được gấp lại (CSS); nút "Bộ lọc" mở ra.
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const activeFilters = [faction, troop, tier, role, quality, ownedOnly].filter(Boolean).length
 
   const list = useMemo(() => {
     let items = generals
@@ -65,14 +70,22 @@ export function Generals({ generals: generalsProp, inventory = [], onSelect }: G
         ))}
       </div>
 
-      <div className="tb-filters">
+      <div className={`tb-filters tb-filters-collapsible${filtersOpen ? ' tb-open' : ''}`}>
         <SearchBox value={query} onChange={setQuery} />
+        <button
+          type="button"
+          className="tb-filters-toggle"
+          aria-expanded={filtersOpen}
+          onClick={() => setFiltersOpen(!filtersOpen)}
+        >
+          {activeFilters ? `Bộ lọc (${activeFilters})` : 'Bộ lọc'}
+        </button>
         <SelectFilter label="Phe" value={faction} options={FACTIONS} onChange={setFaction} />
         <SelectFilter label="Binh chủng" value={troop} options={TROOP_TYPES} onChange={setTroop} />
         <SelectFilter label="Tier" value={tier} options={TIERS} onChange={setTier} />
         <SelectFilter label="Vai trò" value={role} options={ROLES} onChange={setRole} />
         <SelectFilter label="Phẩm chất" value={quality} options={QUALITIES} onChange={setQuality} />
-        <Toggle label="Chỉ cái tôi có" checked={ownedOnly} onChange={setOwnedOnly} />
+        <Toggle label="Chỉ tướng tôi có" checked={ownedOnly} onChange={setOwnedOnly} />
       </div>
 
       {list.length === 0 ? (
@@ -91,12 +104,12 @@ export function Generals({ generals: generalsProp, inventory = [], onSelect }: G
                     type="button"
                     className="tb-card"
                     data-testid="general-card"
+                    data-faction={g.faction || undefined}
                     onClick={() => onSelect?.(g.id)}
                   >
                     <GeneralAvatar general={g} />
                     <span className="tb-card-body">
                       <span className="tb-card-name">{g.nameVi}</span>
-                      <span className="tb-card-cn">{g.nameCn}</span>
                       <span className="tb-card-meta">
                         {g.faction} · {g.role} · {g.tier ?? 'chưa xếp'} · {g.troopTypes.join(', ')}
                       </span>

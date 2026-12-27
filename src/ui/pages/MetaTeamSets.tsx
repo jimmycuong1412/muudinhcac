@@ -1,73 +1,102 @@
 import { useMemo, useState } from 'react'
-import type { GameData, General, MetaTeamSet, MetaTeamSetTeamMember } from '../../engine/types'
+import type { GameData, General, MetaTeam, MetaTeamSet, MetaTeamSetTeam, MetaTeamSetTeamMember, TacticChoice } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
 import { GeneralAvatar } from '../components/GeneralAvatar'
+import { tierRank } from '../tier'
+import { Owned, TacticNames } from './MetaTeams'
 
 /* ===========================================================================
  * Trang "5 đội đồng thời": các bộ 5 đội dựng sẵn theo mùa (S1–S3), chỉ hiển thị.
- * Mùa do trang tự giữ. Bộ chỉ lưu chuỗi chiến pháp thô nên chỉ kiểm tra tướng.
+ * Mùa do trang tự giữ. Bộ chỉ lưu chiến pháp dạng chữ nên tra theo tên để tô màu.
  * ======================================================================== */
 
-export interface SetOwnership {
-  ok: boolean
-  missingGeneralNames: string[]
+/**
+ * Bộ 5 đội không ghi hạng: lấy từ đội meta cùng mùa có đúng 3 tướng đó (admin sửa hạng
+ * ở đội meta là đổi theo). Nhiều đội trùng thì ưu tiên cùng trận pháp, rồi hạng cao nhất.
+ */
+export function setTeamTier(team: MetaTeamSetTeam, season: number, metaTeams: MetaTeam[]): string | null {
+  const key = (ids: (string | null)[]) => (ids.every(Boolean) ? [...ids].sort().join('|') : null)
+  const want = key(team.members.map((m) => m.generalId))
+  if (!want) return null
+  const otherFormation = (t: MetaTeam) => (t.formation.primaryVi === team.formationVi ? 0 : 1)
+  const [best] = metaTeams
+    .filter((t) => t.season === season && key(t.members.map((m) => m.generalId)) === want)
+    .sort((x, y) => otherFormation(x) - otherFormation(y) || (tierRank(x.tier) - tierRank(y.tier) || 0))
+  return best?.tier ?? null
 }
 
-/** Bộ "ghép được" khi mọi tướng có id (5×3) đều không nằm trong danh sách thiếu. */
-export function setOwnership(set: MetaTeamSet, missingGenerals: Set<string>): SetOwnership {
-  const names: string[] = []
-  for (const t of set.teams) {
-    for (const m of t.members) {
-      if (m.generalId !== null && missingGenerals.has(m.generalId) && !names.includes(m.generalNameVi)) {
-        names.push(m.generalNameVi)
-      }
-    }
+const nameKey = (s: string) => s.normalize('NFC').trim().toLowerCase()
+
+/** "A / B" là hai phương án thay nhau; tên không tra được thì để id trống (không tô màu). */
+function setTactic(text: string, idByName: Map<string, string>): TacticChoice {
+  const names = idByName.has(nameKey(text)) ? [text] : text.split('/').map((s) => s.trim())
+  const [primaryVi, ...alternatesVi] = names
+  return {
+    primaryVi,
+    alternatesVi,
+    primaryId: idByName.get(nameKey(primaryVi)) ?? null,
+    alternateIds: alternatesVi.map((n) => idByName.get(nameKey(n)) ?? ''),
   }
-  return { ok: names.length === 0, missingGeneralNames: names }
 }
 
-function Member({ m, data }: { m: MetaTeamSetTeamMember; data: GameData }) {
+interface Kho {
+  missing: Set<string>
+  missingTactics: Set<string>
+  idByName: Map<string, string>
+}
+
+function Member({ m, data, missing, missingTactics, idByName }: { m: MetaTeamSetTeamMember; data: GameData } & Kho) {
   const g: General | undefined = m.generalId ? data.byId.generals.get(m.generalId) : undefined
   const avatar = g ?? { nameVi: m.generalNameVi, image: null, faction: null }
   return (
-    <div className="tb-meta-member" style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
-      <GeneralAvatar general={avatar as General} size={40} />
-      <div>
-        <strong>{m.generalNameVi}</strong>
-        <div>{m.tactic1Vi}</div>
-        <div>{m.tactic2Vi}</div>
+    <div className="tb-meta-member">
+      <div className="tb-meta-member-head">
+        <GeneralAvatar general={avatar as General} size={44} />
+        <div className="tb-meta-member-name">
+          <strong>
+            <Owned id={m.generalId} missing={missing}>{m.generalNameVi}</Owned>
+          </strong>
+        </div>
       </div>
+      <ul className="tb-meta-tactics">
+        <li>
+          <span className="tb-meta-tactic-label">CP1</span>
+          <TacticNames c={setTactic(m.tactic1Vi, idByName)} missing={missingTactics} />
+        </li>
+        <li>
+          <span className="tb-meta-tactic-label">CP2</span>
+          <TacticNames c={setTactic(m.tactic2Vi, idByName)} missing={missingTactics} />
+        </li>
+      </ul>
     </div>
   )
 }
 
-function SetCard({ set, data, missing }: { set: MetaTeamSet; data: GameData; missing: Set<string> }) {
-  const own = setOwnership(set, missing)
+function SetCard({ set, data, ...kho }: { set: MetaTeamSet; data: GameData } & Kho) {
   return (
     <article className="tb-card tb-meta-set" data-testid="meta-set">
-      <header style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-        <h3 style={{ margin: 0 }}>{set.nameVi}</h3>
-        {own.ok ? (
-          <span className="tb-badge tb-badge-ok" style={{ color: '#16a34a' }}>
-            ghép được
-          </span>
-        ) : (
-          <span className="tb-badge tb-badge-miss" style={{ color: '#dc2626' }}>
-            thiếu: {own.missingGeneralNames.join(', ')}
-          </span>
-        )}
+      <header className="tb-meta-head">
+        <h3 className="tb-meta-title">{set.nameVi}</h3>
       </header>
-      <div className="tb-meta-set-teams" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-        {set.teams.map((t, i) => (
-          <section key={i} data-testid="meta-set-team" style={{ minWidth: 220 }}>
-            <h4 style={{ marginBottom: 2 }}>{t.nameVi}</h4>
-            <div>Trận pháp: {t.formationVi}</div>
-            {t.members.map((m, j) => (
-              <Member key={j} m={m} data={data} />
-            ))}
+      {set.teams.map((t, i) => {
+        const tier = setTeamTier(t, set.season, data.metaTeams)
+        return (
+          <section key={i} className="tb-set-team" data-testid="meta-set-team">
+            <div className="tb-set-team-head">
+              <h4>{t.nameVi}</h4>
+              <span className="tb-badge" data-testid="tier-badge">
+                {tier ?? 'chưa rõ tier'}
+              </span>
+              <span className="tb-card-meta">Trận pháp: {t.formationVi}</span>
+            </div>
+            <div className="tb-meta-members">
+              {t.members.map((m, j) => (
+                <Member key={j} m={m} data={data} {...kho} />
+              ))}
+            </div>
           </section>
-        ))}
-      </div>
+        )
+      })}
       {set.note && (
         <div className="tb-meta-note">
           <strong>Ghi chú</strong>
@@ -82,14 +111,16 @@ export interface MetaTeamSetsProps {
   data?: GameData
   /** id tướng THIẾU. */
   inventory?: string[]
-  /** Giữ cho đồng bộ với MetaTeams; bộ 5 đội chỉ kiểm tra tướng. */
+  /** id chiến pháp THIẾU. */
   inventoryTactics?: string[]
 }
 
-export function MetaTeamSets({ data: dataProp, inventory = [] }: MetaTeamSetsProps) {
+export function MetaTeamSets({ data: dataProp, inventory = [], inventoryTactics = [] }: MetaTeamSetsProps) {
   const data = useGameDataOr(dataProp, (d) => d)
   const [season, setSeason] = useState<1 | 2 | 3>(1)
   const missing = useMemo(() => new Set(inventory), [inventory])
+  const missingTactics = useMemo(() => new Set(inventoryTactics), [inventoryTactics])
+  const idByName = useMemo(() => new Map(data.tactics.map((t) => [nameKey(t.nameVi), t.id])), [data])
   const shown = useMemo(() => data.metaTeamSets.filter((s) => s.season === season), [data, season])
 
   return (
@@ -105,7 +136,7 @@ export function MetaTeamSets({ data: dataProp, inventory = [] }: MetaTeamSetsPro
       <p>{shown.length} bộ</p>
       <div className="tb-meta-list">
         {shown.map((s) => (
-          <SetCard key={s.id} set={s} data={data} missing={missing} />
+          <SetCard key={s.id} set={s} data={data} missing={missing} missingTactics={missingTactics} idByName={idByName} />
         ))}
       </div>
     </section>

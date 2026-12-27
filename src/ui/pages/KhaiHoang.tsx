@@ -143,7 +143,7 @@ function Teams() {
             {t.members.map((m) => (
               <div className="tb-meta-member" key={m.name}>
                 <div className="tb-meta-member-head">
-                  {m.image && <img className="tb-guide-portrait" src={assetUrl(m.image)} alt={m.name} width={44} height={52} />}
+                  {m.image && <img className="tb-guide-portrait" src={assetUrl(m.image)} alt={m.name} width={44} height={52} loading="lazy" />}
                   <strong>{m.name}</strong>
                 </div>
                 <ul className="tb-meta-tactics">

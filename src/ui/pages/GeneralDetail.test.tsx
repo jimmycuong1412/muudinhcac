@@ -46,7 +46,7 @@ const titles = () =>
   screen.queryAllByTestId('meta-team-card').map((c) => within(c).getByRole('heading').textContent)
 
 describe('GeneralDetail', () => {
-  it('chỉ hiện đội có tướng này, mọi mùa, xếp từ T0 xuống; không còn thông tin tướng', () => {
+  it('chỉ hiện đội có tướng này, mọi mùa, xếp từ T0 xuống; không hiện chỉ số tướng', () => {
     show([
       team('chưa hạng', 'Chưa xếp hạng', general),
       team('một rưỡi', 'T1.5', general),
@@ -63,10 +63,11 @@ describe('GeneralDetail', () => {
     expect(screen.queryByText('Chiến pháp tự mang')).not.toBeInTheDocument()
   })
 
-  it('tướng chỉ là phương án thay thế vẫn được tính; đội thiếu vẫn hiện kèm nhãn', () => {
+  it('tướng chỉ là phương án thay thế vẫn được tính; đội thiếu vẫn hiện, tướng thiếu tô đỏ', () => {
     show([team('dự bị', 'T0', other, { extraNamesVi: [general.nameVi] })], [other.id])
     expect(titles()).toEqual(['dự bị'])
-    expect(screen.getByText(`thiếu: ${other.nameVi}`)).toBeInTheDocument()
+    expect(screen.getByText(other.nameVi)).toHaveClass('tb-lack')
+    expect(screen.queryByText(/^thiếu:/)).not.toBeInTheDocument()
   })
 
   it('nút "Ẩn đội còn thiếu": mặc định hiện tất cả, bật thì chỉ còn đội ghép được', () => {
@@ -95,5 +96,82 @@ describe('GeneralDetail', () => {
     show([team('đội người khác', 'T0', other)])
     expect(titles()).toEqual([])
     expect(screen.getByText('Chưa có đội hình meta nào dùng tướng này.')).toBeInTheDocument()
+  })
+})
+
+describe('GeneralDetail: tiêu đề', () => {
+  it('chỉ có tên tiếng Việt, không có tên tiếng Trung', () => {
+    show([])
+    expect(general.nameCn).not.toBe('')
+    expect(screen.queryByText(general.nameCn)).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(general.nameVi)
+  })
+})
+
+describe('GeneralDetail: thông tin tướng', () => {
+  const known = gameData.tactics.find((t) => !t.isSelfOnly)!
+  const skill = {
+    ...known,
+    id: 'self-thu',
+    nameVi: 'Kỹ Năng Thử',
+    type: 'Chỉ Huy' as const,
+    triggerRate: 0.55,
+    effectMin: 'Mô tả thử.',
+    effectMax: 'Mô tả thử.',
+    isSelfOnly: true,
+  }
+  const data = {
+    ...gameData,
+    metaTeams: [],
+    byId: { ...gameData.byId, tactics: new Map([...gameData.byId.tactics, [skill.id, skill]]) },
+    tactics: [...gameData.tactics, skill],
+  }
+  const full: General = {
+    ...general,
+    selfTacticId: skill.id,
+    usage: {
+      wiki: 'cao-cao',
+      tactics: [
+        { name: known.nameVi, count: 14 },
+        { name: 'Tên Lạ', count: 2 },
+      ],
+      troops: 'Thuẫn Binh (7)',
+      statPlan: 'Toàn Trí (24)',
+    },
+  }
+  const info = (g: General, inventoryTactics: string[] = []) => {
+    render(<GeneralDetail general={g} data={data} inventoryTactics={inventoryTactics} />)
+    return screen.queryByTestId('general-info')
+  }
+
+  it('hiện kỹ năng: tên dẫn tới trang chiến pháp, loại, tỉ lệ, mô tả', () => {
+    const box = within(info(full)!)
+    expect(box.getByRole('link', { name: 'Kỹ Năng Thử' })).toHaveAttribute('href', '#/chien-phap/self-thu')
+    expect(box.getByText(/Chỉ Huy · 55%/)).toBeInTheDocument()
+    expect(box.getByText('Mô tả thử.')).toBeInTheDocument()
+  })
+
+  it('chiến pháp hay mang: có số lần, mục trùng tên được dẫn link và tô màu theo kho', () => {
+    const box = within(info(full, [known.id])!)
+    const link = box.getByRole('link', { name: known.nameVi })
+    expect(link).toHaveAttribute('href', `#/chien-phap/${known.id}`)
+    expect(box.getByText(known.nameVi)).toHaveClass('tb-lack')
+    expect(box.getByText(/\(14\)/)).toBeInTheDocument()
+    expect(box.getByText('Tên Lạ')).toBeInTheDocument()
+    expect(box.queryByRole('link', { name: 'Tên Lạ' })).not.toBeInTheDocument()
+  })
+
+  it('binh chủng, cộng điểm và link nguồn', () => {
+    const box = within(info(full)!)
+    expect(box.getByText('Thuẫn Binh (7)')).toBeInTheDocument()
+    expect(box.getByText('Toàn Trí (24)')).toBeInTheDocument()
+    expect(box.getByRole('link', { name: /MDTH Wiki/ })).toHaveAttribute(
+      'href',
+      'https://wikimdth2.netlify.app/tuong/cao-cao/',
+    )
+  })
+
+  it('không có kỹ năng và số liệu thì không hiện khung trống', () => {
+    expect(info({ ...general, selfTacticId: '', usage: undefined })).not.toBeInTheDocument()
   })
 })

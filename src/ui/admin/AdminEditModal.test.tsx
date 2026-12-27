@@ -54,11 +54,19 @@ const pages: [string, () => React.ReactElement][] = [
   ['MetaTeams', () => <MetaTeams data={gameData} />],
   ['Generals', () => <Generals generals={gameData.generals} />],
   ['GeneralDetail', () => <GeneralDetail general={general} data={gameData} />],
-  ['Tactics', () => <Tactics tactics={gameData.tactics} />],
-  ['TacticDetail', () => <TacticDetail tactic={tactic} />],
+  ['Tactics', () => <Tactics tactics={gameData.tactics} metaTeams={[]} />],
+  ['TacticDetail', () => <TacticDetail tactic={tactic} metaTeams={[]} generals={[]} />],
 ]
 
 describe('nút quản trị', () => {
+  it('nút "Thêm đội" nằm cùng hàng với dòng đếm đội, không còn ở trên bộ lọc', () => {
+    asAdmin()
+    render(<MetaTeams data={gameData} />)
+    const row = screen.getByRole('button', { name: 'Thêm đội' }).parentElement!
+    expect(row).toHaveTextContent(/\d+ đội/)
+    expect(row).not.toContainElement(screen.getByRole('group', { name: 'Mùa' }))
+  })
+
   it.each(pages)('%s: không phải admin → không có nút Sửa/Thêm đội', (_name, page) => {
     store.setProfile({ id: 'k', name: 'k', isAdmin: false })
     render(page())
@@ -77,7 +85,7 @@ describe('nút quản trị', () => {
 
   it('đăng xuất → nút biến mất', async () => {
     asAdmin()
-    render(<TacticDetail tactic={tactic} />)
+    render(<TacticDetail tactic={tactic} metaTeams={[]} generals={[]} />)
     expect(screen.getByRole('button', { name: /^Sửa/ })).toBeInTheDocument()
     store.setProfile(null)
     await waitFor(() => expect(screen.queryByRole('button', { name: /^Sửa/ })).toBeNull())

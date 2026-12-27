@@ -22,7 +22,7 @@ describe('dữ liệu khai hoang', () => {
 
 describe('trang Khai hoang', () => {
   it('có tab trên thanh điều hướng', () => {
-    render(<Nav tab="metateams" onSelectTab={() => {}} profileName={null} />)
+    render(<Nav tab="metateams" onSelectTab={() => {}} onAccount={() => {}} profileName={null} />)
     expect(screen.getByRole('button', { name: 'Khai hoang' })).toBeInTheDocument()
   })
 

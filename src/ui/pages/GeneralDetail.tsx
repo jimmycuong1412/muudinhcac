@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import type { GameData, General, MetaTeam } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
 import { GeneralAvatar } from '../components/GeneralAvatar'
+import { GeneralInfo } from '../components/GeneralInfo'
 import { AdminEditButton } from '../admin/AdminEditModal'
 import { Toggle } from '../components/filters'
+import { tierRank } from '../tier'
 import { TeamCard, teamOwnership } from './MetaTeams'
 
 export interface GeneralDetailProps {
@@ -16,19 +18,12 @@ export interface GeneralDetailProps {
   onBack?: () => void
 }
 
-/** Thứ tự hạng: T0 < T0.5+ < T0.5 < T0.5- < T1 …; hạng không đọc được đứng cuối. */
-function tierRank(tier: string): number {
-  const m = /^T(\d+(?:\.\d+)?)([+-]?)/.exec(tier)
-  if (!m) return Infinity
-  return Number(m[1]) + (m[2] === '+' ? -0.01 : m[2] === '-' ? 0.01 : 0)
-}
-
 /** Đội có dùng tướng này, kể cả ở vai phương án thay thế. */
 function usesGeneral(team: MetaTeam, g: General): boolean {
   return team.members.some((m) => m.generalId === g.id || m.extraNamesVi?.includes(g.nameVi))
 }
 
-/** Bấm vào một tướng: các đội hình meta liên quan, mọi mùa, xếp từ T0 xuống. */
+/** Bấm vào một tướng: kỹ năng, số liệu hay dùng, rồi các đội hình meta liên quan (mọi mùa, từ T0 xuống). */
 export function GeneralDetail({ general, data: dataProp, inventory = [], inventoryTactics = [], onBack }: GeneralDetailProps) {
   const data = useGameDataOr(dataProp, (d) => d)
   const teams = data.metaTeams
@@ -62,9 +57,7 @@ export function GeneralDetail({ general, data: dataProp, inventory = [], invento
       <div className="tb-detail-head">
         <GeneralAvatar general={general} size={64} />
         <div>
-          <h2 style={{ margin: 0 }}>
-            {general.nameVi} <span className="tb-card-cn">{general.nameCn}</span>
-          </h2>
+          <h2 style={{ margin: 0 }}>{general.nameVi}</h2>
           <div className="tb-card-meta">
             {teams.length} đội hình meta
             {hidden > 0 && ` · đang ẩn ${hidden} đội thiếu`}
@@ -72,6 +65,8 @@ export function GeneralDetail({ general, data: dataProp, inventory = [], invento
         </div>
         {teams.length > 0 && <Toggle label="Ẩn đội còn thiếu" checked={hideIncomplete} onChange={setHideIncomplete} />}
       </div>
+
+      <GeneralInfo general={general} data={data} missingTactics={missingTactics} />
 
       {teams.length === 0 ? (
         <p className="tb-empty">Chưa có đội hình meta nào dùng tướng này.</p>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { GameData, MetaTeam, MetaTeamMember, TacticChoice, General } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
 import { GeneralAvatar } from '../components/GeneralAvatar'
@@ -7,6 +7,7 @@ import { matchesQuery } from '../search'
 import { AdminEditButton, AdminEditModal } from '../admin/AdminEditModal'
 import { newMetaTeam } from '../admin/entity-form'
 import { useAdmin } from '../admin/useAdmin'
+import { toHash } from '../route'
 
 /* ===========================================================================
  * Trang "Đội hình meta": danh mục đội dựng sẵn theo mùa (S1–S3), chỉ hiển thị
@@ -18,7 +19,7 @@ export interface TeamOwnership {
   missingGeneralNames: string[]
 }
 
-function tacticAvailable(c: TacticChoice, missing: Set<string>): boolean {
+export function tacticAvailable(c: TacticChoice, missing: Set<string>): boolean {
   const ids = [c.primaryId, ...c.alternateIds].filter((x): x is string => !!x)
   // Không có id nào (chưa map được) → không chặn.
   if (ids.length === 0) return true
@@ -43,14 +44,77 @@ export function teamOwnership(
   return { ok: missingGeneralNames.length === 0 && tacticsOk, missingGeneralNames }
 }
 
+/** Số món còn phải kiếm: tướng chưa có + chiến pháp không còn lựa chọn nào (trùng tính một). */
+export function missingCount(
+  team: MetaTeam,
+  missingGenerals: Set<string>,
+  missingTactics: Set<string>,
+): number {
+  const generals = team.members.filter((m) => m.generalId !== null && missingGenerals.has(m.generalId)).length
+  const tactics = new Set(
+    team.members
+      .flatMap((m) => [m.tactic1, m.tactic2])
+      .filter((c) => !tacticAvailable(c, missingTactics))
+      .map((c) => c.primaryId ?? c.primaryVi),
+  )
+  return generals + tactics.size
+}
+
 function choiceText(primary: string, alternates: string[]): string {
   return alternates.length ? `${primary} / ${alternates.join(' / ')}` : primary
 }
 
-function MemberBlock({ m, data }: { m: MetaTeamMember; data: GameData }) {
+/** Tô xanh thứ đã có, đỏ thứ còn thiếu theo kho; chưa gắn được id thì để nguyên. */
+export function Owned({ id, missing, children }: { id: string | null | undefined; missing: Set<string>; children: ReactNode }) {
+  if (!id) return <span>{children}</span>
+  const has = !missing.has(id)
+  return (
+    <span className={has ? 'tb-have' : 'tb-lack'} title={has ? 'đã có' : 'còn thiếu'}>
+      {children}
+    </span>
+  )
+}
+
+/** "Chính / Thay thế", mỗi lựa chọn tô màu riêng. */
+export function TacticNames({ c, missing }: { c: TacticChoice; missing: Set<string> }) {
+  const ids = [c.primaryId, ...c.alternateIds]
+  return (
+    <span>
+      {[c.primaryVi, ...c.alternatesVi].map((name, i) => {
+        const id = ids[i]
+        const label = <Owned id={id} missing={missing}>{name}</Owned>
+        return (
+          <Fragment key={i}>
+            {i > 0 && ' / '}
+            {id ? (
+              <a className="tb-tactic-link" href={toHash({ tab: 'tactics', tacticId: id })}>
+                {label}
+              </a>
+            ) : (
+              label
+            )}
+          </Fragment>
+        )
+      })}
+    </span>
+  )
+}
+
+function MemberBlock({
+  m,
+  data,
+  missingGenerals,
+  missingTactics,
+}: {
+  m: MetaTeamMember
+  data: GameData
+  missingGenerals: Set<string>
+  missingTactics: Set<string>
+}) {
   const g: General | undefined = m.generalId ? data.byId.generals.get(m.generalId) : undefined
   const avatar = g ?? { nameVi: m.generalNameVi, image: null, faction: 'Quần' as const }
   const extras = [
+    m.statPlan && ['Cộng điểm', m.statPlan],
     m.troopTypeVi && ['Binh chủng', m.troopTypeVi],
     m.traitVi && ['Đặc tính', m.traitVi],
     m.thaoLuoc?.length && ['Thao lược', m.thaoLuoc.join(', ')],
@@ -58,26 +122,38 @@ function MemberBlock({ m, data }: { m: MetaTeamMember; data: GameData }) {
   ].filter(Boolean) as [string, string][]
   return (
     <div className="tb-meta-member">
-      <div className="tb-meta-member-head">
+      <div className="tb-meta-member-head" data-faction={g?.faction || undefined}>
         <GeneralAvatar general={avatar} size={44} />
         <div className="tb-meta-member-name">
-          <strong>{m.generalNameVi}</strong>
+          <strong>
+            <Owned id={m.generalId} missing={missingGenerals}>{m.generalNameVi}</Owned>
+          </strong>
           {m.extraNamesVi?.length ? (
-            <span className="tb-meta-member-alt"> (hoặc {m.extraNamesVi.join(', ')})</span>
+            <span className="tb-meta-member-alt">
+              {' '}(hoặc{' '}
+              {m.extraNamesVi.map((name, i) => (
+                <Fragment key={name}>
+                  {i > 0 && ', '}
+                  <Owned id={data.generals.find((x) => x.nameVi === name)?.id} missing={missingGenerals}>
+                    {name}
+                  </Owned>
+                </Fragment>
+              ))}
+              )
+            </span>
           ) : null}
         </div>
       </div>
       <ul className="tb-meta-tactics">
         <li>
           <span className="tb-meta-tactic-label">CP1</span>
-          <span>{choiceText(m.tactic1.primaryVi, m.tactic1.alternatesVi)}</span>
+          <TacticNames c={m.tactic1} missing={missingTactics} />
         </li>
         <li>
           <span className="tb-meta-tactic-label">CP2</span>
-          <span>{choiceText(m.tactic2.primaryVi, m.tactic2.alternatesVi)}</span>
+          <TacticNames c={m.tactic2} missing={missingTactics} />
         </li>
       </ul>
-      <div className="tb-meta-statplan">Cộng điểm: {m.statPlan}</div>
       {extras.length > 0 && (
         <details className="tb-meta-extras">
           <summary>Chi tiết</summary>
@@ -98,6 +174,8 @@ export function TeamCard({
   missingGenerals,
   missingTactics,
   showSeason = false,
+  showMissing = false,
+  defaultOpen = false,
 }: {
   team: MetaTeam
   data: GameData
@@ -105,12 +183,18 @@ export function TeamCard({
   missingTactics: Set<string>
   /** Gắn nhãn mùa, dùng khi danh sách trộn nhiều mùa. */
   showSeason?: boolean
+  /** Gắn nhãn số món còn thiếu (khi xếp theo độ thiếu). */
+  showMissing?: boolean
+  /** Trên điện thoại thẻ mặc định chỉ hiện tên tướng; true = mở sẵn chiến pháp. */
+  defaultOpen?: boolean
 }) {
+  const [open, setOpen] = useState(defaultOpen)
   const own = teamOwnership(team, missingGenerals, missingTactics)
+  const lacking = showMissing ? missingCount(team, missingGenerals, missingTactics) : 0
   const f = team.formation
   const formation = f.primaryId ? data.formations.find((x) => x.id === f.primaryId) : undefined
   return (
-    <article className="tb-card tb-meta-card" data-testid="meta-team-card">
+    <article className={`tb-card tb-meta-card${open ? ' tb-open' : ''}`} data-testid="meta-team-card">
       <header className="tb-meta-head">
         <h3 className="tb-meta-title">{team.nameVi}</h3>
         {showSeason && <span className="tb-badge">{`S${team.season}`}</span>}
@@ -118,31 +202,40 @@ export function TeamCard({
           {team.tier}
         </span>
         {team.needsReview && <span className="tb-badge tb-badge-warn">cần rà</span>}
-        {own.ok ? (
-          <span className="tb-badge tb-badge-ok">ghép được</span>
-        ) : (
-          <span className="tb-badge tb-badge-miss">
-            {own.missingGeneralNames.length
-              ? `thiếu: ${own.missingGeneralNames.join(', ')}`
-              : 'thiếu: chiến pháp'}
-          </span>
-        )}
+        {lacking > 0 && <span className="tb-badge tb-badge-lack">{`thiếu ${lacking}`}</span>}
+        <a
+          className="tb-team-link"
+          href={toHash({ tab: 'metateams', teamId: team.id })}
+          aria-label={`Link đội ${team.nameVi}`}
+          title="Link tới đội này"
+        >
+          🔗
+        </a>
         <span className="tb-meta-formation">
           {formation?.image && (
-            <img src={assetUrl(formation.image)} alt={f.primaryVi} height={24} />
+            <img src={assetUrl(formation.image)} alt={f.primaryVi} height={24} loading="lazy" />
           )}
           Trận pháp: {choiceText(f.primaryVi, f.alternatesVi)}
         </span>
         <AdminEditButton kind="meta_teams" entity={team} />
       </header>
       {team.image && (
-        <img className="tb-meta-image" src={assetUrl(team.image)} alt={`Ảnh đội ${team.nameVi}`} />
+        <img className="tb-meta-image" src={assetUrl(team.image)} alt={`Ảnh đội ${team.nameVi}`} loading="lazy" />
       )}
       <div className="tb-meta-members">
         {team.members.map((m, i) => (
-          <MemberBlock key={i} m={m} data={data} />
+          <MemberBlock
+            key={i}
+            m={m}
+            data={data}
+            missingGenerals={missingGenerals}
+            missingTactics={missingTactics}
+          />
         ))}
       </div>
+      <button type="button" className="tb-meta-expand" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? 'Ẩn chiến pháp' : 'Xem chiến pháp'}
+      </button>
       {team.note && (
         <div className="tb-meta-note">
           <strong>Ghi chú</strong>
@@ -153,21 +246,45 @@ export function TeamCard({
   )
 }
 
+function CopyLink() {
+  const [message, setMessage] = useState('')
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setMessage('Đã chép link')
+    } catch {
+      setMessage('Không chép được — hãy chép link trên thanh địa chỉ')
+    }
+  }
+  return (
+    <>
+      <button type="button" onClick={copy}>Chép link</button>
+      <span className="tb-meta-count" role="status">{message}</span>
+    </>
+  )
+}
+
 export interface MetaTeamsProps {
   data?: GameData
+  /** Xem riêng một đội (mở từ link). */
+  teamId?: string
   /** id tướng THIẾU. */
   inventory?: string[]
   /** id chiến pháp THIẾU. */
   inventoryTactics?: string[]
 }
 
-export function MetaTeams({ data: dataProp, inventory = [], inventoryTactics = [] }: MetaTeamsProps) {
+export function MetaTeams({ data: dataProp, teamId, inventory = [], inventoryTactics = [] }: MetaTeamsProps) {
   const data = useGameDataOr(dataProp, (d) => d)
   const [season, setSeason] = useState<1 | 2 | 3>(1)
   const [tier, setTier] = useState('')
   const [query, setQuery] = useState('')
   // Mặc định ẩn các đội còn thiếu tướng/chiến pháp so với kho profile.
   const [hideIncomplete, setHideIncomplete] = useState(true)
+  // Xếp theo độ thiếu thì hiện cả đội còn thiếu, nên ô "ẩn" không còn tác dụng.
+  const [sort, setSort] = useState<'default' | 'missing'>('default')
+  const byMissing = sort === 'missing'
+  const hiding = hideIncomplete && !byMissing
   const isAdmin = useAdmin()
   const [newTeam, setNewTeam] = useState<MetaTeam | null>(null)
 
@@ -186,23 +303,50 @@ export function MetaTeams({ data: dataProp, inventory = [], inventoryTactics = [
   const incompleteCount = matchFilters.filter(
     (t) => !teamOwnership(t, missingGenerals, missingTactics).ok,
   ).length
-  const shown = hideIncomplete
-    ? matchFilters.filter((t) => teamOwnership(t, missingGenerals, missingTactics).ok)
-    : matchFilters
+  const lack = (t: MetaTeam) => missingCount(t, missingGenerals, missingTactics)
+  const shown = byMissing
+    ? [...matchFilters].sort((a, b) => lack(a) - lack(b))
+    : hiding
+      ? matchFilters.filter((t) => teamOwnership(t, missingGenerals, missingTactics).ok)
+      : matchFilters
+
+  // Mở link một đội từ giữa danh sách dài thì đưa màn hình lên đầu đội đó.
+  const top = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (teamId) top.current?.scrollIntoView?.()
+  }, [teamId])
+
+  // Link một đội: hiện đúng đội đó, bỏ qua mọi bộ lọc (kể cả ẩn đội còn thiếu).
+  if (teamId) {
+    const team = data.metaTeams.find((t) => t.id === teamId)
+    return (
+      <section className="tb-page tb-meta" ref={top}>
+        <h2>Đội hình meta</h2>
+        <div className="tb-detail-bar tb-team-bar">
+          <a href={toHash({ tab: 'metateams' })}>← Tất cả đội</a>
+          {team && <CopyLink key={team.id} />}
+        </div>
+        {team ? (
+          <div className="tb-meta-list">
+            <TeamCard
+              team={team}
+              data={data}
+              missingGenerals={missingGenerals}
+              missingTactics={missingTactics}
+              showSeason
+              defaultOpen
+            />
+          </div>
+        ) : (
+          <p className="tb-empty">Không tìm thấy đội này — có thể đội đã bị xoá.</p>
+        )}
+      </section>
+    )
+  }
 
   return (
     <section className="tb-page tb-meta">
       <h2>Đội hình meta</h2>
-      {isAdmin && (
-        <>
-          <button type="button" onClick={() => setNewTeam(newMetaTeam(season, data.metaTeams))}>
-            Thêm đội
-          </button>
-          {newTeam && (
-            <AdminEditModal kind="meta_teams" entity={newTeam} isNew onClose={() => setNewTeam(null)} />
-          )}
-        </>
-      )}
       <div className="tb-meta-controls" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <div role="group" aria-label="Mùa">
           {([1, 2, 3] as const).map((s) => (
@@ -230,6 +374,13 @@ export function MetaTeams({ data: dataProp, inventory = [], inventoryTactics = [
             ))}
           </select>
         </label>
+        <label>
+          Xếp theo{' '}
+          <select aria-label="Xếp theo" value={sort} onChange={(e) => setSort(e.target.value as 'default' | 'missing')}>
+            <option value="default">Mặc định</option>
+            <option value="missing">Thiếu ít nhất</option>
+          </select>
+        </label>
         <input
           type="search"
           aria-label="Tìm đội"
@@ -240,18 +391,35 @@ export function MetaTeams({ data: dataProp, inventory = [], inventoryTactics = [
         <label className="tb-meta-toggle">
           <input
             type="checkbox"
-            checked={hideIncomplete}
+            checked={hiding}
+            disabled={byMissing}
             onChange={(e) => setHideIncomplete(e.target.checked)}
           />
           Ẩn đội còn thiếu
         </label>
       </div>
-      <p>
-        {shown.length} đội
-        {hideIncomplete && incompleteCount > 0 && (
-          <span className="tb-meta-count"> · đang ẩn {incompleteCount} đội thiếu</span>
+      <div className="tb-meta-summary">
+        <p>
+          {shown.length} đội
+          {hiding && incompleteCount > 0 && (
+            <span className="tb-meta-count"> · đang ẩn {incompleteCount} đội thiếu</span>
+          )}
+        </p>
+        {isAdmin && (
+          <button type="button" onClick={() => setNewTeam(newMetaTeam(season, data.metaTeams))}>
+            Thêm đội
+          </button>
         )}
-      </p>
+      </div>
+      {byMissing && inventory.length === 0 && inventoryTactics.length === 0 && (
+        <p className="tb-note">
+          Kho đang tính là bạn có đủ mọi thứ. Đăng nhập rồi bỏ chọn tướng và chiến pháp chưa có
+          trong profile để thấy thứ tự.
+        </p>
+      )}
+      {isAdmin && newTeam && (
+        <AdminEditModal kind="meta_teams" entity={newTeam} isNew onClose={() => setNewTeam(null)} />
+      )}
       <div className="tb-meta-list">
         {shown.map((t) => (
           <TeamCard
@@ -260,6 +428,7 @@ export function MetaTeams({ data: dataProp, inventory = [], inventoryTactics = [
             data={data}
             missingGenerals={missingGenerals}
             missingTactics={missingTactics}
+            showMissing={byMissing}
           />
         ))}
       </div>

@@ -107,3 +107,64 @@ describe('Generals page', () => {
     expect(placeholder).not.toHaveTextContent('Q')
   })
 })
+
+describe('tên tiếng Trung của tướng', () => {
+  it('không hiện trên thẻ, nhưng vẫn tìm được bằng chữ Hán', () => {
+    render(<Generals generals={fixtures} />)
+    expect(screen.queryByText('赵云')).not.toBeInTheDocument()
+
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: '赵云' } })
+    expect(screen.getAllByTestId('general-card')).toHaveLength(1)
+    expect(screen.getByText('Triệu Vân')).toBeInTheDocument()
+  })
+})
+
+describe('tướng tạm ẩn', () => {
+  it('Tào Chương, Tào Chân, Tuân Du không có trong danh sách, tìm cũng không ra', () => {
+    const hidden = [
+      gen({ id: 'tao-chuong', nameVi: 'Tào Chương', nameCn: '', season: 1, faction: 'Ngụy' }),
+      gen({ id: 'tao-chan', nameVi: 'Tào Chân', nameCn: '', season: 1, faction: 'Ngụy' }),
+      gen({ id: 'tuan-du', nameVi: 'Tuân Du', nameCn: '', season: 1, faction: 'Ngụy' }),
+    ]
+    render(<Generals generals={[...fixtures, ...hidden]} />)
+    expect(screen.getAllByTestId('general-card')).toHaveLength(fixtures.length)
+
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'tao chan' } })
+    expect(screen.queryAllByTestId('general-card')).toHaveLength(0)
+  })
+})
+
+describe('Generals page — tải ảnh', () => {
+  it('ảnh tướng chỉ tải khi cuộn tới', () => {
+    render(<Generals generals={fixtures} />)
+    expect(screen.getByRole('img', { name: 'Triệu Vân' })).toHaveAttribute('loading', 'lazy')
+  })
+})
+
+describe('Generals page — bộ lọc trên điện thoại', () => {
+  it('nút "Bộ lọc" mở/đóng và đếm số lọc đang bật', () => {
+    const { container } = render(<Generals generals={fixtures} />)
+    const panel = container.querySelector('.tb-filters')!
+    const button = screen.getByRole('button', { name: 'Bộ lọc' })
+    expect(panel).not.toHaveClass('tb-open')
+    fireEvent.click(button)
+    expect(panel).toHaveClass('tb-open')
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+
+    fireEvent.change(screen.getByLabelText('Phe'), { target: { value: 'Thục' } })
+    fireEvent.click(screen.getByLabelText('Chỉ tướng tôi có'))
+    expect(button).toHaveTextContent('Bộ lọc (2)')
+  })
+})
+
+describe('Generals: viền theo phe', () => {
+  it('mỗi ô tướng ghi phe của mình để tô viền; chưa rõ phe thì không', () => {
+    const list = (['Ngụy', 'Thục', 'Ngô', 'Quần', ''] as General['faction'][]).map((faction, i) =>
+      gen({ id: `g${i}`, nameVi: `Tướng ${i}`, nameCn: '', season: 1, faction }),
+    )
+    render(<Generals generals={list} />)
+    const factionOf = (name: string) =>
+      screen.getByText(name).closest('[data-testid="general-card"]')!.getAttribute('data-faction')
+    expect([0, 1, 2, 3, 4].map((i) => factionOf(`Tướng ${i}`))).toEqual(['Ngụy', 'Thục', 'Ngô', 'Quần', null])
+  })
+})

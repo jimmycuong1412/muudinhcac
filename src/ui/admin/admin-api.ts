@@ -25,3 +25,40 @@ export function uploadImage(kind: UploadKind, id: string, file: File): Promise<{
   body.set('id', id)
   return request('/api/admin/upload', { method: 'POST', auth: true, body })
 }
+
+/* --- Quản lý profile --- */
+
+export interface AdminProfile {
+  id: string
+  name: string
+  createdAt: number
+  updatedAt: number
+  generals: number
+  tactics: number
+  locked: boolean
+  isAdmin: boolean
+  isOwner: boolean
+  isSelf: boolean
+}
+
+const profilePath = (id: string) => `/api/admin/profiles/${encodeURIComponent(id)}`
+
+export function listProfiles(): Promise<{ profiles: AdminProfile[] }> {
+  return request('/api/admin/profiles', { auth: true })
+}
+
+export function setProfilePin(id: string, pin: string): Promise<unknown> {
+  return request(`${profilePath(id)}/pin`, { method: 'POST', auth: true, body: { pin } })
+}
+
+export function unlockProfile(id: string): Promise<unknown> {
+  return request(`${profilePath(id)}/unlock`, { method: 'POST', auth: true, body: {} })
+}
+
+export function setProfileAdmin(id: string, isAdmin: boolean): Promise<unknown> {
+  return request(`${profilePath(id)}/admin`, { method: 'POST', auth: true, body: { isAdmin } })
+}
+
+export function removeProfile(id: string): Promise<unknown> {
+  return request(profilePath(id), { method: 'DELETE', auth: true })
+}

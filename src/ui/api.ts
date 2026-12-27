@@ -123,8 +123,17 @@ export interface MeResult {
   isAdmin: boolean
 }
 
+/** Khoá công khai của captcha; null khi máy chủ chưa bật captcha. */
+export async function getSignupConfig(): Promise<{ turnstileSiteKey: string | null }> {
+  return request<{ turnstileSiteKey: string | null }>('/api/profiles')
+}
+
 /** Tạo profile mới → lưu token, trả { token, name }. */
-export async function createProfile(input: { name: string; pin: string }): Promise<AuthResult> {
+export async function createProfile(input: {
+  name: string
+  pin: string
+  captchaToken?: string
+}): Promise<AuthResult> {
   const r = await request<AuthResult>('/api/profiles', { method: 'POST', body: input })
   setToken(r.token)
   return r

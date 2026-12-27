@@ -1,10 +1,11 @@
 /* ===========================================================================
  * Thanh điều hướng trên cùng (spec §10): các link tab cho mọi trang + ô PROFILE
- * (hiện tên đã đăng nhập, hoặc link "đăng nhập" dẫn tới tab Profile).
+ * (tên đã đăng nhập mở menu tài khoản, hoặc link "đăng nhập" dẫn tới tab Profile).
  * (Ô chọn mùa toàn cục đã bỏ: các trang tự giữ bộ lọc mùa riêng.)
  * ======================================================================== */
 
-import { useAdmin } from './admin/useAdmin'
+import { useEffect, useRef, useState } from 'react'
+import type { AccountView } from './route'
 
 export type NavTab =
   | 'generals'
@@ -15,30 +16,106 @@ export type NavTab =
   | 'profile'
 
 /** Thứ tự + nhãn tiếng Việt của các tab (một nguồn sự thật). */
-export const NAV_TABS: { id: NavTab; label: string; adminOnly?: boolean }[] = [
+export const NAV_TABS: { id: NavTab; label: string }[] = [
   { id: 'metateams', label: 'Đội hình meta' },
   { id: 'generals', label: 'Tướng' },
-  // Chiến pháp ẩn với người thường; admin cần trang này để sửa chiến pháp.
-  { id: 'tactics', label: 'Chiến pháp', adminOnly: true },
+  { id: 'tactics', label: 'Chiến pháp' },
   { id: 'metateamsets', label: '5 đội đồng thời' },
   { id: 'khaihoang', label: 'Khai hoang' },
 ]
+
+export type AccountAction = AccountView | 'logout'
+
+const ACCOUNT_ITEMS: { id: AccountAction; label: string }[] = [
+  { id: 'generals', label: 'Kho tướng' },
+  { id: 'tactics', label: 'Kho chiến pháp' },
+  { id: 'pin', label: 'Đổi mã PIN' },
+  { id: 'manage', label: 'Quản lý profile' },
+  { id: 'logout', label: 'Đăng xuất' },
+]
+
+/** Nút tên người dùng kèm danh sách thả xuống. */
+function AccountMenu({
+  name,
+  current,
+  isAdmin,
+  onAccount,
+}: {
+  name: string
+  current: boolean
+  isAdmin: boolean
+  onAccount: (action: AccountAction) => void
+}) {
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+
+  // Đang mở thì bấm ra ngoài hoặc nhấn Escape sẽ đóng.
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (e: Event) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
+
+  return (
+    <div className="tb-account" ref={box}>
+      <button
+        type="button"
+        className="tb-profile-name"
+        aria-current={current ? 'page' : undefined}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        {name}
+        <span aria-hidden="true"> ▾</span>
+      </button>
+      {open && (
+        <div className="tb-account-menu">
+          {ACCOUNT_ITEMS.filter((item) => isAdmin || item.id !== 'manage').map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                setOpen(false)
+                onAccount(item.id)
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 export interface NavProps {
   tab: NavTab
   onSelectTab: (tab: NavTab) => void
   /** Tên người đã đăng nhập, hoặc null. */
   profileName: string | null
+  /** Người đăng nhập là admin: hiện thêm mục quản lý. */
+  isAdmin?: boolean
+  /** Chọn một mục trong menu tài khoản. */
+  onAccount: (action: AccountAction) => void
 }
 
-export function Nav({ tab, onSelectTab, profileName }: NavProps) {
-  const isAdmin = useAdmin()
+export function Nav({ tab, onSelectTab, profileName, isAdmin = false, onAccount }: NavProps) {
   return (
     <header className="tb-topbar">
       <strong className="tb-brand">Mưu Định Các</strong>
 
       <nav className="tb-nav" aria-label="Điều hướng chính">
-        {NAV_TABS.filter((t) => isAdmin || !t.adminOnly).map((t) => (
+        {NAV_TABS.map((t) => (
           <button
             key={t.id}
             type="button"
@@ -54,14 +131,7 @@ export function Nav({ tab, onSelectTab, profileName }: NavProps) {
         {/* --- Ô profile --- */}
         <div className="tb-profile-slot" data-testid="profile-slot">
           {profileName ? (
-            <button
-              type="button"
-              className="tb-profile-name"
-              aria-current={tab === 'profile' ? 'page' : undefined}
-              onClick={() => onSelectTab('profile')}
-            >
-              {profileName}
-            </button>
+            <AccountMenu name={profileName} current={tab === 'profile'} isAdmin={isAdmin} onAccount={onAccount} />
           ) : (
             <button
               type="button"

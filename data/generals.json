@@ -39,7 +39,54 @@
     "roleSource": "meta",
     "note": "Tướng Trí Lực chống chịu mạnh nhất (Mạnh nhất Pháp sư Tanker), có thể xếp hàng trước hoặc hàng sau.",
     "image": "img/generals/gia-cat-luong.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "zhuge-liang",
+      "tactics": [
+        {
+          "name": "Hiền Tài Phò Tá",
+          "count": 8
+        },
+        {
+          "name": "Nói Cười Diệt Địch",
+          "count": 6
+        },
+        {
+          "name": "Càng Thắng Càng Mạnh",
+          "count": 5
+        },
+        {
+          "name": "Cuồng Phong Nổi Lên",
+          "count": 2
+        },
+        {
+          "name": "Đánh Bất Ngờ",
+          "count": 1
+        },
+        {
+          "name": "Kỳ Môn Độn Giáp",
+          "count": 1
+        },
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 1
+        },
+        {
+          "name": "Trừng Tiền Tễ Hậu",
+          "count": 1
+        },
+        {
+          "name": "Lửa Rực Đốt Doanh",
+          "count": 1
+        },
+        {
+          "name": "Biến Hóa Khôn Lường",
+          "count": 1
+        }
+      ],
+      "troops": "Cung Binh (5), Nỏ Binh (2), Mâu Binh (2)",
+      "statPlan": "Toàn Trí (7), 3 Tốc, 1 Trí (1), 1 Thống, 1 Trí (1)"
+    }
   },
   {
     "id": "chu-du",
@@ -81,7 +128,54 @@
     "roleSource": "meta",
     "note": "Phối hợp trạng thái tiêu cực, sát thương bùng nổ cực cao.",
     "image": "img/generals/chu-du.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "zhou-yu",
+      "tactics": [
+        {
+          "name": "Càng Thắng Càng Mạnh",
+          "count": 11
+        },
+        {
+          "name": "Biến Hóa Khôn Lường",
+          "count": 7
+        },
+        {
+          "name": "Hiền Tài Phò Tá",
+          "count": 5
+        },
+        {
+          "name": "Cuồng Phong Nổi Lên",
+          "count": 3
+        },
+        {
+          "name": "Lửa Rực Đốt Doanh",
+          "count": 3
+        },
+        {
+          "name": "Nói Cười Diệt Địch",
+          "count": 2
+        },
+        {
+          "name": "Kỳ Môn Độn Giáp",
+          "count": 2
+        },
+        {
+          "name": "Hiểu Rõ Thực Hư",
+          "count": 2
+        },
+        {
+          "name": "Bày Mưu Tính Kế",
+          "count": 1
+        },
+        {
+          "name": "Cơ Biến Vô Cùng",
+          "count": 1
+        }
+      ],
+      "troops": "Nỏ Binh (4), Cung Binh (3), Nỏ Binh / Khinh Kỵ (1)",
+      "statPlan": "Toàn Trí (9), 1 Trí, Toàn Trí (3), 2 Thống, 1 Trí (1)"
+    }
   },
   {
     "id": "ma-sieu",
@@ -121,7 +215,54 @@
     "roleSource": "meta",
     "note": "Binh đao áp đảo, sát thương đòn đánh thường cực mạnh. 1 trong những tướng sử dụng Chiến Pháp Đột Kích khoẻ nhất nhì Mùa 1.",
     "image": "img/generals/ma-sieu.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "ma-chao",
+      "tactics": [
+        {
+          "name": "Vượt Khó Diệt Địch",
+          "count": 14
+        },
+        {
+          "name": "Thế Chẻ Tre",
+          "count": 6
+        },
+        {
+          "name": "Càng Thắng Càng Mạnh",
+          "count": 6
+        },
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 2
+        },
+        {
+          "name": "Thế Chẻ Tre",
+          "count": 2
+        },
+        {
+          "name": "Uy Danh Hiển Hách",
+          "count": 1
+        },
+        {
+          "name": "Phá Trận Giải Vây",
+          "count": 1
+        },
+        {
+          "name": "Thiết Kỵ Càn Quét",
+          "count": 1
+        },
+        {
+          "name": "Thiết Kỵ Càn Quét",
+          "count": 1
+        },
+        {
+          "name": "Đột Kích Linh Hoạt",
+          "count": 1
+        }
+      ],
+      "troops": "Khinh Kỵ (7), Kỵ Binh (2), Kiếm Thuẫn (1), Thương Binh (1)",
+      "statPlan": "Toàn Võ (4), 1 Tốc, Toàn Võ (4), 2 Võ rồi Toàn Tốc (2), 30 Tốc, Toàn Võ (30) (1)"
+    }
   },
   {
     "id": "trieu-van",
@@ -161,7 +302,46 @@
     "roleSource": "meta",
     "note": "Mới được Buff lần 1, vừa có sát thương nhiều vừa tạo Meta Né Tránh liên hoàn!",
     "image": "img/generals/trieu-van.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "zhao-yun",
+      "tactics": [
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 9
+        },
+        {
+          "name": "Dũng Quán Tam Quân",
+          "count": 8
+        },
+        {
+          "name": "Rèn Giáp Luyện Quân",
+          "count": 7
+        },
+        {
+          "name": "Uy Danh Hiển Hách",
+          "count": 4
+        },
+        {
+          "name": "Vượt Khó Diệt Địch",
+          "count": 4
+        },
+        {
+          "name": "Thế Chẻ Tre",
+          "count": 1
+        },
+        {
+          "name": "Tẩy Cân Phạt Tủy",
+          "count": 1
+        },
+        {
+          "name": "Đúc Giáp Hạ Khiên",
+          "count": 1
+        }
+      ],
+      "troops": "Kỵ Binh (3), Khinh Kỵ (3), Mâu Binh (2)",
+      "statPlan": "Toàn Võ (11), 3 Trí, 3 Tốc (1)"
+    }
   },
   {
     "id": "quan-vu",
@@ -203,7 +383,38 @@
     "roleSource": "meta",
     "note": "1 trong Ngũ Hổ Tướng, và cũng là tướng anh em F2P yêu thích với khả năng sốc st Binh Đao tốt.",
     "image": "img/generals/quan-vu.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "guan-yu",
+      "tactics": [
+        {
+          "name": "Nước Dìm Bảy Quân",
+          "count": 4
+        },
+        {
+          "name": "Bát Chiến",
+          "count": 2
+        },
+        {
+          "name": "Uy Danh Hiển Hách",
+          "count": 2
+        },
+        {
+          "name": "Đột Kích Linh Hoạt",
+          "count": 2
+        },
+        {
+          "name": "Văn Võ Song Toàn (Hán Việt)",
+          "count": 1
+        },
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 1
+        }
+      ],
+      "troops": "Khinh Kỵ (3), Thương Binh (1), Trọng Kỵ (1), Cung Binh (1)",
+      "statPlan": "Toàn Võ (4), 20 Tốc, Toàn Võ (20) (1), Cộng ít Tốc rồi Toàn Võ (1)"
+    }
   },
   {
     "id": "truong-phi",
@@ -244,7 +455,42 @@
     "roleSource": "meta",
     "note": "1 trong Ngũ Hổ Tướng, cũng giống như Q.Vũ nhưng T.Phi lại có ưu điểm vượt trội hơn nhẹ nhẹ ở mảng Khai Hoang cho Newbie.",
     "image": "img/generals/truong-phi.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "zhang-fei",
+      "tactics": [
+        {
+          "name": "Nước Dìm Bảy Quân",
+          "count": 5
+        },
+        {
+          "name": "Vạch Đường Chỉ Lối",
+          "count": 3
+        },
+        {
+          "name": "Bát Chiến",
+          "count": 3
+        },
+        {
+          "name": "Khinh Trang Chi Viện",
+          "count": 2
+        },
+        {
+          "name": "Trảm Tướng Đoạt Cờ",
+          "count": 2
+        },
+        {
+          "name": "Thần Linh Giúp Sức",
+          "count": 2
+        },
+        {
+          "name": "Thuộc Nghi Quán Hồng",
+          "count": 2
+        }
+      ],
+      "troops": "Thương Binh (3), Mâu Binh (1), Trường Thương (1), Khinh Kỵ (1)",
+      "statPlan": "Toàn Tốc (7), 40 Tốc rồi cộng Võ (40) (1)"
+    }
   },
   {
     "id": "truong-giac",
@@ -284,7 +530,38 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/truong-giac.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "zhang-jiao",
+      "tactics": [
+        {
+          "name": "Lửa Rực Đốt Doanh",
+          "count": 1
+        },
+        {
+          "name": "Kỳ Môn Độn Giáp",
+          "count": 1
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 1
+        },
+        {
+          "name": "Chí Lớn Vượt Khó",
+          "count": 1
+        },
+        {
+          "name": "Đúc Giáp Hạ Khiên",
+          "count": 1
+        },
+        {
+          "name": "Hết Lòng Tương Trợ",
+          "count": 1
+        }
+      ],
+      "troops": "Trọng Thuẫn (Ngật Nhiên Bất Động) (2), Thuẫn Binh (1)",
+      "statPlan": "1 Tốc, Toàn Trí (2), Cộng ít Tốc rồi Toàn Trí (1)"
+    }
   },
   {
     "id": "ton-thuong-huong",
@@ -325,7 +602,26 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/ton-thuong-huong.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "sun-shangxiang",
+      "tactics": [
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 5
+        },
+        {
+          "name": "Binh Quý Thần Tốc",
+          "count": 5
+        },
+        {
+          "name": "Thiết Kỵ Càn Quét",
+          "count": 2
+        }
+      ],
+      "troops": "Cung Binh (2), Nỏ Binh (2), Trường Cung (1)",
+      "statPlan": "Toàn Võ (4), 15 Tốc rồi Toàn Võ (15) (1)"
+    }
   },
   {
     "id": "lu-bo",
@@ -366,7 +662,38 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/lu-bo.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "lu-bu",
+      "tactics": [
+        {
+          "name": "Bắn Kích Viên Môn",
+          "count": 5
+        },
+        {
+          "name": "Binh Quý Thần Tốc",
+          "count": 5
+        },
+        {
+          "name": "Quét Sạch Quân Thù",
+          "count": 3
+        },
+        {
+          "name": "Tập Kích Bất Ngờ",
+          "count": 2
+        },
+        {
+          "name": "Dũng Quán Tam Quân",
+          "count": 1
+        },
+        {
+          "name": "Thiết Kỵ Càn Quét",
+          "count": 1
+        }
+      ],
+      "troops": "Kỵ Binh (2), Nỏ Binh (2), Khinh Kỵ (1), Cung Binh (1)",
+      "statPlan": "Toàn Võ (4), 15 Tốc rồi Toàn Võ (15) (1), 30 Tốc rồi Toàn Võ (30) (1)"
+    }
   },
   {
     "id": "hoang-trung",
@@ -406,7 +733,22 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/hoang-trung.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "huang-zhong",
+      "tactics": [
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 2
+        },
+        {
+          "name": "Binh Quý Thần Tốc",
+          "count": 2
+        }
+      ],
+      "troops": "Cung Binh (1)",
+      "statPlan": "2 Thống rồi Toàn Võ (1), Toàn Võ (1)"
+    }
   },
   {
     "id": "quach-gia",
@@ -445,7 +787,38 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/quach-gia.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "guo-jia",
+      "tactics": [
+        {
+          "name": "Đánh Bất Ngờ",
+          "count": 2
+        },
+        {
+          "name": "Văn Võ Song Toàn (Hán Việt)",
+          "count": 2
+        },
+        {
+          "name": "Hiểu Rõ Thực Hư",
+          "count": 1
+        },
+        {
+          "name": "Sét Đánh Trên Đầu",
+          "count": 1
+        },
+        {
+          "name": "Kỳ Môn Độn Giáp",
+          "count": 1
+        },
+        {
+          "name": "Lửa Rực Đốt Doanh",
+          "count": 1
+        }
+      ],
+      "troops": "Cung Binh (1), Trường Cung (1)",
+      "statPlan": "1 Trí rồi Toàn Tốc (1), Toàn Tốc (1)"
+    }
   },
   {
     "id": "dong-trac",
@@ -484,7 +857,46 @@
     "roleSource": "meta",
     "note": "Có thể làm tướng DPS chính của team hoặc Tanker, gánh team mạnh mẽ nhất.",
     "image": "img/generals/dong-trac.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "dong-zhuo",
+      "tactics": [
+        {
+          "name": "Bát Chiến",
+          "count": 3
+        },
+        {
+          "name": "Lập Kế",
+          "count": 2
+        },
+        {
+          "name": "Nước Dìm Bảy Quân",
+          "count": 1
+        },
+        {
+          "name": "Vững Như Bàn Thạch",
+          "count": 1
+        },
+        {
+          "name": "Thừa Cơ Lẻn Vào",
+          "count": 1
+        },
+        {
+          "name": "Hết Lòng Tương Trợ",
+          "count": 1
+        },
+        {
+          "name": "Càng Thắng Càng Mạnh",
+          "count": 1
+        },
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 1
+        }
+      ],
+      "troops": "Thuẫn Binh (2), Kiếm Thuẫn (1), Trọng Thuẫn (Ngật Nhiên Bất Động) (1)",
+      "statPlan": "Toàn Thống (2), Toàn Tốc (1), Cộng ít Tốc rồi Toàn Võ (1), 1 Tốc, Toàn Thống (1)"
+    }
   },
   {
     "id": "vien-thieu",
@@ -523,7 +935,54 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/vien-thieu.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "yuan-shao",
+      "tactics": [
+        {
+          "name": "Vạch Đường Chỉ Lối",
+          "count": 6
+        },
+        {
+          "name": "Biết Người Khéo Dùng",
+          "count": 6
+        },
+        {
+          "name": "Chiết Xung Ngự Vũ · Ảnh",
+          "count": 6
+        },
+        {
+          "name": "Mặc Giáp Cầm Binh",
+          "count": 5
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 5
+        },
+        {
+          "name": "Chiết Xung Ngự Vũ",
+          "count": 3
+        },
+        {
+          "name": "Tỏa Nhuệ Chiết Phong",
+          "count": 3
+        },
+        {
+          "name": "Đúc Giáp Hạ Khiên",
+          "count": 2
+        },
+        {
+          "name": "Bát Chiến",
+          "count": 2
+        },
+        {
+          "name": "Đoạn Qua Đoạt Phong",
+          "count": 2
+        }
+      ],
+      "troops": "Cung Binh (15), Trường Cung (3), Kỵ Binh (1), Trường Thương (1)",
+      "statPlan": "Toàn Thống (16), 2 Tốc, Toàn Thống (3), 1 Tốc, 2 Thống (1), 2 Tốc rồi Toàn Thống (1)"
+    }
   },
   {
     "id": "dieu-thuyen",
@@ -563,7 +1022,54 @@
     "roleSource": "meta",
     "note": "Khống chế nặng đô, gây sát thương trung bình toàn trận đấu.",
     "image": "img/generals/dieu-thuyen.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "diaochan",
+      "tactics": [
+        {
+          "name": "Hết Lòng Tương Trợ",
+          "count": 6
+        },
+        {
+          "name": "Bách Chiến Bất Bại",
+          "count": 6
+        },
+        {
+          "name": "Vững Như Bàn Thạch",
+          "count": 4
+        },
+        {
+          "name": "Đúc Giáp Hạ Khiên",
+          "count": 4
+        },
+        {
+          "name": "Mặc Giáp Cầm Binh",
+          "count": 3
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 3
+        },
+        {
+          "name": "Kim Thành",
+          "count": 2
+        },
+        {
+          "name": "Đồng Lòng Vượt Khó",
+          "count": 1
+        },
+        {
+          "name": "Xả Thân Vì Nghĩa",
+          "count": 1
+        },
+        {
+          "name": "Lấy Tĩnh Chế Động",
+          "count": 1
+        }
+      ],
+      "troops": "Kỵ Binh (5), Trọng Thuẫn (2), Trường Thương (2), Trọng Kỵ (1)",
+      "statPlan": "Toàn Thống (9), Toàn Trí (2), 3 Võ, 3 Trí, 3 Tốc (1)"
+    }
   },
   {
     "id": "tao-thao",
@@ -604,7 +1110,54 @@
     "roleSource": "meta",
     "note": "1 trong 3 Vua khá dễ kiếm cũng như sử dụng nhiều khi phối đội hình với các tướng Ngụy Quốc. Có khả mix được với rất nhiều đội hình khác không riêng gì tướng Nguỵ nhờ vào việc Tháo cung cấp giảm sát thương cho team, hồi máu theo Thống Soái/Trí Lực →Phối team đa dạng!",
     "image": "img/generals/tao-thao.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "cao-cao",
+      "tactics": [
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 14
+        },
+        {
+          "name": "Thanh Nang Cấp Cứu",
+          "count": 10
+        },
+        {
+          "name": "Xả Thân Vì Nghĩa · Ảnh",
+          "count": 4
+        },
+        {
+          "name": "Mặc Giáp Cầm Binh",
+          "count": 3
+        },
+        {
+          "name": "Dồn Sức Chờ",
+          "count": 3
+        },
+        {
+          "name": "Tỏa Nhuệ Chiết Phong",
+          "count": 3
+        },
+        {
+          "name": "Chặn Đường Lương Địch",
+          "count": 2
+        },
+        {
+          "name": "Chiết Xung Ngự Vũ · Ảnh",
+          "count": 2
+        },
+        {
+          "name": "Bộ Bộ Vi Doanh",
+          "count": 2
+        },
+        {
+          "name": "Không Thành Kế",
+          "count": 2
+        }
+      ],
+      "troops": "Trọng Thuẫn (Ngật Nhiên Bất Động) (8), Thuẫn Binh (7), Thương Binh (4), Trọng Thuẫn (3)",
+      "statPlan": "Toàn Trí (24), 1 Tốc, Toàn Trí (1), Toàn Trí và 221 Thống (1)"
+    }
   },
   {
     "id": "ton-quyen",
@@ -646,7 +1199,54 @@
     "roleSource": "meta",
     "note": "1 trong 3 Vua khá dễ kiếm cũng như sử dụng nhiều khi phối đội hình với các tướng Đông Ngô. Vừa có sát thương đầu ra mạnh nếu sử dụng các chiến pháp gây st Trí lực, vừa có khả năng hỗ trợ giảm chỉ số của Địch, vừa có khả năng buff cho Đội hình →Quá hữu dụng!",
     "image": "img/generals/ton-quyen.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "sun-quan",
+      "tactics": [
+        {
+          "name": "Lửa Cháy Ngút Trời",
+          "count": 15
+        },
+        {
+          "name": "Bát Chiến",
+          "count": 8
+        },
+        {
+          "name": "Thanh Nang Cấp Cứu",
+          "count": 5
+        },
+        {
+          "name": "Nước Dìm Bảy Quân",
+          "count": 4
+        },
+        {
+          "name": "Liệu Sự Như Thần",
+          "count": 4
+        },
+        {
+          "name": "Đoạn Qua Đoạt Phong",
+          "count": 3
+        },
+        {
+          "name": "Lửa Rực Đốt Doanh",
+          "count": 2
+        },
+        {
+          "name": "Mượn Gió Bẻ Măng",
+          "count": 2
+        },
+        {
+          "name": "Gió Lành Trừ Bệnh",
+          "count": 2
+        },
+        {
+          "name": "Lập Kế",
+          "count": 2
+        }
+      ],
+      "troops": "Cung Binh (10), Trường Cung (6), Trường Thương (2), Thương Binh (1)",
+      "statPlan": "Toàn Tốc (20), Nửa Tốc nửa Trí (2), 30 Tốc rồi Toàn Trí (30) (1), Ưu tiên Trí, cộng đều (1)"
+    }
   },
   {
     "id": "hoang-cai",
@@ -687,7 +1287,42 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/hoang-cai.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "huang-gai",
+      "tactics": [
+        {
+          "name": "Thần Linh Giúp Sức",
+          "count": 7
+        },
+        {
+          "name": "Vạch Đường Chỉ Lối",
+          "count": 7
+        },
+        {
+          "name": "Vững Như Bàn Thạch",
+          "count": 2
+        },
+        {
+          "name": "Khuất Phục Quân Thù",
+          "count": 2
+        },
+        {
+          "name": "Mượn Gió Bẻ Măng",
+          "count": 1
+        },
+        {
+          "name": "Lửa Cháy Ngút Trời",
+          "count": 1
+        },
+        {
+          "name": "Kim Thành",
+          "count": 1
+        }
+      ],
+      "troops": "Kiếm Thuẫn (4), Thương Binh (1), Trường Thương (1)",
+      "statPlan": "Toàn Tốc (8)"
+    }
   },
   {
     "id": "dai-kieu",
@@ -727,7 +1362,54 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/dai-kieu.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "da-qiao",
+      "tactics": [
+        {
+          "name": "Bóc Lột Tàn Nhẫn",
+          "count": 6
+        },
+        {
+          "name": "Chặn Đường Lương Địch",
+          "count": 6
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 4
+        },
+        {
+          "name": "Lấy Tĩnh Chế Động",
+          "count": 2
+        },
+        {
+          "name": "Đúc Giáp Hạ Khiên",
+          "count": 2
+        },
+        {
+          "name": "Mặc Giáp Cầm Binh",
+          "count": 2
+        },
+        {
+          "name": "Xả Thân Vì Nghĩa",
+          "count": 2
+        },
+        {
+          "name": "Kim Thành",
+          "count": 2
+        },
+        {
+          "name": "Hết Lòng Tương Trợ",
+          "count": 1
+        },
+        {
+          "name": "Dồn Sức Chờ",
+          "count": 1
+        }
+      ],
+      "troops": "Thương Binh (4), Trường Thương (4), Trọng Kỵ (1)",
+      "statPlan": "Toàn Trí (12), Toàn Thống (1)"
+    }
   },
   {
     "id": "luu-bi",
@@ -769,7 +1451,54 @@
     "roleSource": "meta",
     "note": "1 trong 3 Vua khá dễ kiếm cũng như sử dụng nhiều khi phối đội hình với các tướng Thục Hán. Ông hoàng Hồi Phục và buff tăng Thống Soái cho cả team, có khả năng xóa 1 loại trạng thái bất lợi cho team. Nếu anh em cần tướng hồi phục thuần túy thì Bị chắc chắn không thể nào bỏ lỡ được!",
     "image": "img/generals/luu-bi.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "liu-bei",
+      "tactics": [
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 12
+        },
+        {
+          "name": "Thanh Nang Cấp Cứu",
+          "count": 7
+        },
+        {
+          "name": "Bộ Bộ Vi Doanh",
+          "count": 6
+        },
+        {
+          "name": "Hết Lòng Tương Trợ",
+          "count": 4
+        },
+        {
+          "name": "Đúc Giáp Hạ Khiên",
+          "count": 4
+        },
+        {
+          "name": "Kim Thành",
+          "count": 3
+        },
+        {
+          "name": "Mặc Giáp Cầm Binh",
+          "count": 3
+        },
+        {
+          "name": "Chí Lớn Vượt Khó",
+          "count": 2
+        },
+        {
+          "name": "Tỏa Nhuệ Chiết Phong",
+          "count": 2
+        },
+        {
+          "name": "Vạch Đường Chỉ Lối",
+          "count": 1
+        }
+      ],
+      "troops": "Thuẫn Binh (9), Trọng Thuẫn (Ngật Nhiên Bất Động) (2), Trọng Thuẫn (1), Trường Cung (1)",
+      "statPlan": "Toàn Trí (17), Trí Thống chia đều (1)"
+    }
   },
   {
     "id": "ton-sach",
@@ -810,7 +1539,42 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/ton-sach.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "sun-ce",
+      "tactics": [
+        {
+          "name": "Uy Danh Hiển Hách",
+          "count": 4
+        },
+        {
+          "name": "Thế Chẻ Tre",
+          "count": 4
+        },
+        {
+          "name": "Bát Chiến",
+          "count": 4
+        },
+        {
+          "name": "Tập Kích Thần Tốc",
+          "count": 3
+        },
+        {
+          "name": "Phá Trận Giải Vây",
+          "count": 1
+        },
+        {
+          "name": "Phá Quân Đánh Địch",
+          "count": 1
+        },
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 1
+        }
+      ],
+      "troops": "—",
+      "statPlan": "Toàn Võ (4)"
+    }
   },
   {
     "id": "ha-hau-uyen",
@@ -849,7 +1613,34 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/ha-hau-uyen.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "xiahou-yuan",
+      "tactics": [
+        {
+          "name": "Binh Quý Thần Tốc",
+          "count": 6
+        },
+        {
+          "name": "Thiết Kỵ Càn Quét",
+          "count": 5
+        },
+        {
+          "name": "Thế Chẻ Tre",
+          "count": 1
+        },
+        {
+          "name": "Uy Danh Hiển Hách",
+          "count": 1
+        },
+        {
+          "name": "Đột Kích Ngàn Dặm",
+          "count": 1
+        }
+      ],
+      "troops": "Kỵ Binh (2), Nỏ Binh (1)",
+      "statPlan": "Võ cao nhất, còn lại dồn Tốc (4), 30 Võ rồi Toàn Tốc (30) (2), 2 Tốc rồi Toàn Võ (1)"
+    }
   },
   {
     "id": "trinh-duc",
@@ -888,7 +1679,34 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/trinh-duc.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "cheng-yu",
+      "tactics": [
+        {
+          "name": "Dùng Mưu Ly Gián",
+          "count": 2
+        },
+        {
+          "name": "Giấu Mình Chờ Thời",
+          "count": 1
+        },
+        {
+          "name": "Đánh Bất Ngờ",
+          "count": 1
+        },
+        {
+          "name": "Liệu Sự Như Thần",
+          "count": 1
+        },
+        {
+          "name": "Lửa Rực Đốt Doanh",
+          "count": 1
+        }
+      ],
+      "troops": "Nỏ Binh (2)",
+      "statPlan": "1 Trí, Toàn Trí (1), Toàn Trí (1)"
+    }
   },
   {
     "id": "truong-cap",
@@ -928,7 +1746,22 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/truong-cap.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "zhang-he",
+      "tactics": [
+        {
+          "name": "Thế Chẻ Tre",
+          "count": 1
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 1
+        }
+      ],
+      "troops": "Trọng Kỵ (1)",
+      "statPlan": "Toàn Võ (1)"
+    }
   },
   {
     "id": "truong-bao",
@@ -1004,7 +1837,22 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/bang-duc.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "pang-de",
+      "tactics": [
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 2
+        },
+        {
+          "name": "Uy Danh Hiển Hách",
+          "count": 2
+        }
+      ],
+      "troops": "Kỵ Binh (1), Khinh Kỵ (1)",
+      "statPlan": "Toàn Võ (2)"
+    }
   },
   {
     "id": "thai-su-tu",
@@ -1044,7 +1892,26 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/thai-su-tu.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "taishi-ci",
+      "tactics": [
+        {
+          "name": "Binh Quý Thần Tốc",
+          "count": 1
+        },
+        {
+          "name": "Quét Sạch Quân Thù",
+          "count": 1
+        },
+        {
+          "name": "Tập Kích Bất Ngờ",
+          "count": 1
+        }
+      ],
+      "troops": "—",
+      "statPlan": "Toàn Võ (1)"
+    }
   },
   {
     "id": "ly-nho",
@@ -1203,7 +2070,30 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/dien-vi.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "dian-wei",
+      "tactics": [
+        {
+          "name": "Dũng Cảm Vô Song",
+          "count": 6
+        },
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 4
+        },
+        {
+          "name": "Dũng Quán Tam Quân",
+          "count": 3
+        },
+        {
+          "name": "Vững Như Bàn Thạch",
+          "count": 1
+        }
+      ],
+      "troops": "Thương Binh (2), Trường Thương (1)",
+      "statPlan": "222 Thống, còn lại dồn Võ (3), 1 Thống, 1 Võ (2), 1 Thống, Toàn Võ (1)"
+    }
   },
   {
     "id": "ha-hau-don",
@@ -1242,7 +2132,42 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/ha-hau-don.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "xiahou-dun",
+      "tactics": [
+        {
+          "name": "Bóc Lột Tàn Nhẫn",
+          "count": 4
+        },
+        {
+          "name": "Hết Lòng Tương Trợ",
+          "count": 4
+        },
+        {
+          "name": "Vững Như Bàn Thạch",
+          "count": 1
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 1
+        },
+        {
+          "name": "Đúc Giáp Hạ Khiên",
+          "count": 1
+        },
+        {
+          "name": "Vững Như Thành Đồng",
+          "count": 1
+        },
+        {
+          "name": "Đạo Phong Ẩm Huyết",
+          "count": 1
+        }
+      ],
+      "troops": "Kỵ Binh (2), Trọng Kỵ (2), Thuẫn Binh (1)",
+      "statPlan": "Toàn Thống (4), 1 Thống, Toàn Thống (1)"
+    }
   },
   {
     "id": "tu-thinh",
@@ -1281,7 +2206,54 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/tu-thinh.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "xu-sheng",
+      "tactics": [
+        {
+          "name": "Đúc Giáp Hạ Khiên",
+          "count": 5
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 4
+        },
+        {
+          "name": "Vững Như Thành Đồng",
+          "count": 3
+        },
+        {
+          "name": "Khinh Trang Chi Viện",
+          "count": 2
+        },
+        {
+          "name": "Vững Như Bàn Thạch",
+          "count": 2
+        },
+        {
+          "name": "Chí Lớn Vượt Khó",
+          "count": 1
+        },
+        {
+          "name": "Mặc Giáp Cầm Binh",
+          "count": 1
+        },
+        {
+          "name": "Xả Thân Vì Nghĩa",
+          "count": 1
+        },
+        {
+          "name": "Biết Người Khéo Dùng",
+          "count": 1
+        },
+        {
+          "name": "Vườn Không Nhà Trống",
+          "count": 1
+        }
+      ],
+      "troops": "Trọng Thuẫn (Ngật Nhiên Bất Động) (5), Thương Binh (1), Thuẫn Binh (1)",
+      "statPlan": "Toàn Thống (9)"
+    }
   },
   {
     "id": "trinh-pho",
@@ -1399,7 +2371,54 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/tao-nhan.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "cao-ren",
+      "tactics": [
+        {
+          "name": "Mặc Giáp Cầm Binh",
+          "count": 4
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 2
+        },
+        {
+          "name": "Hết Lòng Tương Trợ",
+          "count": 2
+        },
+        {
+          "name": "Vững Như Thành Đồng",
+          "count": 2
+        },
+        {
+          "name": "Bộ Bộ Vi Doanh",
+          "count": 2
+        },
+        {
+          "name": "Tỏa Nhuệ Chiết Phong",
+          "count": 2
+        },
+        {
+          "name": "Dồn Sức Chờ",
+          "count": 1
+        },
+        {
+          "name": "Vạch Đường Chỉ Lối",
+          "count": 1
+        },
+        {
+          "name": "Bách Chiến Bất Bại",
+          "count": 1
+        },
+        {
+          "name": "Xả Thân Vì Nghĩa",
+          "count": 1
+        }
+      ],
+      "troops": "Thương Binh (4), Trọng Thuẫn (Ngật Nhiên Bất Động) (3), Thuẫn Binh (1), Trọng Thuẫn (1)",
+      "statPlan": "Toàn Thống (8), Toàn Trí (1)"
+    }
   },
   {
     "id": "dang-ngai",
@@ -1436,7 +2455,22 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/dang-ngai.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "deng-ai",
+      "tactics": [
+        {
+          "name": "Dồn Sức Chờ",
+          "count": 2
+        },
+        {
+          "name": "Thanh Nang Cấp Cứu",
+          "count": 2
+        }
+      ],
+      "troops": "Thương Binh (1), Mâu Binh (1)",
+      "statPlan": "Toàn Trí (2)"
+    }
   },
   {
     "id": "hoang-nguyet-anh",
@@ -1475,7 +2509,42 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/hoang-nguyet-anh.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "huang-yueying",
+      "tactics": [
+        {
+          "name": "Xả Thân Vì Nghĩa",
+          "count": 4
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 4
+        },
+        {
+          "name": "Mặc Giáp Cầm Binh",
+          "count": 3
+        },
+        {
+          "name": "Bách Chiến Bất Bại",
+          "count": 1
+        },
+        {
+          "name": "Kim Thành",
+          "count": 1
+        },
+        {
+          "name": "Dồn Sức Chờ",
+          "count": 1
+        },
+        {
+          "name": "Vạch Đường Chỉ Lối",
+          "count": 1
+        }
+      ],
+      "troops": "Cung Binh (1), Trường Cung (1), Trọng Kỵ (1)",
+      "statPlan": "Toàn Trí (4)"
+    }
   },
   {
     "id": "thai-van-co",
@@ -1514,7 +2583,54 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/thai-van-co.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "cai-wenji",
+      "tactics": [
+        {
+          "name": "Gió Lành Trừ Bệnh",
+          "count": 2
+        },
+        {
+          "name": "Thanh Nang Cấp Cứu",
+          "count": 2
+        },
+        {
+          "name": "Liệu Sự Như Thần",
+          "count": 2
+        },
+        {
+          "name": "Chiến pháp trị liệu bất kỳ",
+          "count": 1
+        },
+        {
+          "name": "Chiến pháp sát thương mưu lược bất kỳ",
+          "count": 1
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 1
+        },
+        {
+          "name": "Khinh Trang Chi Viện",
+          "count": 1
+        },
+        {
+          "name": "Một Kế Quyết Thắng",
+          "count": 1
+        },
+        {
+          "name": "Khuất Phục Quân Thù",
+          "count": 1
+        },
+        {
+          "name": "Bó Tay Bất Lực",
+          "count": 1
+        }
+      ],
+      "troops": "Cung Binh (3), Trường Thương (1)",
+      "statPlan": "30 Tốc rồi Toàn Trí (30) (2), Toàn Trí (2), 35 Tốc rồi Toàn Trí (35) (1), 35 Tốc rồi Toàn Trí (1)"
+    }
   },
   {
     "id": "lo-tuc",
@@ -1554,7 +2670,38 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/lo-tuc.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "lu-su",
+      "tactics": [
+        {
+          "name": "Biết Người Khéo Dùng",
+          "count": 2
+        },
+        {
+          "name": "Vững Như Bàn Thạch",
+          "count": 2
+        },
+        {
+          "name": "Liệu Sự Như Thần",
+          "count": 2
+        },
+        {
+          "name": "Lửa Rực Đốt Doanh",
+          "count": 1
+        },
+        {
+          "name": "Thần Linh Giúp Sức",
+          "count": 1
+        },
+        {
+          "name": "Vạch Đường Chỉ Lối",
+          "count": 1
+        }
+      ],
+      "troops": "Trường Cung (3)",
+      "statPlan": "Toàn Tốc (4)"
+    }
   },
   {
     "id": "tieu-kieu",
@@ -1594,7 +2741,54 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/tieu-kieu.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "xiao-qiao",
+      "tactics": [
+        {
+          "name": "Liệu Sự Như Thần",
+          "count": 4
+        },
+        {
+          "name": "Bát Chiến",
+          "count": 2
+        },
+        {
+          "name": "Chí Lớn Vượt Khó",
+          "count": 2
+        },
+        {
+          "name": "Bó Tay Bất Lực",
+          "count": 2
+        },
+        {
+          "name": "Lửa Rực Đốt Doanh",
+          "count": 2
+        },
+        {
+          "name": "Kỳ Môn Độn Giáp",
+          "count": 1
+        },
+        {
+          "name": "Dùng Mưu Ly Gián",
+          "count": 1
+        },
+        {
+          "name": "Lập Kế",
+          "count": 1
+        },
+        {
+          "name": "Khuất Phục Quân Thù",
+          "count": 1
+        },
+        {
+          "name": "Thanh Nang Cấp Cứu",
+          "count": 1
+        }
+      ],
+      "troops": "Cung Binh (2), Trường Cung (1)",
+      "statPlan": "Toàn Tốc (5)"
+    }
   },
   {
     "id": "hoa-da",
@@ -1711,7 +2905,42 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/truong-lieu.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "zhang-liao",
+      "tactics": [
+        {
+          "name": "Thừa Cơ Xâm Nhập",
+          "count": 4
+        },
+        {
+          "name": "Đánh Bất Ngờ",
+          "count": 4
+        },
+        {
+          "name": "Thế Chẻ Tre",
+          "count": 2
+        },
+        {
+          "name": "Uy Danh Hiển Hách",
+          "count": 2
+        },
+        {
+          "name": "Thiết Kỵ Càn Quét",
+          "count": 2
+        },
+        {
+          "name": "Binh Quý Thần Tốc",
+          "count": 1
+        },
+        {
+          "name": "Vạn Quân Tích Dịch",
+          "count": 1
+        }
+      ],
+      "troops": "Kỵ Binh (5), Khinh Kỵ (2), Nỏ Binh (1)",
+      "statPlan": "Toàn Tốc (4), Toàn Võ (1), 20 Tốc rồi Toàn Võ (20) (1), 15 Tốc rồi Toàn Võ (15) (1)"
+    }
   },
   {
     "id": "vu-cam",
@@ -1790,7 +3019,30 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/tu-hoang.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "xu-huang",
+      "tactics": [
+        {
+          "name": "Uy Danh Hiển Hách",
+          "count": 2
+        },
+        {
+          "name": "Trảm Tướng Đoạt Cờ",
+          "count": 2
+        },
+        {
+          "name": "Thần Linh Giúp Sức",
+          "count": 1
+        },
+        {
+          "name": "Nước Dìm Bảy Quân",
+          "count": 1
+        }
+      ],
+      "troops": "Khinh Kỵ (2)",
+      "statPlan": "Toàn Tốc (1), 201 Tốc rồi Toàn Võ (1)"
+    }
   },
   {
     "id": "tuan-uc",
@@ -1829,7 +3081,54 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/tuan-uc.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "xun-yu",
+      "tactics": [
+        {
+          "name": "Thanh Nang Cấp Cứu",
+          "count": 6
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 5
+        },
+        {
+          "name": "Chiết Xung Ngự Vũ",
+          "count": 5
+        },
+        {
+          "name": "Gió Lành Trừ Bệnh",
+          "count": 4
+        },
+        {
+          "name": "Liệu Sự Như Thần",
+          "count": 3
+        },
+        {
+          "name": "Cuồng Phong Nổi Lên",
+          "count": 3
+        },
+        {
+          "name": "Lửa Cháy Ngút Trời",
+          "count": 2
+        },
+        {
+          "name": "Lửa Rực Đốt Doanh",
+          "count": 2
+        },
+        {
+          "name": "Biến Hóa Khôn Lường",
+          "count": 2
+        },
+        {
+          "name": "Thu Quân Nghỉ Ngơi",
+          "count": 2
+        }
+      ],
+      "troops": "Cung Binh (6), Trường Cung (4), Trọng Thuẫn (Ngật Nhiên Bất Động) (1), Trọng Thuẫn (1)",
+      "statPlan": "Toàn Trí (6), 2 Trí, Toàn Trí (3), 3 Thống, Toàn Trí (2), 2 Tốc, Toàn Trí (1)"
+    }
   },
   {
     "id": "chan-co",
@@ -1946,7 +3245,38 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/ton-kien.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "sun-jian",
+      "tactics": [
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 1
+        },
+        {
+          "name": "Chí Lớn Vượt Khó",
+          "count": 1
+        },
+        {
+          "name": "Đột Kích Linh Hoạt",
+          "count": 1
+        },
+        {
+          "name": "Nước Dìm Bảy Quân",
+          "count": 1
+        },
+        {
+          "name": "Vững Như Bàn Thạch",
+          "count": 1
+        },
+        {
+          "name": "Khuất Phục Quân Thù",
+          "count": 1
+        }
+      ],
+      "troops": "Kiếm Thuẫn (Bộ Bộ Vi Doanh) (1), Thuẫn Binh (1)",
+      "statPlan": "Toàn Tốc (1), 25 Tốc rồi Toàn Võ (25) (1), Nửa Tốc nửa Thống (1)"
+    }
   },
   {
     "id": "nhan-luong",
@@ -2024,7 +3354,22 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/van-xu.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "wen-chou",
+      "tactics": [
+        {
+          "name": "Thiết Kỵ Càn Quét",
+          "count": 1
+        },
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 1
+        }
+      ],
+      "troops": "Trường Cung (1)",
+      "statPlan": "Toàn Võ (1)"
+    }
   },
   {
     "id": "hoa-hung",
@@ -2102,7 +3447,26 @@
     "roleSource": "meta",
     "note": "",
     "image": "img/generals/tu-thu.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "xu-shu",
+      "tactics": [
+        {
+          "name": "Văn Võ Song Toàn (Hán Việt)",
+          "count": 2
+        },
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 1
+        },
+        {
+          "name": "Thần Linh Giúp Sức",
+          "count": 1
+        }
+      ],
+      "troops": "Kỵ Binh (2)",
+      "statPlan": "Toàn Trí (1), Cộng ít Tốc rồi Toàn Trí (1)"
+    }
   },
   {
     "id": "quan-binh",
@@ -2255,7 +3619,42 @@
     "roleSource": "suy ra",
     "note": "",
     "image": "img/generals/chu-thai.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "zhou-tai",
+      "tactics": [
+        {
+          "name": "Bóc Lột Tàn Nhẫn",
+          "count": 5
+        },
+        {
+          "name": "Đạo Phong Ẩm Huyết",
+          "count": 3
+        },
+        {
+          "name": "Vững Như Thành Đồng",
+          "count": 2
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 1
+        },
+        {
+          "name": "Lấy Tĩnh Chế Động",
+          "count": 1
+        },
+        {
+          "name": "Đồng Lòng Vượt Khó",
+          "count": 1
+        },
+        {
+          "name": "Như Tắm Gió Xuân",
+          "count": 1
+        }
+      ],
+      "troops": "Trường Cung (2), Cung Binh (2), Trọng Kỵ (1), Thương Binh (1)",
+      "statPlan": "Toàn Thống (6)"
+    }
   },
   {
     "id": "tuan-du",
@@ -2333,14 +3732,49 @@
     "roleSource": "suy ra",
     "note": "",
     "image": "img/generals/gia-hu.jpg",
-    "needsReview": false
+    "needsReview": false,
+    "usage": {
+      "wiki": "jia-xu",
+      "tactics": [
+        {
+          "name": "Chặn Đường Lương Địch",
+          "count": 4
+        },
+        {
+          "name": "Bóc Lột Tàn Nhẫn",
+          "count": 3
+        },
+        {
+          "name": "Cuồng Phong Nổi Lên",
+          "count": 1
+        },
+        {
+          "name": "Mượn Lực Thiên Tai",
+          "count": 1
+        },
+        {
+          "name": "Lửa Cháy Ngút Trời",
+          "count": 1
+        },
+        {
+          "name": "Lửa Rực Đốt Doanh",
+          "count": 1
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 1
+        }
+      ],
+      "troops": "Trường Cung (2), Nỏ Binh (1), Cung Binh (1)",
+      "statPlan": "Toàn Trí (4), Toàn Thống (1)"
+    }
   },
   {
     "id": "truong-luong",
     "nameVi": "Trương Lương",
     "nameCn": "",
     "season": 1,
-    "faction": null,
+    "faction": "Quần",
     "troopTypes": [],
     "quality": "",
     "stats": {
@@ -2361,20 +3795,63 @@
         "growth": 0
       }
     },
-    "selfTacticId": "",
+    "selfTacticId": "self-truong-luong",
     "bondIds": [],
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
     "image": "img/generals/truong-luong.png",
-    "needsReview": true
+    "needsReview": true,
+    "usage": {
+      "wiki": "zhang-liang",
+      "tactics": [
+        {
+          "name": "Uy Danh Hiển Hách",
+          "count": 3
+        },
+        {
+          "name": "Bát Chiến",
+          "count": 2
+        },
+        {
+          "name": "Trảm Tướng Đoạt Cờ",
+          "count": 2
+        },
+        {
+          "name": "Nước Dìm Bảy Quân",
+          "count": 2
+        },
+        {
+          "name": "Vững Như Bàn Thạch",
+          "count": 1
+        },
+        {
+          "name": "Tập Kích Thần Tốc",
+          "count": 1
+        },
+        {
+          "name": "Thế Chẻ Tre",
+          "count": 1
+        },
+        {
+          "name": "Càng Thắng Càng Mạnh",
+          "count": 1
+        },
+        {
+          "name": "Vượt Khó Diệt Địch",
+          "count": 1
+        }
+      ],
+      "troops": "Thuẫn Binh (2)",
+      "statPlan": "Toàn Võ (4)"
+    }
   },
   {
     "id": "chan-lac",
     "nameVi": "Chân Lạc",
     "nameCn": "",
     "season": 1,
-    "faction": null,
+    "faction": "Ngụy",
     "troopTypes": [],
     "quality": "",
     "stats": {
@@ -2395,20 +3872,67 @@
         "growth": 0
       }
     },
-    "selfTacticId": "",
+    "selfTacticId": "self-chan-lac",
     "bondIds": [],
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
     "image": "img/generals/chan-lac.jpg",
-    "needsReview": true
+    "needsReview": true,
+    "usage": {
+      "wiki": "zhen-luo",
+      "tactics": [
+        {
+          "name": "Xả Thân Vì Nghĩa",
+          "count": 5
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 5
+        },
+        {
+          "name": "Khinh Trang Chi Viện",
+          "count": 2
+        },
+        {
+          "name": "Thanh Nang Cấp Cứu",
+          "count": 2
+        },
+        {
+          "name": "Chặn Đường Lương Địch",
+          "count": 2
+        },
+        {
+          "name": "Kim Thành",
+          "count": 2
+        },
+        {
+          "name": "Bách Chiến Bất Bại",
+          "count": 2
+        },
+        {
+          "name": "Cuồng Phong Nổi Lên",
+          "count": 1
+        },
+        {
+          "name": "Đúc Giáp Hạ Khiên",
+          "count": 1
+        },
+        {
+          "name": "Chí Lớn Vượt Khó",
+          "count": 1
+        }
+      ],
+      "troops": "Trường Cung (8), Cung Binh (2)",
+      "statPlan": "Toàn Trí (10)"
+    }
   },
   {
     "id": "tran-cung",
     "nameVi": "Trần Cung",
     "nameCn": "",
     "season": 2,
-    "faction": null,
+    "faction": "Quần",
     "troopTypes": [],
     "quality": "",
     "stats": {
@@ -2429,20 +3953,47 @@
         "growth": 0
       }
     },
-    "selfTacticId": "",
+    "selfTacticId": "self-tran-cung",
     "bondIds": [],
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
     "image": "img/generals/tran-cung.jpg",
-    "needsReview": true
+    "needsReview": true,
+    "usage": {
+      "wiki": "chen-gong",
+      "tactics": [
+        {
+          "name": "Xả Thân Vì Nghĩa",
+          "count": 2
+        },
+        {
+          "name": "Mặc Giáp Cầm Binh",
+          "count": 2
+        },
+        {
+          "name": "Liệu Sự Như Thần",
+          "count": 1
+        },
+        {
+          "name": "Bách Chiến Bất Bại",
+          "count": 1
+        },
+        {
+          "name": "Chí Lớn Vượt Khó",
+          "count": 1
+        }
+      ],
+      "troops": "Trường Cung (3)",
+      "statPlan": "Toàn Thống (1), Cao hơn Lã Bố 40 Tốc (40) (1), Toàn Trí (1)"
+    }
   },
   {
     "id": "luc-ton",
     "nameVi": "Lục Tốn",
     "nameCn": "",
     "season": 2,
-    "faction": null,
+    "faction": "Ngô",
     "troopTypes": [],
     "quality": "",
     "stats": {
@@ -2463,20 +4014,63 @@
         "growth": 0
       }
     },
-    "selfTacticId": "",
+    "selfTacticId": "self-luc-ton",
     "bondIds": [],
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
     "image": "img/generals/luc-ton.jpg",
-    "needsReview": true
+    "needsReview": true,
+    "usage": {
+      "wiki": "lu-xun",
+      "tactics": [
+        {
+          "name": "Hiểu Rõ Thực Hư",
+          "count": 16
+        },
+        {
+          "name": "Giấu Mình Chờ Thời",
+          "count": 11
+        },
+        {
+          "name": "Càng Thắng Càng Mạnh · Ảnh",
+          "count": 6
+        },
+        {
+          "name": "Càng Thắng Càng Mạnh",
+          "count": 5
+        },
+        {
+          "name": "Kỳ Môn Độn Giáp",
+          "count": 3
+        },
+        {
+          "name": "Bóc Lột Tàn Nhẫn",
+          "count": 3
+        },
+        {
+          "name": "Lửa Cháy Ngút Trời",
+          "count": 1
+        },
+        {
+          "name": "Đánh Bất Ngờ",
+          "count": 1
+        },
+        {
+          "name": "Cơ Biến Vô Cùng",
+          "count": 1
+        }
+      ],
+      "troops": "Nỏ Binh (10), Cung Binh (2), Thương Binh (1)",
+      "statPlan": "Toàn Trí (18), 1 Trí, Toàn Trí (1), 10 Tốc rồi Toàn Trí (10) (1), 1 Thống, 1 Trí (1)"
+    }
   },
   {
     "id": "ma-van-loc",
     "nameVi": "Mã Vân Lộc",
     "nameCn": "",
     "season": 2,
-    "faction": null,
+    "faction": "Thục",
     "troopTypes": [],
     "quality": "",
     "stats": {
@@ -2497,20 +4091,47 @@
         "growth": 0
       }
     },
-    "selfTacticId": "",
+    "selfTacticId": "self-ma-van-loc",
     "bondIds": [],
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
     "image": "img/generals/ma-van-loc.jpg",
-    "needsReview": true
+    "needsReview": true,
+    "usage": {
+      "wiki": "ma-yunlu",
+      "tactics": [
+        {
+          "name": "Thiết Kỵ Càn Quét",
+          "count": 8
+        },
+        {
+          "name": "Không Thể Ngăn Chặn",
+          "count": 4
+        },
+        {
+          "name": "Dáng Vẻ Dũng Mãnh",
+          "count": 2
+        },
+        {
+          "name": "Binh Quý Thần Tốc",
+          "count": 1
+        },
+        {
+          "name": "Không Thể Ngăn Chặn · Ảnh",
+          "count": 1
+        }
+      ],
+      "troops": "Khinh Kỵ (3), Kỵ Binh (2), Thuẫn Binh (1)",
+      "statPlan": "Toàn Võ (3), 225 Tốc, còn lại dồn Võ (2), 15 Tốc rồi Toàn Võ (15) (1), 1 Võ (1)"
+    }
   },
   {
     "id": "luc-khang",
     "nameVi": "Lục Kháng",
     "nameCn": "",
     "season": 2,
-    "faction": null,
+    "faction": "Ngô",
     "troopTypes": [],
     "quality": "",
     "stats": {
@@ -2544,7 +4165,7 @@
     "nameVi": "Điền Phong",
     "nameCn": "",
     "season": 2,
-    "faction": null,
+    "faction": "Quần",
     "troopTypes": [],
     "quality": "",
     "stats": {
@@ -2565,13 +4186,44 @@
         "growth": 0
       }
     },
-    "selfTacticId": "",
+    "selfTacticId": "self-dien-phong",
     "bondIds": [],
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
     "image": "img/generals/dien-phong.jpg",
-    "needsReview": true
+    "needsReview": true,
+    "usage": {
+      "wiki": "tian-feng",
+      "tactics": [
+        {
+          "name": "Lập Kế",
+          "count": 1
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 1
+        },
+        {
+          "name": "Quần Nhận Tranh Phong",
+          "count": 1
+        },
+        {
+          "name": "Xả Thân Vì Nghĩa",
+          "count": 1
+        },
+        {
+          "name": "Thần Linh Giúp Sức",
+          "count": 1
+        },
+        {
+          "name": "Vạch Đường Chỉ Lối",
+          "count": 1
+        }
+      ],
+      "troops": "Trường Cung (1), Thuẫn Binh (1), Kiếm Thuẫn (1)",
+      "statPlan": "Toàn Tốc (3)"
+    }
   },
   {
     "id": "ton-kien-truyen",
@@ -2646,7 +4298,7 @@
     "nameVi": "Nhạc Tiến",
     "nameCn": "",
     "season": 3,
-    "faction": null,
+    "faction": "Ngụy",
     "troopTypes": [],
     "quality": "",
     "stats": {
@@ -2667,20 +4319,47 @@
         "growth": 0
       }
     },
-    "selfTacticId": "",
+    "selfTacticId": "self-nhac-tien",
     "bondIds": [],
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
     "image": "img/generals/nhac-tien.jpg",
-    "needsReview": true
+    "needsReview": true,
+    "usage": {
+      "wiki": "yue-jin",
+      "tactics": [
+        {
+          "name": "Bát Chiến",
+          "count": 7
+        },
+        {
+          "name": "Chí Lớn Vượt Khó",
+          "count": 5
+        },
+        {
+          "name": "Vạch Đường Chỉ Lối",
+          "count": 2
+        },
+        {
+          "name": "Binh Quý Thần Tốc",
+          "count": 1
+        },
+        {
+          "name": "Lửa Cháy Ngút Trời",
+          "count": 1
+        }
+      ],
+      "troops": "Trường Thương (3), Trọng Kỵ (2), Trường Cung / Trường Thương (1), Trọng Kỵ / Trường Thương (1)",
+      "statPlan": "Toàn Tốc (7), Toàn Tốc, 1 Tốc (1)"
+    }
   },
   {
     "id": "tu-ma-y",
     "nameVi": "Tư Mã Ý",
     "nameCn": "",
     "season": 3,
-    "faction": null,
+    "faction": "Ngụy",
     "troopTypes": [],
     "quality": "",
     "stats": {
@@ -2701,20 +4380,55 @@
         "growth": 0
       }
     },
-    "selfTacticId": "",
+    "selfTacticId": "self-tu-ma-y",
     "bondIds": [],
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
     "image": "img/generals/tu-ma-y.jpg",
-    "needsReview": true
+    "needsReview": true,
+    "usage": {
+      "wiki": "sima-yi",
+      "tactics": [
+        {
+          "name": "Hiểu Rõ Thực Hư",
+          "count": 6
+        },
+        {
+          "name": "Sét Đánh Trên Đầu",
+          "count": 4
+        },
+        {
+          "name": "Càng Thắng Càng Mạnh",
+          "count": 3
+        },
+        {
+          "name": "Biến Hóa Khôn Lường",
+          "count": 3
+        },
+        {
+          "name": "Tiềm Long Tại Uyên",
+          "count": 2
+        },
+        {
+          "name": "Trừng Tiền Tễ Hậu",
+          "count": 1
+        },
+        {
+          "name": "Vị Vũ Trù Mâu",
+          "count": 1
+        }
+      ],
+      "troops": "Kiếm Thuẫn (4), Thuẫn Binh (2), Trường Thương / Kiếm Thuẫn (1)",
+      "statPlan": "Toàn Trí (4), 1 Trí, Toàn Trí (2), 2 Thống, Toàn Trí (1)"
+    }
   },
   {
     "id": "cam-phu-nhan",
     "nameVi": "Cam Phu Nhân",
     "nameCn": "",
     "season": 3,
-    "faction": null,
+    "faction": "Thục",
     "troopTypes": [],
     "quality": "",
     "stats": {
@@ -2735,20 +4449,67 @@
         "growth": 0
       }
     },
-    "selfTacticId": "",
+    "selfTacticId": "self-cam-phu-nhan",
     "bondIds": [],
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
     "image": "img/generals/cam-phu-nhan.jpg",
-    "needsReview": true
+    "needsReview": true,
+    "usage": {
+      "wiki": "lady-gan",
+      "tactics": [
+        {
+          "name": "Kim Thành",
+          "count": 8
+        },
+        {
+          "name": "Né Tránh Nhuệ Khí",
+          "count": 3
+        },
+        {
+          "name": "Đồng Lòng Vượt Khó",
+          "count": 2
+        },
+        {
+          "name": "Khinh Trang Chi Viện",
+          "count": 2
+        },
+        {
+          "name": "Bộ Bộ Vi Doanh",
+          "count": 2
+        },
+        {
+          "name": "Chặn Đường Lương Địch",
+          "count": 1
+        },
+        {
+          "name": "Chí Lớn Vượt Khó",
+          "count": 1
+        },
+        {
+          "name": "Không Thành Kế",
+          "count": 1
+        },
+        {
+          "name": "Chiết Xung Ngự Vũ · Ảnh",
+          "count": 1
+        },
+        {
+          "name": "Chiết Xung Ngự Vũ",
+          "count": 1
+        }
+      ],
+      "troops": "Trường Cung (2), Trường Thương (2), Cung Binh (1)",
+      "statPlan": "Toàn Trí (8), 3 Thống, Toàn Trí (1)"
+    }
   },
   {
     "id": "cong-ton-toan",
     "nameVi": "Công Tôn Toản",
     "nameCn": "",
     "season": 3,
-    "faction": null,
+    "faction": "Quần",
     "troopTypes": [],
     "quality": "",
     "stats": {
@@ -2769,12 +4530,51 @@
         "growth": 0
       }
     },
-    "selfTacticId": "",
+    "selfTacticId": "self-cong-ton-toan",
     "bondIds": [],
     "tier": null,
     "role": "DPS",
     "roleSource": "suy ra",
     "image": "img/generals/cong-ton-toan.jpg",
-    "needsReview": true
+    "needsReview": true,
+    "usage": {
+      "wiki": "gongsun-zan",
+      "tactics": [
+        {
+          "name": "Binh Quý Thần Tốc",
+          "count": 5
+        },
+        {
+          "name": "Vận Trí Phô Mưu",
+          "count": 3
+        },
+        {
+          "name": "Đuổi Giặc Cùng Đường",
+          "count": 2
+        },
+        {
+          "name": "Mưu Đánh Kho Lương",
+          "count": 2
+        },
+        {
+          "name": "Thừa Cơ Lẻn Vào",
+          "count": 1
+        },
+        {
+          "name": "Càng Thắng Càng Mạnh",
+          "count": 1
+        },
+        {
+          "name": "Đột Kích Linh Hoạt",
+          "count": 1
+        },
+        {
+          "name": "Nước Dìm Bảy Quân",
+          "count": 1
+        }
+      ],
+      "troops": "Kỵ Binh (3), Nỏ Binh (2), Cung Binh (1)",
+      "statPlan": "Toàn Tốc (5), 2 Trí rồi Toàn Tốc (1)"
+    }
   }
 ]
