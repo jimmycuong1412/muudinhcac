@@ -11,7 +11,7 @@
     "test": "vitest run",
     "db:migrate:local": "wrangler d1 execute DB --local --file=migrations/0001_init.sql",
     "dev:pages": "wrangler pages dev dist --d1=DB",
-    "deploy": "wrangler pages deploy dist"
+    "deploy": "wrangler pages deploy dist --project-name muudinh --branch team-builder"
   },
   "dependencies": {
     "react": "^19.3.1",

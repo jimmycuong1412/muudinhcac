@@ -87,10 +87,10 @@ tự xác nhận từng lệnh. Cần Node.js ≥ 22.
 
 4. **Deploy web + Functions:**
    ```bash
-   npm run deploy        # = npx wrangler pages deploy dist
+   npm run deploy        # đưa lên dự án muudinh (muudinh.pages.dev)
    # (chạy `npm run build` trước nếu ./dist chưa mới nhất)
    ```
-   Lần đầu Wrangler sẽ hỏi tạo Pages project `team-builder` — xác nhận. Trang chạy ở `*.pages.dev`.
+   Trang chính chạy ở https://muudinh.pages.dev (Pages project `muudinh`, nhánh production `team-builder`).
 
 ---
 
