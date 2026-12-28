@@ -20,7 +20,7 @@ Một thành viên gửi link nhờ người khác ghép đội giúp, dựa tr�
 - Xoá được một bộ đội, hoặc xoá cả phiếu (link hết tác dụng).
 
 **Link chia sẻ** là `/nho-ghep/<id>` (không dùng dấu #, vì ứng dụng nhắn tin không gửi phần sau #
-lên máy chủ). Xem trước hiện "Hãy giúp <tên> ghép đội"; mở ra thì chuyển vào `#/nho-ghep/<id>`.
+lên máy chủ). Tiêu đề xem trước là "Hãy giúp <tên> ghép đội" (Messenger không hiện dòng mô tả); mở ra thì chuyển vào `#/nho-ghep/<id>`.
 Ai có link đều thấy tên người nhờ ở phần xem trước, không cần đăng nhập.
 
 ## Người giúp

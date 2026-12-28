@@ -493,6 +493,24 @@ describe('kho tướng và kho chiến pháp tách riêng', () => {
     expect(screen.getByTestId('inv-general-quan-vu')).toBeInTheDocument()
   })
 
+  it('kho chiến pháp không liệt kê, không đếm chiến pháp tự mang', async () => {
+    const store = createStore({ profile: { id: 'A', name: 'A', isAdmin: false } })
+    const mixed = [
+      { id: 'hoa-cong', nameVi: 'Hoả Công', isSelfOnly: false },
+      { id: 'thuy-cong', nameVi: 'Thuỷ Công', isSelfOnly: false },
+      { id: 'tu-mang', nameVi: 'Long Đảm', isSelfOnly: true },
+    ] as unknown as Parameters<typeof Profile>[0]['tactics']
+    vi.mocked(api.getToken).mockReturnValue('tok')
+    // Kho lưu từ trước có thể còn ghi "thiếu" một chiến pháp tự mang: không được làm lệch số đếm.
+    vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: ['hoa-cong', 'tu-mang'] })
+    render(<Profile store={store} view="tactics" generals={generals} tactics={mixed} />)
+    await act(async () => {})
+
+    expect(screen.getByTestId('inv-tactic-hoa-cong')).toBeInTheDocument()
+    expect(screen.queryByTestId('inv-tactic-tu-mang')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('Chiến pháp (1/2)')
+  })
+
   it('kho chiến pháp chỉ có chiến pháp', async () => {
     await show('tactics')
     expect(title()).toBe('Kho chiến pháp của A')

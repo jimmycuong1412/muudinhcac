@@ -58,7 +58,9 @@ export function Profile({
   const view = requestedView === 'manage' ? 'generals' : requestedView
   const allGenerals = useGameDataOr(generalsProp, (d) => d.generals)
   const generals = useMemo(() => visibleGenerals(allGenerals), [allGenerals])
-  const tactics = useGameDataOr(tacticsProp, (d) => d.tactics)
+  const allTactics = useGameDataOr(tacticsProp, (d) => d.tactics)
+  // Chiến pháp tự mang đi liền với tướng, không phải thứ để đánh dấu trong kho.
+  const tactics = useMemo(() => allTactics.filter((t) => !t.isSelfOnly), [allTactics])
   const [profile, setProfileState] = useState(() => store.get().profile)
 
   // Đồng bộ profile cục bộ ↔ store.
@@ -356,7 +358,8 @@ function InventoryScreen({ store, name, generals, tactics, view, onClosePin }: I
   // Đếm trên tướng đang hiện: kho đã lưu có thể còn ghi "thiếu" tướng tạm ẩn.
   const ownedGeneralCount = ownedCount(allGeneralIds)
   const allTacticIds = useMemo(() => tactics.map((t) => t.id), [tactics])
-  const ownedTacticCount = allTacticIds.length - missingTacticSet.size
+  // Như phía tướng: kho đã lưu có thể còn ghi "thiếu" chiến pháp không liệt kê ở đây.
+  const ownedTacticCount = allTacticIds.filter((id) => !missingTacticSet.has(id)).length
 
   /**
    * Lưu kho (chiều THIẾU) lên máy chủ. Luôn gửi CẢ generals LẪN tactics để không

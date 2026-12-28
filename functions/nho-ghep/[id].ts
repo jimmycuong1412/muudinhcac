@@ -23,9 +23,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
   // Phiếu đã xoá: vào thẳng trang, ở đó báo lỗi.
   if (!owner) return new Response(null, { status: 302, headers: { Location: target } });
 
-  const { origin, pathname } = new URL(request.url);
-  const title = 'Mưu Định Các – Đội hình meta Mưu Định Thiên Hạ';
-  const description = escapeHtml(`Hãy giúp ${owner.name} ghép đội`);
+  const { origin, pathname, search } = new URL(request.url);
+  // Lời mời nằm ở tiêu đề vì Messenger không hiện dòng mô tả.
+  const title = escapeHtml(`Hãy giúp ${owner.name} ghép đội`);
+  const description = 'Mưu Định Các – Đội hình meta Mưu Định Thiên Hạ';
   const meta = (property: string, content: string) => `<meta property="${property}" content="${content}" />`;
 
   const html = `<!doctype html>
@@ -33,21 +34,21 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${description}</title>
+    <title>${title}</title>
     <meta name="description" content="${description}" />
     ${meta('og:type', 'website')}
     ${meta('og:site_name', 'Mưu Định Các')}
     ${meta('og:locale', 'vi_VN')}
-    ${meta('og:url', escapeHtml(origin + pathname))}
+    ${meta('og:url', escapeHtml(origin + pathname + search))}
     ${meta('og:title', title)}
     ${meta('og:description', description)}
-    ${meta('og:image', `${escapeHtml(origin)}/og.png`)}
+    ${meta('og:image', `${escapeHtml(origin)}/og-v2.jpg`)}
     ${meta('og:image:width', '1200')}
     ${meta('og:image:height', '630')}
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body style="background:#0f1115;color:#e8eaed;font-family:system-ui,sans-serif">
-    <p><a href="${target}" style="color:inherit">${description}</a></p>
+    <p><a href="${target}" style="color:inherit">${title}</a></p>
     <script>location.replace(${JSON.stringify(target)})</script>
   </body>
 </html>

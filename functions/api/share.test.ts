@@ -34,7 +34,8 @@ async function ask(name: string): Promise<string> {
   return ((await res.json()) as { id: string }).id;
 }
 
-const open = (id: string) => call(share, new Request(`https://vidu.pages.dev/nho-ghep/${id}`), { id });
+const open = (id: string, query = '') =>
+  call(share, new Request(`https://vidu.pages.dev/nho-ghep/${id}${query}`), { id });
 
 beforeEach(async () => {
   await db.exec('DELETE FROM help_requests');
@@ -43,15 +44,19 @@ beforeEach(async () => {
 });
 
 describe('GET /nho-ghep/:id', () => {
-  it('mô tả xem trước mời giúp đúng người, không cần đăng nhập, rồi chuyển vào phiếu', async () => {
+  it('tiêu đề xem trước mời giúp đúng người (Messenger chỉ hiện tiêu đề), không cần đăng nhập, rồi chuyển vào phiếu', async () => {
     const id = await ask('Lan Anh');
     const res = await open(id);
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toContain('text/html');
     const html = await res.text();
-    expect(html).toContain('<meta property="og:description" content="Hãy giúp Lan Anh ghép đội" />');
+    expect(html).toContain('<meta property="og:title" content="Hãy giúp Lan Anh ghép đội" />');
+    expect(html).toContain('<meta property="og:description" content="Mưu Định Các – Đội hình meta Mưu Định Thiên Hạ" />');
     expect(html).toContain(`<meta property="og:url" content="https://vidu.pages.dev/nho-ghep/${id}" />`);
-    expect(html).toContain('<meta property="og:image" content="https://vidu.pages.dev/og.png" />');
+    // Facebook lấy og:url làm khoá nhớ đệm: giữ phần ?v=… để ép nó đọc lại được.
+    const again = await (await open(id, '?v=4')).text();
+    expect(again).toContain(`<meta property="og:url" content="https://vidu.pages.dev/nho-ghep/${id}?v=4" />`);
+    expect(html).toContain('<meta property="og:image" content="https://vidu.pages.dev/og-v2.jpg" />');
     expect(html).toContain(`location.replace("/#/nho-ghep/${id}")`);
   });
 
