@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { General, Quality, Role, Tier, TroopType } from '../../engine/types'
 import { visibleGenerals } from '../hiddenGenerals'
 import { useGameDataOr } from '../GameDataContext'
+import { useKept } from '../route'
 import { FACTIONS, groupByFaction } from '../groupByFaction'
 import { matchesQuery } from '../search'
 import { AdminEditButton } from '../admin/AdminEditModal'
@@ -30,14 +31,14 @@ export interface GeneralsProps {
 export function Generals({ generals: generalsProp, inventory = [], onSelect }: GeneralsProps) {
   const allGenerals = useGameDataOr(generalsProp, (d) => d.generals)
   const generals = useMemo(() => visibleGenerals(allGenerals), [allGenerals])
-  const [tab, setTab] = useState<SeasonTab>('Tất cả')
-  const [faction, setFaction] = useState('')
-  const [troop, setTroop] = useState('')
-  const [tier, setTier] = useState('')
-  const [role, setRole] = useState('')
-  const [quality, setQuality] = useState('')
-  const [ownedOnly, setOwnedOnly] = useState(false)
-  const [query, setQuery] = useState('')
+  const [tab, setTab] = useKept<SeasonTab>('generals.tab', 'Tất cả')
+  const [faction, setFaction] = useKept('generals.faction', '')
+  const [troop, setTroop] = useKept('generals.troop', '')
+  const [tier, setTier] = useKept('generals.tier', '')
+  const [role, setRole] = useKept('generals.role', '')
+  const [quality, setQuality] = useKept('generals.quality', '')
+  const [ownedOnly, setOwnedOnly] = useKept('generals.ownedOnly', false)
+  const [query, setQuery] = useKept('generals.query', '')
   const isAdmin = useAdmin()
   // Trên điện thoại các ô lọc được gấp lại (CSS); nút "Bộ lọc" mở ra.
   const [filtersOpen, setFiltersOpen] = useState(false)

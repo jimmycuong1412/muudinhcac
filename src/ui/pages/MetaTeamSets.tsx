@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import type { GameData, General, MetaTeam, MetaTeamSet, MetaTeamSetTeam, MetaTeamSetTeamMember, TacticChoice } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
+import { useKept } from '../route'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { tierRank } from '../tier'
 import { GeneralLink, Owned, TacticNames } from './MetaTeams'
@@ -119,7 +120,7 @@ export interface MetaTeamSetsProps {
 
 export function MetaTeamSets({ data: dataProp, inventory = [], inventoryTactics = [] }: MetaTeamSetsProps) {
   const data = useGameDataOr(dataProp, (d) => d)
-  const [season, setSeason] = useState<1 | 2 | 3>(1)
+  const [season, setSeason] = useKept<1 | 2 | 3>('sets.season', 1)
   const missing = useMemo(() => new Set(inventory), [inventory])
   const missingTactics = useMemo(() => new Set(inventoryTactics), [inventoryTactics])
   const idByName = useMemo(() => new Map(data.tactics.map((t) => [nameKey(t.nameVi), t.id])), [data])

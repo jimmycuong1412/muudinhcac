@@ -221,30 +221,22 @@ export function Conversation({
         {blocked ? (
           <p className="tb-card-meta">{blocked}</p>
         ) : (
-          <>
-            {room !== 'all' && (
-              <p className="tb-card-meta">
-                Thành viên khác không đọc được. Tin không mã hoá: admin đặt lại PIN của ai thì vào được tài khoản
-                người đó.
-              </p>
-            )}
-            <div className="tb-chat-row">
-              <textarea
-                ref={input}
-                aria-label="Tin nhắn"
-                placeholder="Nhập tin nhắn…"
-                rows={2}
-                maxLength={MAX_BODY}
-                readOnly={busy}
-                value={draft}
-                onChange={(e) => onDraft(e.target.value)}
-                onKeyDown={onKeyDown}
-              />
-              <button type="button" disabled={busy || !messages || !draft.trim()} onClick={send}>
-                Gửi
-              </button>
-            </div>
-          </>
+          <div className="tb-chat-row">
+            <textarea
+              ref={input}
+              aria-label="Tin nhắn"
+              placeholder="Nhập tin nhắn…"
+              rows={2}
+              maxLength={MAX_BODY}
+              readOnly={busy}
+              value={draft}
+              onChange={(e) => onDraft(e.target.value)}
+              onKeyDown={onKeyDown}
+            />
+            <button type="button" disabled={busy || !messages || !draft.trim()} onClick={send}>
+              Gửi
+            </button>
+          </div>
         )}
       </div>
     </>

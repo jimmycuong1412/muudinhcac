@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import type { GameData, General, MetaTeam } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
+import { useKept } from '../route'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { GeneralInfo } from '../components/GeneralInfo'
 import { AdminEditButton } from '../admin/AdminEditModal'
@@ -33,7 +34,7 @@ export function GeneralDetail({ general, data: dataProp, inventory = [], invento
   const missingGenerals = new Set(inventory)
   const missingTactics = new Set(inventoryTactics)
   // Mặc định hiện tất cả; bật thì chỉ còn đội ghép được với kho của profile.
-  const [hideIncomplete, setHideIncomplete] = useState(false)
+  const [hideIncomplete, setHideIncomplete] = useKept('general.hideIncomplete', false)
   const shown = hideIncomplete ? teams.filter((t) => teamOwnership(t, missingGenerals, missingTactics).ok) : teams
   const hidden = teams.length - shown.length
 
@@ -48,7 +49,7 @@ export function GeneralDetail({ general, data: dataProp, inventory = [], invento
       <div className="tb-detail-bar">
         {onBack && (
           <button className="tb-back" onClick={onBack}>
-            ← Về danh sách
+            ← Quay lại
           </button>
         )}
         <AdminEditButton key={general.id} kind="generals" entity={general} />

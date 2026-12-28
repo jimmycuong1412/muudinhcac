@@ -10,7 +10,7 @@ import { matchesQuery } from '../search'
 import { AdminEditButton, AdminEditModal } from '../admin/AdminEditModal'
 import { newMetaTeam } from '../admin/entity-form'
 import { useAdmin } from '../admin/useAdmin'
-import { toHash } from '../route'
+import { toHash, useKept } from '../route'
 
 /* ===========================================================================
  * Trang "Đội hình meta": danh mục đội dựng sẵn theo mùa (S1–S3), chỉ hiển thị
@@ -209,7 +209,7 @@ export function TeamCard({
   /** Xem theo kho người khác: không nút chia sẻ, không nút sửa. */
   readOnly?: boolean
 }) {
-  const [open, setOpen] = useState(defaultOpen)
+  const [open, setOpen] = useKept(`team.${team.id}.open`, defaultOpen)
   const own = teamOwnership(team, missingGenerals, missingTactics)
   const lacking = showMissing ? missingCount(team, missingGenerals, missingTactics) : 0
   const f = team.formation
@@ -280,13 +280,13 @@ export function MetaTeams({
   readOnly = false,
 }: MetaTeamsProps) {
   const data = useGameDataOr(dataProp, (d) => d)
-  const [season, setSeason] = useState<1 | 2 | 3>(1)
-  const [tier, setTier] = useState('')
-  const [query, setQuery] = useState('')
+  const [season, setSeason] = useKept<1 | 2 | 3>('meta.season', 1)
+  const [tier, setTier] = useKept('meta.tier', '')
+  const [query, setQuery] = useKept('meta.query', '')
   // Mặc định ẩn các đội còn thiếu tướng/chiến pháp so với kho profile.
-  const [hideIncomplete, setHideIncomplete] = useState(true)
+  const [hideIncomplete, setHideIncomplete] = useKept('meta.hideIncomplete', true)
   // Xếp theo độ thiếu thì hiện cả đội còn thiếu, nên ô "ẩn" không còn tác dụng.
-  const [sort, setSort] = useState<'default' | 'missing'>('default')
+  const [sort, setSort] = useKept<'default' | 'missing'>('meta.sort', 'default')
   const byMissing = sort === 'missing'
   const hiding = hideIncomplete && !byMissing
   const isAdmin = useAdmin()

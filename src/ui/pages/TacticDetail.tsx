@@ -28,7 +28,8 @@ export function TacticDetail({ tactic, metaTeams: metaTeamsProp, generals: gener
   // Mở từ một thẻ đội ở cuối trang thì vẫn thấy đầu trang chi tiết.
   const top = useRef<HTMLElement>(null)
   useEffect(() => {
-    top.current?.scrollIntoView?.({ block: 'nearest' })
+    const el = top.current
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView?.()
   }, [tactic.id])
 
   const stats: [string, string][] = [
@@ -43,7 +44,7 @@ export function TacticDetail({ tactic, metaTeams: metaTeamsProp, generals: gener
     <section className="tb-detail" ref={top}>
       {onBack && (
         <button className="tb-back" onClick={onBack}>
-          ← Về danh sách
+          ← Quay lại
         </button>
       )}
       <AdminEditButton key={tactic.id} kind="tactics" entity={tactic} />

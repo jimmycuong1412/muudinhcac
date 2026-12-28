@@ -84,7 +84,8 @@ Ai biết tên một người còn dùng PIN 1234 là đăng nhập được và
   đã có tin riêng.
 
 Chat riêng kín với thành viên khác, không kín tuyệt đối: tin lưu dạng chữ thường trong dữ liệu, và
-admin đặt lại PIN của ai thì vào được tài khoản đó. Khung chat riêng ghi rõ một dòng về việc này.
+admin đặt lại PIN của ai thì vào được tài khoản đó. (Dòng nhắc
+về việc này trong khung chat đã bỏ theo yêu cầu.)
 
 ## Nhịp hỏi tin mới
 

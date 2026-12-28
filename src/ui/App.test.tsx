@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
-import { render, screen, cleanup, within, fireEvent, act } from '@testing-library/react'
+import { render, screen, cleanup, within, fireEvent, act, waitFor } from '@testing-library/react'
 import App from '../App'
 import { store } from './store'
 import { gameData } from './data'
@@ -99,6 +99,95 @@ describe('App — đường dẫn riêng cho từng trang', () => {
       .getAllByRole('link')
       .find((a) => a.getAttribute('href')!.startsWith('#/chien-phap/'))
     expect(link).toBeDefined()
+  })
+})
+
+describe('App — nút Quay lại', () => {
+  const back = () => fireEvent.click(screen.getByRole('button', { name: '← Quay lại' }))
+  const at = (hash: string) => waitFor(() => expect(window.location.hash).toBe(hash))
+  const heading = (name: string) => screen.findByRole('heading', { level: 2, name })
+  /** Bấm link đầu tiên có đường dẫn bắt đầu như vậy. */
+  const follow = async (prefix: string) => {
+    const link = document.querySelector(`a[href^="${prefix}"]`)!
+    fireEvent.click(link)
+    await at(link.getAttribute('href')!)
+    await screen.findByRole('button', { name: '← Quay lại' })
+  }
+
+  it('mở chiến pháp từ trang Meta thì về lại Meta, còn nguyên mùa và bộ lọc', async () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'S2' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Hạng' }), { target: { value: 'T0' } })
+    const names = () => screen.getAllByTestId('meta-team-card').map((c) => c.textContent)
+    const before = names()
+    const expand = () => screen.getAllByRole('button', { name: /chiến pháp$/ })[0]
+    fireEvent.click(expand())
+    await follow('#/chien-phap/')
+    back()
+    await heading('Đội hình meta')
+    expect(screen.getByRole('button', { name: 'S2' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('combobox', { name: 'Hạng' })).toHaveValue('T0')
+    // Thẻ đội đang mở trên điện thoại vẫn mở.
+    expect(expand()).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.click(expand())
+    expect(names()).toEqual(before)
+  })
+
+  it('mở chiến pháp khi đang ở giữa trang thì cuộn lên đầu; đang ở đầu trang thì đứng yên', async () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect')
+    try {
+      window.history.replaceState(null, '', `/#/chien-phap/${gameData.tactics[0].id}`)
+      rect.mockReturnValue({ top: 90 } as DOMRect)
+      render(<App />)
+      expect(scroll).not.toHaveBeenCalled()
+      cleanup()
+      rect.mockReturnValue({ top: -900 } as DOMRect)
+      render(<App />)
+      expect(scroll).toHaveBeenCalledWith()
+    } finally {
+      Reflect.deleteProperty(Element.prototype, 'scrollIntoView')
+    }
+  })
+
+  it('đi nhiều bước thì lùi từng bước: Meta → tướng → chiến pháp', async () => {
+    render(<App />)
+    await follow('#/tuong/')
+    const general = window.location.hash
+    await follow('#/chien-phap/')
+    back()
+    await at(general)
+    back()
+    await heading('Đội hình meta')
+  })
+
+  it('mở từ danh sách Chiến pháp thì về danh sách, còn nguyên chữ đang tìm', async () => {
+    window.history.replaceState(null, '', '/#/chien-phap')
+    render(<App />)
+    const search = () => screen.getByRole('searchbox')
+    fireEvent.change(search(), { target: { value: 'a' } })
+    fireEvent.click(screen.getAllByTestId('tactic-card')[0])
+    back()
+    await heading('Chiến pháp')
+    expect(search()).toHaveValue('a')
+  })
+
+  it('mở thẳng bằng link thì không rời web mà về danh sách', async () => {
+    window.history.replaceState(null, '', `/#/chien-phap/${gameData.tactics[0].id}`)
+    render(<App />)
+    back()
+    await heading('Chiến pháp')
+    expect(window.location.hash).toBe('#/chien-phap')
+  })
+
+  it('bấm tab trên menu là mở mới, không giữ bộ lọc cũ', async () => {
+    render(<App />)
+    const nav = within(screen.getByRole('navigation', { name: 'Điều hướng chính' }))
+    fireEvent.click(screen.getByRole('button', { name: 'S2' }))
+    fireEvent.click(nav.getByRole('button', { name: 'Tướng' }))
+    fireEvent.click(nav.getByRole('button', { name: 'Meta' }))
+    expect(screen.getByRole('button', { name: 'S1' })).toHaveAttribute('aria-pressed', 'true')
   })
 })
 

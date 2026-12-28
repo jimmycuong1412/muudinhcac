@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import type { MetaTeam, Quality, Tactic, TacticType, TroopType } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
+import { useKept } from '../route'
 import { matchesQuery } from '../search'
 import { isTacticName, tacticUsage } from '../tacticUsage'
 import { AdminEditButton } from '../admin/AdminEditModal'
@@ -31,14 +32,14 @@ export interface TacticsProps {
 export function Tactics({ tactics: tacticsProp, metaTeams: metaTeamsProp, inventory = [], onSelect }: TacticsProps) {
   const tactics = useGameDataOr(tacticsProp, (d) => d.tactics)
   const metaTeams = useGameDataOr(metaTeamsProp, (d) => d.metaTeams)
-  const [season, setSeason] = useState<1 | 2 | 3 | null>(null)
-  const [group, setGroup] = useState('')
-  const [type, setType] = useState('')
-  const [troop, setTroop] = useState('')
-  const [quality, setQuality] = useState('')
-  const [ownedOnly, setOwnedOnly] = useState(false)
-  const [metaOnly, setMetaOnly] = useState(false)
-  const [query, setQuery] = useState('')
+  const [season, setSeason] = useKept<1 | 2 | 3 | null>('tactics.season', null)
+  const [group, setGroup] = useKept('tactics.group', '')
+  const [type, setType] = useKept('tactics.type', '')
+  const [troop, setTroop] = useKept('tactics.troop', '')
+  const [quality, setQuality] = useKept('tactics.quality', '')
+  const [ownedOnly, setOwnedOnly] = useKept('tactics.ownedOnly', false)
+  const [metaOnly, setMetaOnly] = useKept('tactics.metaOnly', false)
+  const [query, setQuery] = useKept('tactics.query', '')
   const isAdmin = useAdmin()
 
   const usage = useMemo(() => tacticUsage(metaTeams), [metaTeams])

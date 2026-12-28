@@ -106,7 +106,7 @@ describe('bong bóng chat', () => {
     fireEvent.click(button('Nhắn riêng'))
     fireEvent.change(screen.getByRole('searchbox', { name: 'Tìm tên' }), { target: { value: 'binh' } })
     fireEvent.click(button('Bình'))
-    expect(await screen.findByText(/không mã hoá/)).toBeInTheDocument()
+    await waitFor(() => expect(tab('Bình')).toHaveAttribute('aria-selected', 'true'))
     expect(chatApi.pollRoom).toHaveBeenCalledWith('b', null)
     expect(tabNames()).toEqual(['Kênh chung', 'Lan2', 'Bình'])
 

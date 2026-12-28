@@ -3,7 +3,7 @@
  * Nhờ vậy tải lại trang vẫn đúng chỗ, nút Back hoạt động và gửi link được.
  * ======================================================================== */
 
-import { useMemo, useSyncExternalStore } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
 import type { NavTab } from './Nav'
 
 /** Màn trong trang tài khoản; 'generals' (kho tướng) là mặc định. */
@@ -76,16 +76,39 @@ export function parseHash(hash: string): Route {
   return { tab }
 }
 
+/** Ghi kèm từng mục lịch sử của trình duyệt, nên quay lại hay tải lại trang vẫn còn. */
+interface EntryState {
+  /** Trước mục này còn một trang khác của web để quay lại. */
+  back: boolean
+  /** Ô lọc của trang (xem `useKept`). */
+  kept?: Record<string, unknown>
+}
+
+function entryState(): EntryState | null {
+  const state = window.history.state as EntryState | null
+  return typeof state?.back === 'boolean' ? state : null
+}
+
+/** Bấm link thường thì trình duyệt tự tạo mục mới chưa ghi gì; chỉ mục lúc mở web là không có trang trước. */
+function markEntry(back: boolean): void {
+  if (!entryState()) window.history.replaceState({ back } satisfies EntryState, '')
+}
+
 const listeners = new Set<() => void>()
 
 function subscribe(onChange: () => void): () => void {
+  markEntry(false)
+  const onLocation = () => {
+    markEntry(true)
+    onChange()
+  }
   listeners.add(onChange)
-  window.addEventListener('popstate', onChange)
-  window.addEventListener('hashchange', onChange)
+  window.addEventListener('popstate', onLocation)
+  window.addEventListener('hashchange', onLocation)
   return () => {
     listeners.delete(onChange)
-    window.removeEventListener('popstate', onChange)
-    window.removeEventListener('hashchange', onChange)
+    window.removeEventListener('popstate', onLocation)
+    window.removeEventListener('hashchange', onLocation)
   }
 }
 
@@ -97,6 +120,26 @@ export function useRoute(): Route {
 /** Sang trang khác và thêm một mục vào lịch sử trình duyệt. */
 export function navigate(route: Route): void {
   const hash = toHash(route)
-  if (hash !== (window.location.hash || '#/')) window.history.pushState(null, '', hash)
+  if (hash !== (window.location.hash || '#/')) window.history.pushState({ back: true } satisfies EntryState, '', hash)
   listeners.forEach((onChange) => onChange())
+}
+
+/** Về trang vừa đứng trước đó; mở thẳng bằng link thì chưa có trang nào, về `fallback`. */
+export function goBack(fallback: Route): void {
+  if (entryState()?.back) window.history.back()
+  else navigate(fallback)
+}
+
+/** Như `useState`, nhưng quay lại trang thì giá trị vẫn còn. Mở trang mới từ menu thì bắt đầu lại. */
+export function useKept<T>(name: string, initial: T): [T, (value: T) => void] {
+  const [value, setValue] = useState<T>(() => {
+    const kept = entryState()?.kept
+    return kept && name in kept ? (kept[name] as T) : initial
+  })
+  const set = (next: T) => {
+    setValue(next)
+    const state = entryState()
+    if (state) window.history.replaceState({ ...state, kept: { ...state.kept, [name]: next } }, '')
+  }
+  return [value, set]
 }

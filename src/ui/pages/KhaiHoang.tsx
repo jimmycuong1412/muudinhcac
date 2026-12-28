@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useKept } from '../route'
 import guide from '../../../data/khai-hoang.json'
 import { assetUrl } from '../assets'
 
@@ -172,7 +173,7 @@ function Teams() {
 }
 
 export function KhaiHoang() {
-  const [section, setSection] = useState(SECTIONS[0])
+  const [section, setSection] = useKept('khaihoang.section', SECTIONS[0])
   const [done, setDone] = useState(loadDone)
 
   const toggle = (key: string) => {

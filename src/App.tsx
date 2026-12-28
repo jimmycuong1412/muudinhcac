@@ -4,7 +4,7 @@ import { GameDataProvider, useGameData } from './ui/GameDataContext'
 import { store } from './ui/store'
 import { useSessionRestore } from './ui/admin/useAdmin'
 import { Nav } from './ui/Nav'
-import { navigate, useRoute } from './ui/route'
+import { goBack, navigate, useRoute } from './ui/route'
 import { logout } from './ui/session'
 import { Footer } from './ui/Footer'
 import { DefaultPinNotice } from './ui/components/DefaultPinNotice'
@@ -76,7 +76,7 @@ function AppContent() {
             general={selectedGeneral}
             inventory={inventory}
             inventoryTactics={inventoryTactics}
-            onBack={() => navigate({ tab: 'generals' })}
+            onBack={() => goBack({ tab: 'generals' })}
           />
         ) : (
           <Generals inventory={inventory} onSelect={(id) => navigate({ tab: 'generals', generalId: id })} />
@@ -84,13 +84,14 @@ function AppContent() {
 
       {tab === 'tactics' &&
         (selectedTactic ? (
-          <TacticDetail tactic={selectedTactic} onBack={() => navigate({ tab: 'tactics' })} />
+          <TacticDetail tactic={selectedTactic} onBack={() => goBack({ tab: 'tactics' })} />
         ) : (
           <Tactics inventory={inventoryTactics} onSelect={(id) => navigate({ tab: 'tactics', tacticId: id })} />
         ))}
 
       {tab === 'metateams' && (
-        <MetaTeams inventory={inventory} inventoryTactics={inventoryTactics} teamId={teamId} />
+        // key: danh sách và trang một đội là hai mục lịch sử, mỗi mục giữ bộ lọc riêng.
+        <MetaTeams key={teamId ?? ''} inventory={inventory} inventoryTactics={inventoryTactics} teamId={teamId} />
       )}
 
       {tab === 'metateamsets' && (
