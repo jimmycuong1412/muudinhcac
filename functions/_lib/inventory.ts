@@ -12,6 +12,16 @@
  * nằm trong allIds đều bị LOẠI ở cả hai chiều — đây là chỗ chặn "id rác" (mục 8).
  */
 
+/** Đọc cột JSON mảng id trong D1; hỏng thì coi như rỗng. */
+export function parseIds(value: string): string[] {
+  try {
+    const arr = JSON.parse(value) as unknown;
+    return Array.isArray(arr) ? arr.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
 /** Chuyển tập SỞ HỮU (lưu trong D1) → tập THIẾU (trả cho UI). */
 export function ownedToMissing(
   allIds: Iterable<string>,

@@ -13,6 +13,9 @@ export type NavTab =
   | 'metateams'
   | 'metateamsets'
   | 'khaihoang'
+  | 'members'
+  /** Nhờ ghép đội: mở từ menu tài khoản hoặc từ link. */
+  | 'help'
   | 'profile'
 
 /** Thứ tự + nhãn tiếng Việt của các tab (một nguồn sự thật). */
@@ -22,13 +25,16 @@ export const NAV_TABS: { id: NavTab; label: string }[] = [
   { id: 'tactics', label: 'Chiến pháp' },
   { id: 'metateamsets', label: '5 đội đồng thời' },
   { id: 'khaihoang', label: 'Khai hoang' },
+  // Chỉ hiện khi đã đăng nhập.
+  { id: 'members', label: 'Thành viên' },
 ]
 
-export type AccountAction = AccountView | 'logout'
+export type AccountAction = AccountView | 'help' | 'logout'
 
 const ACCOUNT_ITEMS: { id: AccountAction; label: string }[] = [
   { id: 'generals', label: 'Kho tướng' },
   { id: 'tactics', label: 'Kho chiến pháp' },
+  { id: 'help', label: 'Nhờ ghép đội' },
   { id: 'pin', label: 'Đổi mã PIN' },
   { id: 'manage', label: 'Quản lý profile' },
   { id: 'logout', label: 'Đăng xuất' },
@@ -115,7 +121,7 @@ export function Nav({ tab, onSelectTab, profileName, isAdmin = false, onAccount 
       <strong className="tb-brand">Mưu Định Các</strong>
 
       <nav className="tb-nav" aria-label="Điều hướng chính">
-        {NAV_TABS.map((t) => (
+        {NAV_TABS.filter((t) => profileName || t.id !== 'members').map((t) => (
           <button
             key={t.id}
             type="button"
@@ -131,7 +137,7 @@ export function Nav({ tab, onSelectTab, profileName, isAdmin = false, onAccount 
         {/* --- Ô profile --- */}
         <div className="tb-profile-slot" data-testid="profile-slot">
           {profileName ? (
-            <AccountMenu name={profileName} current={tab === 'profile'} isAdmin={isAdmin} onAccount={onAccount} />
+            <AccountMenu name={profileName} current={tab === 'profile' || tab === 'help'} isAdmin={isAdmin} onAccount={onAccount} />
           ) : (
             <button
               type="button"

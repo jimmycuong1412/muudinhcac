@@ -176,6 +176,7 @@ export function TeamCard({
   showSeason = false,
   showMissing = false,
   defaultOpen = false,
+  readOnly = false,
 }: {
   team: MetaTeam
   data: GameData
@@ -187,6 +188,8 @@ export function TeamCard({
   showMissing?: boolean
   /** Trên điện thoại thẻ mặc định chỉ hiện tên tướng; true = mở sẵn chiến pháp. */
   defaultOpen?: boolean
+  /** Xem theo kho người khác: không link đội, không nút sửa. */
+  readOnly?: boolean
 }) {
   const [open, setOpen] = useState(defaultOpen)
   const own = teamOwnership(team, missingGenerals, missingTactics)
@@ -203,21 +206,23 @@ export function TeamCard({
         </span>
         {team.needsReview && <span className="tb-badge tb-badge-warn">cần rà</span>}
         {lacking > 0 && <span className="tb-badge tb-badge-lack">{`thiếu ${lacking}`}</span>}
-        <a
-          className="tb-team-link"
-          href={toHash({ tab: 'metateams', teamId: team.id })}
-          aria-label={`Link đội ${team.nameVi}`}
-          title="Link tới đội này"
-        >
-          🔗
-        </a>
+        {!readOnly && (
+          <a
+            className="tb-team-link"
+            href={toHash({ tab: 'metateams', teamId: team.id })}
+            aria-label={`Link đội ${team.nameVi}`}
+            title="Link tới đội này"
+          >
+            🔗
+          </a>
+        )}
         <span className="tb-meta-formation">
           {formation?.image && (
             <img src={assetUrl(formation.image)} alt={f.primaryVi} height={24} loading="lazy" />
           )}
           Trận pháp: {choiceText(f.primaryVi, f.alternatesVi)}
         </span>
-        <AdminEditButton kind="meta_teams" entity={team} />
+        {!readOnly && <AdminEditButton kind="meta_teams" entity={team} />}
       </header>
       {team.image && (
         <img className="tb-meta-image" src={assetUrl(team.image)} alt={`Ảnh đội ${team.nameVi}`} loading="lazy" />
@@ -246,20 +251,52 @@ export function TeamCard({
   )
 }
 
-function CopyLink() {
-  const [message, setMessage] = useState('')
+/** Cách chép cũ: vẫn chạy ở nhiều trình duyệt nhúng trong ứng dụng khi Clipboard API bị chặn. */
+function copyByTextarea(text: string): boolean {
+  const box = document.createElement('textarea')
+  box.value = text
+  box.readOnly = true
+  box.style.position = 'fixed'
+  box.style.opacity = '0'
+  document.body.appendChild(box)
+  box.focus()
+  box.select()
+  try {
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    box.remove()
+  }
+}
+
+export function CopyLink({ url = window.location.href }: { url?: string }) {
+  const [result, setResult] = useState<'idle' | 'copied' | 'manual'>('idle')
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href)
-      setMessage('Đã chép link')
+      await navigator.clipboard.writeText(url)
+      setResult('copied')
     } catch {
-      setMessage('Không chép được — hãy chép link trên thanh địa chỉ')
+      setResult(copyByTextarea(url) ? 'copied' : 'manual')
     }
   }
   return (
     <>
       <button type="button" onClick={copy}>Chép link</button>
-      <span className="tb-meta-count" role="status">{message}</span>
+      {/* Không tự chép được (và có ứng dụng không có thanh địa chỉ) → đưa link ra để chép tay. */}
+      {result === 'manual' && (
+        <input
+          className="tb-copy-box"
+          aria-label="Link để chép"
+          readOnly
+          autoFocus
+          value={url}
+          onFocus={(e) => e.target.select()}
+        />
+      )}
+      <span className="tb-meta-count" role="status">
+        {result === 'copied' ? 'Đã chép link' : result === 'manual' ? 'Không tự chép được — hãy chép link trong ô' : ''}
+      </span>
     </>
   )
 }
@@ -272,9 +309,17 @@ export interface MetaTeamsProps {
   inventory?: string[]
   /** id chiến pháp THIẾU. */
   inventoryTactics?: string[]
+  /** Xem theo kho người khác (trang Thành viên): chỉ xem. */
+  readOnly?: boolean
 }
 
-export function MetaTeams({ data: dataProp, teamId, inventory = [], inventoryTactics = [] }: MetaTeamsProps) {
+export function MetaTeams({
+  data: dataProp,
+  teamId,
+  inventory = [],
+  inventoryTactics = [],
+  readOnly = false,
+}: MetaTeamsProps) {
   const data = useGameDataOr(dataProp, (d) => d)
   const [season, setSeason] = useState<1 | 2 | 3>(1)
   const [tier, setTier] = useState('')
@@ -346,7 +391,7 @@ export function MetaTeams({ data: dataProp, teamId, inventory = [], inventoryTac
 
   return (
     <section className="tb-page tb-meta">
-      <h2>Đội hình meta</h2>
+      {!readOnly && <h2>Đội hình meta</h2>}
       <div className="tb-meta-controls" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <div role="group" aria-label="Mùa">
           {([1, 2, 3] as const).map((s) => (
@@ -405,13 +450,13 @@ export function MetaTeams({ data: dataProp, teamId, inventory = [], inventoryTac
             <span className="tb-meta-count"> · đang ẩn {incompleteCount} đội thiếu</span>
           )}
         </p>
-        {isAdmin && (
+        {isAdmin && !readOnly && (
           <button type="button" onClick={() => setNewTeam(newMetaTeam(season, data.metaTeams))}>
             Thêm đội
           </button>
         )}
       </div>
-      {byMissing && inventory.length === 0 && inventoryTactics.length === 0 && (
+      {!readOnly && byMissing && inventory.length === 0 && inventoryTactics.length === 0 && (
         <p className="tb-note">
           Kho đang tính là bạn có đủ mọi thứ. Đăng nhập rồi bỏ chọn tướng và chiến pháp chưa có
           trong profile để thấy thứ tự.
@@ -429,6 +474,7 @@ export function MetaTeams({ data: dataProp, teamId, inventory = [], inventoryTac
             missingGenerals={missingGenerals}
             missingTactics={missingTactics}
             showMissing={byMissing}
+            readOnly={readOnly}
           />
         ))}
       </div>

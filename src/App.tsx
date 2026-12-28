@@ -16,6 +16,8 @@ import { MetaTeamSets } from './ui/pages/MetaTeamSets'
 import { Profile } from './ui/pages/Profile'
 import { AdminProfiles } from './ui/pages/AdminProfiles'
 import { KhaiHoang } from './ui/pages/KhaiHoang'
+import { Members } from './ui/pages/Members'
+import { TeamHelp } from './ui/pages/TeamHelp'
 
 /** Điều hướng theo đường dẫn sau dấu # (xem ui/route.ts), không dùng thư viện router. */
 
@@ -57,6 +59,8 @@ function AppContent() {
             // Rời màn kho chiến pháp/đổi PIN để lần đăng nhập sau về kho tướng.
             if (tab === 'profile') navigate({ tab: 'profile' })
             void logout(store)
+          } else if (action === 'help') {
+            navigate({ tab: 'help' })
           } else {
             navigate(action === 'generals' ? { tab: 'profile' } : { tab: 'profile', view: action })
           }
@@ -91,6 +95,24 @@ function AppContent() {
       )}
 
       {tab === 'khaihoang' && <KhaiHoang />}
+
+      {tab === 'members' && (
+        <Members
+          memberId={route.memberId}
+          loggedIn={!!profile}
+          onOpen={(id) => navigate({ tab: 'members', memberId: id })}
+          onLogin={() => navigate({ tab: 'profile' })}
+        />
+      )}
+
+      {tab === 'help' && (
+        <TeamHelp
+          helpId={route.helpId}
+          loggedIn={!!profile}
+          loginForm={<Profile store={store} onClosePin={() => {}} />}
+          onOpen={(id) => navigate({ tab: 'help', helpId: id })}
+        />
+      )}
 
       {tab === 'profile' &&
         (route.view === 'manage' && profile?.isAdmin ? (

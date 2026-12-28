@@ -34,3 +34,21 @@ describe('route: quản lý profile', () => {
     expect(parseHash('#/tai-khoan/quan-ly')).toEqual({ tab: 'profile', view: 'manage' })
   })
 })
+
+describe('route: nhờ ghép đội', () => {
+  it('#/nho-ghep và #/nho-ghep/<id> đi về và đọc lại đúng', () => {
+    for (const route of [{ tab: 'help' }, { tab: 'help', helpId: 'r1' }] satisfies Route[]) {
+      expect(parseHash(toHash(route))).toEqual(route)
+    }
+    expect(toHash({ tab: 'help', helpId: 'r1' })).toBe('#/nho-ghep/r1')
+  })
+})
+
+describe('route: thành viên', () => {
+  it('#/thanh-vien và #/thanh-vien/<id> đi về và đọc lại đúng', () => {
+    for (const route of [{ tab: 'members' }, { tab: 'members', memberId: 'abc' }] satisfies Route[]) {
+      expect(parseHash(toHash(route))).toEqual(route)
+    }
+    expect(toHash({ tab: 'members', memberId: 'abc' })).toBe('#/thanh-vien/abc')
+  })
+})

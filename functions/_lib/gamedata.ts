@@ -23,6 +23,8 @@ export interface ValidIds {
   generals: ReadonlySet<string>;
   /** Id chiến pháp HỌC ĐƯỢC (không gồm chiến pháp tự mang). */
   tactics: ReadonlySet<string>;
+  /** Id trận pháp (dùng khi ghép đội giúp). */
+  formations: ReadonlySet<string>;
 }
 
 /** D1 chưa có dữ liệu game. */
@@ -53,6 +55,7 @@ export async function getValidIds(db: D1Database): Promise<ValidIds> {
   const ids: ValidIds = {
     generals: new Set(generals.map((g) => g.id)),
     tactics: new Set(tactics.filter((t) => !t.isSelfOnly).map((t) => t.id)),
+    formations: new Set((data.formations as { id: string }[]).map((f) => f.id)),
   };
   if (ids.generals.size === 0 || ids.tactics.size === 0) throw new GameDataUnavailableError();
 

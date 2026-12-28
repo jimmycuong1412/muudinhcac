@@ -481,6 +481,39 @@ button:hover { border-color: var(--muted); }
 .tb-general-info a:not(.tb-tactic-link) { color: var(--accent); }
 .tb-general-effect { white-space: pre-line; }
 
+/* Trang Thành viên: mỗi người là một nút cả dòng. */
+.tb-member-row { width: 100%; text-align: left; color: inherit; }
+
+/* Nhờ ghép đội */
+.tb-help-form { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.tb-help-form input { flex: 1 1 240px; max-width: 420px; }
+.tb-help-note { margin: 0 0 8px; color: var(--muted); }
+.tb-help-build-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tb-help-build-head h3 { margin: 8px 0; }
+.tb-help-build .tb-meta-tactics li > span:last-child { overflow-wrap: anywhere; }
+.tb-build { display: grid; gap: 12px; }
+.tb-build-team { display: grid; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.tb-build-team h3 { color: var(--accent); }
+.tb-build-bar { position: sticky; bottom: 0; z-index: 2; display: grid; gap: 8px; padding: 10px 0; background: var(--bg); }
+.tb-build-bar p { margin: 0; }
+.tb-build-actions select { flex: 1 1 220px; min-width: 0; }
+.tb-build-row { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.tb-build-row label, .tb-build-note { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+/* minmax(0, …) để ô chọn (rộng theo tên dài nhất) không đẩy thẻ tràn ra ngoài. */
+.tb-build .tb-meta-member { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; }
+.tb-build .tb-meta-member-head { margin: 0; }
+.tb-build .tb-meta-member-head select { flex: 1; min-width: 0; }
+.tb-build-tactic { display: flex; align-items: center; gap: 6px; }
+.tb-build-tactic select { flex: 1; min-width: 0; }
+.tb-build-empty { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px dashed var(--border); border-radius: 8px; color: var(--muted); }
+.tb-build-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.tb-build-actions button:disabled, .tb-tabs button:disabled { opacity: 0.5; cursor: default; }
+:is(.tb-build, .tb-help-form) :is(input, select, textarea) { min-height: 36px; padding: 6px 10px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+.tb-build textarea { resize: vertical; }
+
+/* Ô link để chép tay khi trình duyệt chặn chép tự động. */
+.tb-copy-box { flex: 1 1 200px; min-width: 0; min-height: 36px; padding: 0 10px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+
 /* Quản lý profile (admin) */
 .tb-admin-search { width: 100%; max-width: 320px; height: 36px; padding: 0 10px; margin-bottom: 8px; background: var(--panel-2); color: inherit; border: 1px solid var(--border); border-radius: 8px; }
 .tb-admin-list { display: grid; gap: 8px; margin-top: 8px; }

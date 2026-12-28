@@ -11,6 +11,8 @@
  * đổi sang/ từ sở hữu. Client giữ nguyên chiều THIẾU (khớp store.inventory).
  */
 
+import type { HelpTeam } from '../engine/helpTeams'
+
 const TOKEN_KEY = 'tb_token'
 
 export class ApiError extends Error {
@@ -187,6 +189,70 @@ export function getTeamSets(): Promise<TeamSetsResult> {
 
 export function putTeamSets(teamSets: unknown): Promise<TeamSetsResult> {
   return request<TeamSetsResult>('/api/me/team-sets', { method: 'PUT', auth: true, body: { teamSets } })
+}
+
+/** Một người khác (hoặc chính mình) cùng kho của họ, theo chiều THIẾU. Chỉ xem. */
+export interface Member {
+  id: string
+  name: string
+  isSelf: boolean
+  inventory: Inventory
+}
+
+export function listMembers(): Promise<{ members: Member[] }> {
+  return request<{ members: Member[] }>('/api/members', { auth: true })
+}
+
+export interface HelpRequestSummary {
+  id: string
+  note: string
+  createdAt: number
+  /** Số bộ đội đã được ghép. */
+  builds: number
+}
+
+export interface HelpBuild {
+  helperId: string
+  helperName: string
+  isSelf: boolean
+  updatedAt: number
+  teams: HelpTeam[]
+}
+
+export interface HelpView {
+  request: { id: string; note: string; createdAt: number; ownerName: string; isOwner: boolean }
+  /** Kho của người nhờ, theo chiều THIẾU. */
+  inventory: Inventory
+  builds: HelpBuild[]
+}
+
+const helpPath = (id: string) => `/api/help/${encodeURIComponent(id)}`
+
+export function listHelp(): Promise<{ requests: HelpRequestSummary[] }> {
+  return request<{ requests: HelpRequestSummary[] }>('/api/help', { auth: true })
+}
+
+export function createHelp(note: string): Promise<{ id: string }> {
+  return request<{ id: string }>('/api/help', { method: 'POST', auth: true, body: { note } })
+}
+
+export function getHelp(id: string): Promise<HelpView> {
+  return request<HelpView>(helpPath(id), { auth: true })
+}
+
+export function deleteHelp(id: string): Promise<{ ok: boolean }> {
+  return request<{ ok: boolean }>(helpPath(id), { method: 'DELETE', auth: true })
+}
+
+export function saveHelpBuild(id: string, teams: HelpTeam[]): Promise<{ ok: boolean }> {
+  return request<{ ok: boolean }>(`${helpPath(id)}/build`, { method: 'PUT', auth: true, body: { teams } })
+}
+
+export function deleteHelpBuild(id: string, helperId: string): Promise<{ ok: boolean }> {
+  return request<{ ok: boolean }>(`${helpPath(id)}/builds/${encodeURIComponent(helperId)}`, {
+    method: 'DELETE',
+    auth: true,
+  })
 }
 
 /** Đổi passkey (phải nhập đúng pin cũ). */

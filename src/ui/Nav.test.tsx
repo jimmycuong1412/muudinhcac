@@ -20,7 +20,7 @@ describe('thanh điều hướng', () => {
 })
 
 describe('menu tài khoản', () => {
-  const items = ['Kho tướng', 'Kho chiến pháp', 'Đổi mã PIN', 'Đăng xuất']
+  const items = ['Kho tướng', 'Kho chiến pháp', 'Nhờ ghép đội', 'Đổi mã PIN', 'Đăng xuất']
   const shown = () => items.filter((name) => screen.queryByRole('button', { name }))
   const open = () => fireEvent.click(screen.getByRole('button', { name: 'Khoa' }))
 
@@ -30,7 +30,7 @@ describe('menu tài khoản', () => {
     return onAccount
   }
 
-  it('bấm tên mở menu đủ bốn mục; bấm lần nữa thì đóng', () => {
+  it('bấm tên mở menu đủ năm mục; bấm lần nữa thì đóng', () => {
     showLoggedIn()
     const name = screen.getByRole('button', { name: 'Khoa' })
     expect(shown()).toEqual([])
@@ -48,7 +48,7 @@ describe('menu tài khoản', () => {
       fireEvent.click(screen.getByRole('button', { name }))
       expect(shown()).toEqual([])
     }
-    expect(onAccount.mock.calls.map((c) => c[0])).toEqual(['generals', 'tactics', 'pin', 'logout'])
+    expect(onAccount.mock.calls.map((c) => c[0])).toEqual(['generals', 'tactics', 'help', 'pin', 'logout'])
   })
 
   it('bấm ra ngoài hoặc nhấn Escape thì đóng', () => {
@@ -59,6 +59,18 @@ describe('menu tài khoản', () => {
     open()
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(shown()).toEqual([])
+  })
+})
+
+describe('Nav: mục Thành viên', () => {
+  it('chỉ hiện khi đã đăng nhập', () => {
+    show()
+    expect(screen.queryByRole('button', { name: 'Thành viên' })).not.toBeInTheDocument()
+    cleanup()
+    const onSelectTab = vi.fn()
+    render(<Nav tab="metateams" onSelectTab={onSelectTab} onAccount={() => {}} profileName="Khoa" />)
+    fireEvent.click(screen.getByRole('button', { name: 'Thành viên' }))
+    expect(onSelectTab).toHaveBeenCalledWith('members')
   })
 })
 
