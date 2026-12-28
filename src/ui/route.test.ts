@@ -44,6 +44,15 @@ describe('route: nhờ ghép đội', () => {
   })
 })
 
+describe('route: chat', () => {
+  it('#/chat và #/chat/<id> đi về và đọc lại đúng', () => {
+    for (const route of [{ tab: 'chat' }, { tab: 'chat', chatWith: 'all' }, { tab: 'chat', chatWith: 'abc' }] satisfies Route[]) {
+      expect(parseHash(toHash(route))).toEqual(route)
+    }
+    expect(toHash({ tab: 'chat', chatWith: 'abc' })).toBe('#/chat/abc')
+  })
+})
+
 describe('route: thành viên', () => {
   it('#/thanh-vien và #/thanh-vien/<id> đi về và đọc lại đúng', () => {
     for (const route of [{ tab: 'members' }, { tab: 'members', memberId: 'abc' }] satisfies Route[]) {

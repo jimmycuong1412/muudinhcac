@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import { render, screen, cleanup, fireEvent } from '@testing-library/react'
-import { CopyLink } from './pages/MetaTeams'
+import { CopyLink } from './components/CopyLink'
 
 afterEach(() => {
   cleanup()

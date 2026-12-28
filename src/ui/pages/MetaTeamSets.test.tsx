@@ -74,6 +74,17 @@ describe('tier của từng đội trong bộ', () => {
   })
 })
 
+describe('bấm tên tướng ở bộ 5 đội', () => {
+  it('mở trang thông tin tướng', () => {
+    const [a] = gameData.generals
+    const set = mkSet([a.id, null, null])
+    set.teams[0].members[0].generalNameVi = a.nameVi
+    render(<MetaTeamSets data={{ ...gameData, metaTeamSets: [set] }} />)
+    expect(screen.getByRole('link', { name: a.nameVi })).toHaveAttribute('href', `#/tuong/${a.id}`)
+    expect(screen.queryByRole('link', { name: 'Tướng 1' })).not.toBeInTheDocument()
+  })
+})
+
 describe('tô màu theo kho ở bộ 5 đội', () => {
   const [first, second] = gameData.tactics
 

@@ -15,7 +15,7 @@ const tabs = () => screen.getAllByRole('button').map((b) => b.textContent)
 describe('thanh điều hướng', () => {
   it('khách cũng thấy đủ các mục, kể cả Chiến pháp', () => {
     show()
-    expect(tabs()).toEqual(['Đội hình meta', 'Tướng', 'Chiến pháp', '5 đội đồng thời', 'Khai hoang', 'đăng nhập'])
+    expect(tabs()).toEqual(['Meta', 'Tướng', 'Chiến pháp', '5 đội đồng thời', 'Khai hoang', 'đăng nhập'])
   })
 })
 
@@ -71,6 +71,20 @@ describe('Nav: mục Thành viên', () => {
     render(<Nav tab="metateams" onSelectTab={onSelectTab} onAccount={() => {}} profileName="Khoa" />)
     fireEvent.click(screen.getByRole('button', { name: 'Thành viên' }))
     expect(onSelectTab).toHaveBeenCalledWith('members')
+  })
+})
+
+describe('Nav: mục Chat', () => {
+  const chat = (unread: number) => {
+    cleanup()
+    render(<Nav tab="metateams" onSelectTab={() => {}} onAccount={() => {}} profileName="Khoa" unread={unread} />)
+    return screen.getByRole('button', { name: /^Chat/ })
+  }
+
+  it('kèm số chưa đọc, quá 99 thì ghi 99+', () => {
+    expect(chat(0)).toHaveTextContent(/^Chat$/)
+    expect(chat(3)).toHaveTextContent('Chat (3)')
+    expect(chat(100)).toHaveTextContent('Chat (99+)')
   })
 })
 

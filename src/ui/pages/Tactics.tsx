@@ -23,7 +23,7 @@ const QUALITIES: readonly Quality[] = ['Cam', 'Tím', 'Lam']
 export interface TacticsProps {
   tactics?: Tactic[]
   metaTeams?: MetaTeam[]
-  /** Id chiến pháp profile KHÔNG có. Chỉ áp cho chiến pháp học được (không phải tự mang). */
+  /** Id chiến pháp profile KHÔNG có. */
   inventory?: string[]
   onSelect?: (id: string) => void
 }
@@ -45,10 +45,10 @@ export function Tactics({ tactics: tacticsProp, metaTeams: metaTeamsProp, invent
 
   const list = useMemo(() => {
     const missing = new Set(inventory)
-    let items = tactics.filter(isTacticName)
+    // Chiến pháp tự mang đi liền với tướng, không liệt kê ở đây.
+    let items = tactics.filter((t) => isTacticName(t) && !t.isSelfOnly)
     if (season) items = items.filter((t) => t.season === season)
-    // Kho chỉ chứa chiến pháp học được; chiến pháp tự mang luôn giữ lại.
-    if (ownedOnly) items = items.filter((t) => t.isSelfOnly || !missing.has(t.id))
+    if (ownedOnly) items = items.filter((t) => !missing.has(t.id))
     if (metaOnly) items = items.filter((t) => usage(t.id).teams.length > 0)
     if (group) items = items.filter((t) => t.traits.includes(group))
     if (type) items = items.filter((t) => t.type === type)
@@ -112,7 +112,6 @@ export function Tactics({ tactics: tacticsProp, metaTeams: metaTeamsProp, invent
                       {t.type}
                       {t.triggerRate > 0 ? ` · ${Math.round(t.triggerRate * 100)}%` : ''}
                       {` · S${t.season}`}
-                      {t.isSelfOnly ? ' · tự mang' : ''}
                     </span>
                   </span>
                   {t.effectMin && <span className="tb-tactic-desc">{t.effectMin}</span>}

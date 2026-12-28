@@ -59,12 +59,15 @@ describe('AdminProfiles', () => {
     click(lan, 'Đặt PIN')
     const input = within(lan).getByLabelText('PIN mới (4 số)')
     const save = within(lan).getByRole('button', { name: 'Lưu PIN' })
+    // Điền sẵn số ngẫu nhiên: để 1234 thì ai cũng vào đọc được tin riêng của họ.
+    expect((input as HTMLInputElement).value).toMatch(/^\d{4}$/)
+    expect(input).not.toHaveValue('1234')
     fireEvent.change(input, { target: { value: '12a' } })
     expect(save).toBeDisabled()
     fireEvent.change(input, { target: { value: '5678' } })
     fireEvent.click(save)
     expect(adminApi.setProfilePin).toHaveBeenCalledWith('l', '5678')
-    expect(await screen.findByText('Đã đặt PIN mới cho Lan.')).toBeInTheDocument()
+    expect(await screen.findByText('Đã đặt PIN mới cho Lan: 5678. Hãy nhắn riêng số này cho họ.')).toBeInTheDocument()
     expect(adminApi.listProfiles).toHaveBeenCalledTimes(2)
   })
 

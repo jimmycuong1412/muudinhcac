@@ -1,6 +1,9 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { GameData, MetaTeam, MetaTeamMember, TacticChoice, General } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
+import { ShareTeam } from '../chat/ShareTeam'
+import { teamShareUrl } from '../chat/team-link'
+import { CopyLink } from '../components/CopyLink'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { assetUrl } from '../assets'
 import { matchesQuery } from '../search'
@@ -100,6 +103,16 @@ export function TacticNames({ c, missing }: { c: TacticChoice; missing: Set<stri
   )
 }
 
+/** Tên tướng dẫn sang trang thông tin; tướng chưa có trong dữ liệu thì chỉ là chữ. */
+export function GeneralLink({ id, data, children }: { id: string | null | undefined; data: GameData; children: ReactNode }) {
+  if (!id || !data.byId.generals.has(id)) return <>{children}</>
+  return (
+    <a className="tb-general-link" href={toHash({ tab: 'generals', generalId: id })}>
+      {children}
+    </a>
+  )
+}
+
 function MemberBlock({
   m,
   data,
@@ -126,19 +139,24 @@ function MemberBlock({
         <GeneralAvatar general={avatar} size={44} />
         <div className="tb-meta-member-name">
           <strong>
-            <Owned id={m.generalId} missing={missingGenerals}>{m.generalNameVi}</Owned>
+            <GeneralLink id={m.generalId} data={data}>
+              <Owned id={m.generalId} missing={missingGenerals}>{m.generalNameVi}</Owned>
+            </GeneralLink>
           </strong>
           {m.extraNamesVi?.length ? (
             <span className="tb-meta-member-alt">
               {' '}(hoặc{' '}
-              {m.extraNamesVi.map((name, i) => (
-                <Fragment key={name}>
-                  {i > 0 && ', '}
-                  <Owned id={data.generals.find((x) => x.nameVi === name)?.id} missing={missingGenerals}>
-                    {name}
-                  </Owned>
-                </Fragment>
-              ))}
+              {m.extraNamesVi.map((name, i) => {
+                const id = data.generals.find((x) => x.nameVi === name)?.id
+                return (
+                  <Fragment key={name}>
+                    {i > 0 && ', '}
+                    <GeneralLink id={id} data={data}>
+                      <Owned id={id} missing={missingGenerals}>{name}</Owned>
+                    </GeneralLink>
+                  </Fragment>
+                )
+              })}
               )
             </span>
           ) : null}
@@ -188,7 +206,7 @@ export function TeamCard({
   showMissing?: boolean
   /** Trên điện thoại thẻ mặc định chỉ hiện tên tướng; true = mở sẵn chiến pháp. */
   defaultOpen?: boolean
-  /** Xem theo kho người khác: không link đội, không nút sửa. */
+  /** Xem theo kho người khác: không nút chia sẻ, không nút sửa. */
   readOnly?: boolean
 }) {
   const [open, setOpen] = useState(defaultOpen)
@@ -206,16 +224,7 @@ export function TeamCard({
         </span>
         {team.needsReview && <span className="tb-badge tb-badge-warn">cần rà</span>}
         {lacking > 0 && <span className="tb-badge tb-badge-lack">{`thiếu ${lacking}`}</span>}
-        {!readOnly && (
-          <a
-            className="tb-team-link"
-            href={toHash({ tab: 'metateams', teamId: team.id })}
-            aria-label={`Link đội ${team.nameVi}`}
-            title="Link tới đội này"
-          >
-            🔗
-          </a>
-        )}
+        {!readOnly && <ShareTeam team={team} />}
         <span className="tb-meta-formation">
           {formation?.image && (
             <img src={assetUrl(formation.image)} alt={f.primaryVi} height={24} loading="lazy" />
@@ -248,56 +257,6 @@ export function TeamCard({
         </div>
       )}
     </article>
-  )
-}
-
-/** Cách chép cũ: vẫn chạy ở nhiều trình duyệt nhúng trong ứng dụng khi Clipboard API bị chặn. */
-function copyByTextarea(text: string): boolean {
-  const box = document.createElement('textarea')
-  box.value = text
-  box.readOnly = true
-  box.style.position = 'fixed'
-  box.style.opacity = '0'
-  document.body.appendChild(box)
-  box.focus()
-  box.select()
-  try {
-    return document.execCommand('copy')
-  } catch {
-    return false
-  } finally {
-    box.remove()
-  }
-}
-
-export function CopyLink({ url = window.location.href }: { url?: string }) {
-  const [result, setResult] = useState<'idle' | 'copied' | 'manual'>('idle')
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url)
-      setResult('copied')
-    } catch {
-      setResult(copyByTextarea(url) ? 'copied' : 'manual')
-    }
-  }
-  return (
-    <>
-      <button type="button" onClick={copy}>Chép link</button>
-      {/* Không tự chép được (và có ứng dụng không có thanh địa chỉ) → đưa link ra để chép tay. */}
-      {result === 'manual' && (
-        <input
-          className="tb-copy-box"
-          aria-label="Link để chép"
-          readOnly
-          autoFocus
-          value={url}
-          onFocus={(e) => e.target.select()}
-        />
-      )}
-      <span className="tb-meta-count" role="status">
-        {result === 'copied' ? 'Đã chép link' : result === 'manual' ? 'Không tự chép được — hãy chép link trong ô' : ''}
-      </span>
-    </>
   )
 }
 
@@ -369,7 +328,7 @@ export function MetaTeams({
         <h2>Đội hình meta</h2>
         <div className="tb-detail-bar tb-team-bar">
           <a href={toHash({ tab: 'metateams' })}>← Tất cả đội</a>
-          {team && <CopyLink key={team.id} />}
+          {team && <CopyLink key={team.id} url={teamShareUrl(team.id)} />}
         </div>
         {team ? (
           <div className="tb-meta-list">

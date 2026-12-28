@@ -6,8 +6,10 @@ import { env } from 'cloudflare:test';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import * as list from './help/index';
+import { onRequestGet as shareTeam } from '../doi/[id]';
 import { onRequestGet as share } from '../nho-ghep/[id]';
 import { onRequestPost as createProfileHandler } from './profiles';
+import { upsertEntity } from '../_lib/gamedata-store';
 
 const db = env.DB;
 type Handler = PagesFunction<{ DB: D1Database }>;
@@ -41,6 +43,40 @@ beforeEach(async () => {
   await db.exec('DELETE FROM help_requests');
   await db.exec('DELETE FROM sessions');
   await db.exec('DELETE FROM profiles');
+});
+
+describe('GET /doi/:id', () => {
+  const openTeam = (id: string) =>
+    call(shareTeam, new Request(`https://vidu.pages.dev/doi/${encodeURIComponent(id)}`), { id });
+  const team = (id: string, nameVi: string) => ({
+    id,
+    nameVi,
+    season: 1,
+    tier: 'T1',
+    members: ['Đại Kiều', 'Tiểu Kiều', 'Chu Du'].map((generalNameVi) => ({ generalNameVi })),
+  });
+
+  it('xem trước có tên đội, hạng, mùa và ba tướng, rồi chuyển vào đội', async () => {
+    await upsertEntity(db, 'meta_teams', '1-dong-tuoc-1', team('1-dong-tuoc-1', 'Đồng Tước Cung'));
+    const res = await openTeam('1-dong-tuoc-1');
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('<meta property="og:title" content="Đội Đồng Tước Cung – T1, S1" />');
+    expect(html).toContain('<meta property="og:description" content="Đại Kiều, Tiểu Kiều, Chu Du" />');
+    expect(html).toContain('<meta property="og:image" content="https://vidu.pages.dev/og-v2.jpg" />');
+    expect(html).toContain('location.replace("/#/doi/1-dong-tuoc-1")');
+  });
+
+  it('tên đội có ký tự HTML không chèn được thẻ vào trang', async () => {
+    await upsertEntity(db, 'meta_teams', 'x', team('x', '"><script>'));
+    expect(await (await openTeam('x')).text()).not.toContain('"><script>');
+  });
+
+  it('đội không còn thì chuyển thẳng vào trang (báo lỗi ở đó)', async () => {
+    const res = await openTeam('khong-co');
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe('/#/doi/khong-co');
+  });
 });
 
 describe('GET /nho-ghep/:id', () => {

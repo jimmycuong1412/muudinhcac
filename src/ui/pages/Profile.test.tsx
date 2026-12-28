@@ -69,7 +69,7 @@ const generals: General[] = [
 ]
 
 describe('Profile page', () => {
-  it('(1) gửi form tạo profile gọi API với đúng tên + pin đã nhập', async () => {
+  it('(1) tạo profile chỉ cần tên: không hỏi mã PIN, xong thì bật lời nhắc PIN mặc định', async () => {
     vi.mocked(api.createProfile).mockResolvedValue({ token: 't', name: 'Tào Tháo' })
     vi.mocked(api.getInventory).mockResolvedValue({ generals: [], tactics: [] })
     vi.mocked(api.getTeamSets).mockResolvedValue({ teamSets: [] })
@@ -80,15 +80,14 @@ describe('Profile page', () => {
     // Chuyển sang chế độ tạo profile (tab).
     fireEvent.click(screen.getByRole('button', { name: 'Tạo profile' }))
 
+    expect(screen.queryByLabelText(/mã pin/i)).not.toBeInTheDocument()
     fireEvent.change(screen.getByLabelText(/tên hiển thị/i), { target: { value: 'Tào Tháo' } })
-    fireEvent.change(screen.getByLabelText(/^mã pin$/i), { target: { value: '1234' } })
-    fireEvent.change(screen.getByLabelText(/nhắc lại|xác nhận/i), { target: { value: '1234' } })
+    expect(store.get().pinNotice).toBe(false)
 
     fireEvent.click(screen.getByRole('button', { name: 'Tạo' }))
 
-    await waitFor(() => {
-      expect(api.createProfile).toHaveBeenCalledWith({ name: 'Tào Tháo', pin: '1234' })
-    })
+    await waitFor(() => expect(store.get().pinNotice).toBe(true))
+    expect(api.createProfile).toHaveBeenCalledWith({ name: 'Tào Tháo' })
   })
 
   it('(2) màn kho mặc định chọn hết; bỏ 1 tướng thì putInventory nhận đúng id đó trong danh sách THIẾU', async () => {
@@ -126,8 +125,6 @@ describe('Profile page', () => {
     render(<Profile store={store} generals={generals} tactics={[]} />)
     fireEvent.click(screen.getByRole('button', { name: 'Tạo profile' }))
     fireEvent.change(screen.getByLabelText(/tên hiển thị/i), { target: { value: 'Tào Tháo' } })
-    fireEvent.change(screen.getByLabelText(/^mã pin$/i), { target: { value: '1234' } })
-    fireEvent.change(screen.getByLabelText(/nhắc lại|xác nhận/i), { target: { value: '1234' } })
     fireEvent.click(screen.getByRole('button', { name: 'Tạo' }))
 
     expect(await screen.findByText(/không kết nối được máy chủ/i)).toBeInTheDocument()
@@ -142,8 +139,6 @@ describe('Profile page', () => {
     render(<Profile store={store} generals={generals} tactics={[]} />)
     fireEvent.click(screen.getByRole('button', { name: 'Tạo profile' }))
     fireEvent.change(screen.getByLabelText(/tên hiển thị/i), { target: { value: 'Jimmy' } })
-    fireEvent.change(screen.getByLabelText(/^mã pin$/i), { target: { value: '1234' } })
-    fireEvent.change(screen.getByLabelText(/nhắc lại|xác nhận/i), { target: { value: '1234' } })
     fireEvent.click(screen.getByRole('button', { name: 'Tạo' }))
 
     expect(await screen.findByText(/tên đã có người dùng/i)).toBeInTheDocument()
@@ -417,8 +412,6 @@ describe('captcha khi tạo profile', () => {
     render(<Profile store={createStore()} generals={generals} tactics={[]} />)
     fireEvent.click(screen.getByRole('button', { name: 'Tạo profile' }))
     fireEvent.change(screen.getByLabelText(/tên hiển thị/i), { target: { value: 'Tào Tháo' } })
-    fireEvent.change(screen.getByLabelText(/^mã pin$/i), { target: { value: '1234' } })
-    fireEvent.change(screen.getByLabelText(/nhắc lại/i), { target: { value: '1234' } })
     await waitFor(() => expect(widget.render).toHaveBeenCalled())
   }
   const submit = () => fireEvent.click(screen.getByRole('button', { name: 'Tạo' }))
@@ -435,7 +428,7 @@ describe('captcha khi tạo profile', () => {
     act(() => pass('tok-1'))
     submit()
     await waitFor(() =>
-      expect(api.createProfile).toHaveBeenCalledWith({ name: 'Tào Tháo', pin: '1234', captchaToken: 'tok-1' }),
+      expect(api.createProfile).toHaveBeenCalledWith({ name: 'Tào Tháo', captchaToken: 'tok-1' }),
     )
   })
 

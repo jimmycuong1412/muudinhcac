@@ -76,6 +76,12 @@ describe('danh sách chiến pháp', () => {
     expect(first).toHaveTextContent('mô tả Hay Dùng')
   })
 
+  it('không liệt kê chiến pháp tự mang của tướng', () => {
+    render(<Tactics tactics={[...tactics, tactic('Tự Mang', { isSelfOnly: true })]} metaTeams={teams} />)
+    expect(names()).toEqual(['Hay Dùng', 'Ít Dùng', 'Chưa Dùng'])
+    expect(screen.getByText(/^3 chiến pháp/)).toBeInTheDocument()
+  })
+
   it('lọc theo nhóm, theo mùa S3 và theo có trong meta', () => {
     render(<Tactics tactics={tactics} metaTeams={teams} />)
     fireEvent.click(screen.getByRole('button', { name: 'Trị Liệu' }))

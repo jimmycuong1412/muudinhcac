@@ -11,6 +11,9 @@ export const LOCKOUT_MAX_FAILS = 5;
 /** Thời gian khoá, ms (mục 8: 15 phút). */
 export const LOCKOUT_MS = 15 * 60 * 1000;
 
+/** PIN của profile mới khi người tạo không chọn. Giao diện giữ bản riêng ở src/ui/pin.ts. */
+export const DEFAULT_PIN = '1234';
+
 /** Một dòng trong bảng profiles. */
 export interface ProfileRow {
   id: string;
@@ -28,6 +31,8 @@ export interface ProfileRow {
   is_admin: number;
   /** 1 = tài khoản chủ (admin đầu tiên), không ai khác đụng được. */
   is_owner: number;
+  /** 1 = còn dùng DEFAULT_PIN, 0 = không, NULL = chưa kiểm tra (xem hasDefaultPin). */
+  pin_is_default: number | null;
 }
 
 /** Lỗi ném ra khi name_key đã tồn tại. */
@@ -123,6 +128,7 @@ export async function createProfile(
     updated_at: now,
     is_admin: 0,
     is_owner: 0,
+    pin_is_default: null,
   };
 }
 
@@ -213,7 +219,7 @@ export async function updateTeamSets(
     .run();
 }
 
-/** Đổi passkey: ghi salt + hash mới (tầng API đã xác minh pin cũ). */
+/** Đổi passkey: ghi salt + hash mới (tầng API đã xác minh pin cũ), xoá cờ PIN mặc định đã ghi. */
 export async function updatePin(
   db: D1Database,
   id: string,
@@ -222,7 +228,7 @@ export async function updatePin(
 ): Promise<void> {
   const now = Date.now();
   await db
-    .prepare('UPDATE profiles SET pin_salt = ?2, pin_hash = ?3, updated_at = ?4 WHERE id = ?1')
+    .prepare('UPDATE profiles SET pin_salt = ?2, pin_hash = ?3, pin_is_default = NULL, updated_at = ?4 WHERE id = ?1')
     .bind(id, pinSaltHex, pinHash, now)
     .run();
 }

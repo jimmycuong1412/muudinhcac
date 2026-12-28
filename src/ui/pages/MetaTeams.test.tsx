@@ -145,6 +145,20 @@ describe('tô màu theo kho khi xem đội', () => {
   })
 })
 
+describe('bấm tên tướng', () => {
+  it('mở trang thông tin tướng, kể cả tướng thay thế', () => {
+    const [a, b] = gameData.generals
+    const t = team([
+      { generalId: a.id, generalNameVi: a.nameVi, extraNamesVi: [b.nameVi] },
+      { generalId: null, generalNameVi: 'Chưa rõ tướng' },
+    ])
+    render(<MetaTeams data={{ ...gameData, metaTeams: [t] }} />)
+    expect(screen.getByRole('link', { name: a.nameVi })).toHaveAttribute('href', `#/tuong/${a.id}`)
+    expect(screen.getByRole('link', { name: b.nameVi })).toHaveAttribute('href', `#/tuong/${b.id}`)
+    expect(screen.queryByRole('link', { name: 'Chưa rõ tướng' })).not.toBeInTheDocument()
+  })
+})
+
 describe('MetaTeams — tải ảnh', () => {
   it('mọi ảnh trên trang chỉ tải khi cuộn tới', () => {
     const { container } = render(<MetaTeams data={gameData} />)

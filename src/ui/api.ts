@@ -133,7 +133,6 @@ export async function getSignupConfig(): Promise<{ turnstileSiteKey: string | nu
 /** Tạo profile mới → lưu token, trả { token, name }. */
 export async function createProfile(input: {
   name: string
-  pin: string
   captchaToken?: string
 }): Promise<AuthResult> {
   const r = await request<AuthResult>('/api/profiles', { method: 'POST', body: input })

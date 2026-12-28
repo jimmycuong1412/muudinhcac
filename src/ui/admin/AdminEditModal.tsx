@@ -154,7 +154,12 @@ export function AdminEditModal({ kind, entity, isNew = false, onClose }: AdminEd
   return (
     <div className="tb-modal-backdrop">
       <form className="tb-modal" role="dialog" aria-modal="true" aria-label={title} onSubmit={onSave}>
-        <h3>{title}</h3>
+        <div className="tb-modal-head">
+          <h3>{title}</h3>
+          <button type="button" className="tb-modal-close" aria-label="Đóng" title="Đóng" onClick={onClose}>
+            ✕
+          </button>
+        </div>
         <p className="tb-card-meta">id: {entity.id}</p>
         {fields.map((f) => (
           <div key={f.path} className="tb-modal-field">

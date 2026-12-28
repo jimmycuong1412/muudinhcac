@@ -11,6 +11,12 @@ vi.mock('./GameDataContext', async (original) => ({
   useGameDataOr: (given: unknown, pick: (d: typeof gameData) => unknown) => given ?? pick(gameData),
 }))
 
+vi.mock('./chat/chat-api', async (original) => ({
+  ...(await original<typeof import('./chat/chat-api')>()),
+  getChat: vi.fn(async () => ({ needsPin: false, unread: 4, rooms: [{ with: 'all', name: null, unread: 4 }], members: [] })),
+  pollRoom: vi.fn(async () => ({ messages: [], more: false, deleted: [], unread: 0, now: 1, blocked: null })),
+}))
+
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
@@ -73,11 +79,11 @@ describe('App — đường dẫn riêng cho từng trang', () => {
     expect(screen.getByRole('link', { name: /Tất cả đội/ })).toHaveAttribute('href', '#/')
   })
 
-  it('mỗi thẻ đội có link riêng', () => {
+  it('mỗi thẻ đội có nút chia sẻ', () => {
     render(<App />)
     const card = screen.getAllByTestId('meta-team-card')[0]
     const name = within(card).getByRole('heading', { level: 3 }).textContent!
-    expect(within(card).getByRole('link', { name: `Link đội ${name}` }).getAttribute('href')).toMatch(/^#\/doi\/.+/)
+    expect(within(card).getByRole('button', { name: `Chia sẻ đội ${name}` })).toBeInTheDocument()
   })
 
   it('ai cũng mở được trang Chiến pháp bằng link', () => {
@@ -97,7 +103,7 @@ describe('App — đường dẫn riêng cho từng trang', () => {
 })
 
 describe('App — chép link đội', () => {
-  it('bấm "Chép link" thì chép đúng đường dẫn đang mở', async () => {
+  it('bấm "Chép link" thì chép link có xem trước của đội đang mở', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     window.history.replaceState(null, '', `/#/doi/${encodeURIComponent(gameData.metaTeams[0].id)}`)
@@ -105,8 +111,51 @@ describe('App — chép link đội', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Chép link' }))
     })
-    expect(writeText).toHaveBeenCalledWith(window.location.href)
+    expect(writeText).toHaveBeenCalledWith(
+      `${window.location.origin}/doi/${encodeURIComponent(gameData.metaTeams[0].id)}`,
+    )
     expect(screen.getByRole('status')).toHaveTextContent('Đã chép link')
+  })
+})
+
+describe('App — chat', () => {
+  const nav = () => within(screen.getByRole('navigation', { name: 'Điều hướng chính' }))
+  const bubble = () => screen.queryByRole('button', { name: 'Chat, 4 tin chưa đọc' })
+  const login = () => act(async () => store.setProfile({ id: 'k', name: 'Khoa', isAdmin: false }))
+
+  it('khách không có bong bóng; mở link chat thì được mời đăng nhập', () => {
+    window.history.replaceState(null, '', '/#/chat')
+    render(<App />)
+    expect(bubble()).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Đăng nhập' }))
+    expect(window.location.hash).toBe('#/tai-khoan')
+  })
+
+  it('đổi trang thì khung vẫn mở, chữ đang gõ còn nguyên; ở mục Chat thì bong bóng ẩn', async () => {
+    render(<App />)
+    await login()
+    expect(nav().getByRole('button', { name: 'Chat (4)' })).toBeInTheDocument()
+    fireEvent.click(bubble()!)
+    fireEvent.change(await screen.findByRole('textbox', { name: 'Tin nhắn' }), { target: { value: 'dở dang' } })
+    await act(async () => void fireEvent.click(nav().getByRole('button', { name: 'Chiến pháp' })))
+    expect(screen.getByRole('textbox', { name: 'Tin nhắn' })).toHaveValue('dở dang')
+
+    await act(async () => void fireEvent.click(nav().getByRole('button', { name: /^Chat/ })))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Chat' })).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Tin nhắn' })).toHaveValue('dở dang')
+  })
+
+  it('đăng xuất thì bong bóng và chữ đang gõ mất, tài khoản sau không thấy', async () => {
+    render(<App />)
+    await login()
+    act(() => store.set({ chatOpen: true, chatRoom: 'all' }))
+    fireEvent.change(await screen.findByRole('textbox', { name: 'Tin nhắn' }), { target: { value: 'bí mật' } })
+    act(() => store.setProfile(null))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    await login()
+    act(() => store.set({ chatOpen: true, chatRoom: 'all' }))
+    expect(await screen.findByRole('textbox', { name: 'Tin nhắn' })).toHaveValue('')
   })
 })
 
@@ -132,6 +181,35 @@ describe('App — menu tài khoản', () => {
     })
     expect(window.location.hash).toBe('#/tai-khoan')
     expect(screen.getByRole('heading', { level: 2, name: 'Kho tướng của Khoa' })).toBeInTheDocument()
+  })
+
+  const justCreated = () => act(() => {
+    store.setProfile({ id: 'k', name: 'Khoa', isAdmin: false })
+    store.set({ pinNotice: true })
+  })
+
+  it('vừa tạo profile thì nhắc PIN mặc định; "Đổi mã PIN" mở màn đổi PIN', async () => {
+    render(<App />)
+    justCreated()
+    const dialog = screen.getByRole('dialog', { name: 'Đã tạo profile' })
+    expect(dialog).toHaveTextContent('1234')
+    await act(async () => {
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Đổi mã PIN' }))
+    })
+    expect(window.location.hash).toBe('#/tai-khoan/doi-pin')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('"Để sau" đóng lời nhắc; đăng xuất rồi vào tài khoản khác không còn nhắc', () => {
+    render(<App />)
+    justCreated()
+    fireEvent.click(screen.getByRole('button', { name: 'Để sau' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+    justCreated()
+    act(() => store.setProfile(null))
+    login()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('đăng xuất từ menu: xoá phiên và tên trên thanh trên', async () => {

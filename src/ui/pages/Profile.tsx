@@ -103,7 +103,6 @@ function AuthScreen({ store }: { store: Store }) {
   const [mode, setMode] = useState<Mode>('login')
   const [name, setName] = useState('')
   const [pin, setPin] = useState('')
-  const [pin2, setPin2] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [lockedMsg, setLockedMsg] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -148,17 +147,16 @@ function AuthScreen({ store }: { store: Store }) {
     e.preventDefault()
     reset()
     if (!validName(name)) return setError('Tên phải dài 2–24 ký tự')
-    if (!validPin(pin)) return setError('Mã PIN phải gồm đúng 4 chữ số')
-    if (pin !== pin2) return setError('Hai lần nhập mã PIN không khớp')
     if (siteKey && !captcha) return setError('Hãy xác nhận captcha trước khi tạo profile')
     setBusy(true)
     try {
       const r = await api.createProfile({
         name: name.trim(),
-        pin,
         ...(siteKey ? { captchaToken: captcha } : {}),
       })
       afterAuth(r.name)
+      // App vẽ lời nhắc: màn này biến mất ngay khi đã đăng nhập.
+      store.set({ pinNotice: true })
     } catch (err) {
       setError(err instanceof api.ApiError ? err.message : 'Không tạo được profile')
       // Mã captcha chỉ dùng được một lần.
@@ -216,27 +214,6 @@ function AuthScreen({ store }: { store: Store }) {
             Tên hiển thị
             <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} />
           </label>
-          <label>
-            Mã PIN
-            <input
-              type="password"
-              inputMode="numeric"
-              value={pin}
-              onChange={(e) => setPin(e.target.value)}
-              maxLength={4}
-            />
-          </label>
-          <label>
-            Nhắc lại mã PIN
-            <input
-              type="password"
-              inputMode="numeric"
-              value={pin2}
-              onChange={(e) => setPin2(e.target.value)}
-              maxLength={4}
-            />
-          </label>
-          <p className="tb-hint">{PIN_REMINDER}</p>
           {siteKey && (
             <Turnstile
               siteKey={siteKey}

@@ -1,5 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { GameData } from '../../engine/types'
+import * as adminApi from '../admin/admin-api'
+import type { AdminProfile } from '../admin/admin-api'
+import { ProfileActions, errorText, useProfileRun } from '../admin/ProfileActions'
+import { useAdmin } from '../admin/useAdmin'
 import * as api from '../api'
 import type { Member } from '../api'
 import { useGameDataOr } from '../GameDataContext'
@@ -7,12 +11,12 @@ import { GeneralAvatar } from '../components/GeneralAvatar'
 import { groupByFaction } from '../groupByFaction'
 import { visibleGenerals } from '../hiddenGenerals'
 import { matchesQuery } from '../search'
-import { filterByInventory } from '../store'
+import { filterByInventory, store } from '../store'
 import { MetaTeams } from './MetaTeams'
 
 /* ===========================================================================
  * Trang "Thành viên": xem tướng, chiến pháp và đội meta ghép được của người khác.
- * Chỉ xem — máy chủ không có lệnh ghi kho người khác.
+ * Kho chỉ xem — máy chủ không có lệnh ghi kho người khác. Admin có thêm nút đặt PIN và xoá.
  * ======================================================================== */
 
 export interface MembersProps {
@@ -31,6 +35,9 @@ const VIEWS: { id: View; label: string }[] = [
   { id: 'generals', label: 'Tướng' },
   { id: 'tactics', label: 'Chiến pháp' },
 ]
+
+/** Mở khung chat nổi với một người. */
+const openChat = (memberId: string) => store.set({ chatOpen: true, chatRoom: memberId })
 
 export function Members({ data: dataProp, memberId, loggedIn, onOpen, onLogin }: MembersProps) {
   const data = useGameDataOr(dataProp, (d) => d)
@@ -51,6 +58,29 @@ export function Members({ data: dataProp, memberId, loggedIn, onOpen, onLogin }:
       alive = false
     }
   }, [loggedIn])
+
+  // Quyền quản lý từng người (chủ, chính mình) chỉ API admin mới cho biết.
+  const isAdmin = useAdmin()
+  const manage = isAdmin && loggedIn && !memberId
+  const [profiles, setProfiles] = useState<AdminProfile[]>([])
+  const loadProfiles = useCallback(async () => {
+    try {
+      setProfiles((await adminApi.listProfiles()).profiles)
+    } catch (e) {
+      setError(errorText(e))
+    }
+  }, [])
+  useEffect(() => {
+    if (manage) void loadProfiles()
+  }, [manage, loadProfiles])
+  const admin = useProfileRun(async () => {
+    try {
+      setMembers((await api.listMembers()).members)
+    } catch (e) {
+      setError(errorText(e))
+    }
+    await loadProfiles()
+  })
 
   // Đếm đúng những gì trang kho của họ hiện: không tính tướng tạm ẩn và chiến pháp tự mang.
   const generals = useMemo(() => visibleGenerals(data.generals), [data])
@@ -95,6 +125,8 @@ export function Members({ data: dataProp, memberId, loggedIn, onOpen, onLogin }:
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
+      {manage && admin.notice && <p className="tb-card-meta" role="status">{admin.notice}</p>}
+      {manage && admin.error && <p className="tb-error" role="alert">{admin.error}</p>}
       {error && <p className="tb-error" role="alert">{error}</p>}
       {!members && !error && <p className="tb-empty">Đang tải…</p>}
       {members && shown.length === 0 && <p className="tb-empty">Không có thành viên nào khớp.</p>}
@@ -102,7 +134,8 @@ export function Members({ data: dataProp, memberId, loggedIn, onOpen, onLogin }:
         {shown.map((m) => {
           const g = filterByInventory(generals, m.inventory.generals).length
           const t = filterByInventory(tactics, m.inventory.tactics).length
-          return (
+          const profile = manage ? profiles.find((p) => p.id === m.id) : undefined
+          const card = (
             <button
               key={m.id}
               type="button"
@@ -119,6 +152,20 @@ export function Members({ data: dataProp, memberId, loggedIn, onOpen, onLogin }:
               </span>
               <span className="tb-card-meta">{g} tướng · {t} chiến pháp</span>
             </button>
+          )
+          if (m.isSelf) return card
+          // Thẻ đã là <button> nên các nút khác đứng cạnh, không lồng vào trong.
+          return (
+            <div key={m.id} className="tb-member-item">
+              {card}
+              <button type="button" aria-label={`Nhắn riêng ${m.name}`} onClick={() => openChat(m.id)}>
+                Nhắn riêng
+              </button>
+              {/* Tài khoản chủ: máy chủ từ chối, không cần nút quản lý. */}
+              {profile && !profile.isOwner && (
+                <ProfileActions profile={profile} busy={admin.busy} run={admin.run} only={['pin', 'delete']} />
+              )}
+            </div>
           )
         })}
       </div>
@@ -146,6 +193,11 @@ function MemberView({
       <h2>
         {member.name} <span className="tb-card-meta">(chỉ xem)</span>
       </h2>
+      {!member.isSelf && (
+        <button type="button" onClick={() => openChat(member.id)}>
+          Nhắn riêng
+        </button>
+      )}
       <div className="tb-tabs" role="group" aria-label="Xem">
         {VIEWS.map((v) => (
           <button key={v.id} type="button" aria-current={view === v.id ? 'page' : undefined} onClick={() => setView(v.id)}>

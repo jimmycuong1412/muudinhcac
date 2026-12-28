@@ -5,6 +5,7 @@
  * ======================================================================== */
 
 import { useEffect, useRef, useState } from 'react'
+import { unreadText } from './chat/unread'
 import type { AccountView } from './route'
 
 export type NavTab =
@@ -16,18 +17,21 @@ export type NavTab =
   | 'members'
   /** Nhờ ghép đội: mở từ menu tài khoản hoặc từ link. */
   | 'help'
+  | 'chat'
   | 'profile'
 
 /** Thứ tự + nhãn tiếng Việt của các tab (một nguồn sự thật). */
 export const NAV_TABS: { id: NavTab; label: string }[] = [
-  { id: 'metateams', label: 'Đội hình meta' },
+  { id: 'metateams', label: 'Meta' },
   { id: 'generals', label: 'Tướng' },
   { id: 'tactics', label: 'Chiến pháp' },
   { id: 'metateamsets', label: '5 đội đồng thời' },
   { id: 'khaihoang', label: 'Khai hoang' },
-  // Chỉ hiện khi đã đăng nhập.
   { id: 'members', label: 'Thành viên' },
+  { id: 'chat', label: 'Chat' },
 ]
+
+const LOGGED_IN_ONLY: NavTab[] = ['members', 'chat']
 
 export type AccountAction = AccountView | 'help' | 'logout'
 
@@ -111,24 +115,26 @@ export interface NavProps {
   profileName: string | null
   /** Người đăng nhập là admin: hiện thêm mục quản lý. */
   isAdmin?: boolean
+  /** Số tin chat chưa đọc. */
+  unread?: number
   /** Chọn một mục trong menu tài khoản. */
   onAccount: (action: AccountAction) => void
 }
 
-export function Nav({ tab, onSelectTab, profileName, isAdmin = false, onAccount }: NavProps) {
+export function Nav({ tab, onSelectTab, profileName, isAdmin = false, unread = 0, onAccount }: NavProps) {
   return (
     <header className="tb-topbar">
       <strong className="tb-brand">Mưu Định Các</strong>
 
       <nav className="tb-nav" aria-label="Điều hướng chính">
-        {NAV_TABS.filter((t) => profileName || t.id !== 'members').map((t) => (
+        {NAV_TABS.filter((t) => profileName || !LOGGED_IN_ONLY.includes(t.id)).map((t) => (
           <button
             key={t.id}
             type="button"
             aria-current={tab === t.id ? 'page' : undefined}
             onClick={() => onSelectTab(t.id)}
           >
-            {t.label}
+            {t.id === 'chat' && unread > 0 ? `${t.label} (${unreadText(unread)})` : t.label}
           </button>
         ))}
       </nav>

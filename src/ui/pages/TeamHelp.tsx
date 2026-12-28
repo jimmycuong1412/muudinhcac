@@ -4,7 +4,8 @@ import { emptyTeam, type HelpTeam } from '../../engine/helpTeams'
 import * as api from '../api'
 import { useGameDataOr } from '../GameDataContext'
 import { GeneralAvatar } from '../components/GeneralAvatar'
-import { CopyLink, Owned } from './MetaTeams'
+import { CopyLink } from '../components/CopyLink'
+import { Owned } from './MetaTeams'
 import { TeamBuilder } from './TeamBuilder'
 
 /* ===========================================================================
@@ -96,7 +97,7 @@ function MyRequests({ onOpen }: { onOpen: (id?: string) => void }) {
   return (
     <section className="tb-page">
       <h2>Nhờ ghép đội</h2>
-      <p className="tb-card-meta">Tạo phiếu, gửi link cho người bạn muốn nhờ. Họ ghép đội từ tướng và chiến pháp bạn đang có.</p>
+      <p className="tb-card-meta">Tạo link rồi gửi cho người bạn muốn nhờ. Họ ghép đội từ tướng và chiến pháp bạn đang có.</p>
       <form className="tb-help-form" onSubmit={create}>
         <input
           aria-label="Lời nhắn"
@@ -105,7 +106,7 @@ function MyRequests({ onOpen }: { onOpen: (id?: string) => void }) {
           value={note}
           onChange={(e) => setNote(e.target.value)}
         />
-        <button type="submit" disabled={busy}>Tạo phiếu</button>
+        <button type="submit" disabled={busy}>Tạo link</button>
       </form>
       {error && <p className="tb-error" role="alert">{error}</p>}
       {!requests && !error && <p className="tb-empty">Đang tải…</p>}

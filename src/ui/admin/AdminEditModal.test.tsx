@@ -126,6 +126,14 @@ describe('AdminEditModal', () => {
     expect(sentBody().tier).toBeNull()
   })
 
+  it('nút ✕ ở góc đóng form, không ghi gì', () => {
+    const onClose = vi.fn()
+    renderModal({ kind: 'meta_teams', entity: team, isNew: true, onClose })
+    fireEvent.click(screen.getByRole('button', { name: 'Đóng' }))
+    expect(onClose).toHaveBeenCalled()
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
   it('422 → hiện thông báo máy chủ, không đóng, không reload', async () => {
     fetchMock.mockResolvedValue(reply({ error: 'Dữ liệu không hợp lệ: thử' }, 422))
     const onClose = vi.fn()

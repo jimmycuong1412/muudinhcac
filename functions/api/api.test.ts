@@ -98,9 +98,16 @@ describe('tạo profile + login', () => {
     expect(data.token).toMatch(/^[0-9a-f]{64}$/);
   });
 
+  it('tạo profile chỉ với tên thì PIN mặc định là 1234', async () => {
+    const created = await call(createProfileHandler, jsonReq('http://x/api/profiles', 'POST', { name: 'ChiCoTen' }));
+    expect(created.status).toBe(201);
+    const res = await call(loginHandler, jsonReq('http://x/api/login', 'POST', { name: 'ChiCoTen', pin: '1234' }));
+    expect(res.status).toBe(200);
+  });
+
   it('trùng tên (không phân biệt hoa/thường) → 409', async () => {
     await createProfile('JimmyC', '1234');
-    const res = await call(createProfileHandler, jsonReq('http://x/api/profiles', 'POST', { name: 'jimmyc', pin: '5678' }));
+    const res = await call(createProfileHandler, jsonReq('http://x/api/profiles', 'POST', { name: 'jimmyc' }));
     expect(res.status).toBe(409);
   });
 });
@@ -178,7 +185,7 @@ describe('validation đầu vào (tạo profile)', () => {
     expect(res.status).toBe(400);
   });
   it('pin không phải 4 chữ số → 400', async () => {
-    for (const pin of ['123', '12345', 'abcd', '12a4', '']) {
+    for (const pin of ['123', '12345', 'abcd', '12a4', '', null]) {
       const res = await call(createProfileHandler, jsonReq('http://x/api/profiles', 'POST', { name: 'ValidName', pin }));
       expect(res.status).toBe(400);
     }

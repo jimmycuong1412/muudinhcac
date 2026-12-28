@@ -7,6 +7,7 @@ import { Nav } from './ui/Nav'
 import { navigate, useRoute } from './ui/route'
 import { logout } from './ui/session'
 import { Footer } from './ui/Footer'
+import { DefaultPinNotice } from './ui/components/DefaultPinNotice'
 import { Generals } from './ui/pages/Generals'
 import { GeneralDetail, findGeneral } from './ui/pages/GeneralDetail'
 import { Tactics } from './ui/pages/Tactics'
@@ -18,6 +19,7 @@ import { AdminProfiles } from './ui/pages/AdminProfiles'
 import { KhaiHoang } from './ui/pages/KhaiHoang'
 import { Members } from './ui/pages/Members'
 import { TeamHelp } from './ui/pages/TeamHelp'
+import { Chat } from './ui/chat/Chat'
 
 /** Điều hướng theo đường dẫn sau dấu # (xem ui/route.ts), không dùng thư viện router. */
 
@@ -42,7 +44,7 @@ function AppContent() {
   // nên Nav (chọn mùa, ô profile) và ô profile luôn cập nhật.
   // useSyncExternalStore đọc lại sau khi đăng ký, nên không lỡ thay đổi xảy ra giữa lúc
   // dựng và lúc đăng ký (vd phiên đăng nhập được khôi phục đúng lúc đó).
-  const { inventory, inventoryTactics, profile } = useSyncExternalStore(store.subscribe, store.get)
+  const { inventory, inventoryTactics, profile, pinNotice, chatUnread } = useSyncExternalStore(store.subscribe, store.get)
 
   const selectedGeneral = generalId ? findGeneral(gameData, generalId) : undefined
   const selectedTactic = tacticId ? findTactic(gameData, tacticId) : undefined
@@ -54,6 +56,7 @@ function AppContent() {
         onSelectTab={(next) => navigate({ tab: next })}
         profileName={profile?.name ?? null}
         isAdmin={profile?.isAdmin === true}
+        unread={chatUnread}
         onAccount={(action) => {
           if (action === 'logout') {
             // Rời màn kho chiến pháp/đổi PIN để lần đăng nhập sau về kho tướng.
@@ -121,7 +124,27 @@ function AppContent() {
           <Profile store={store} view={route.view} onClosePin={() => navigate({ tab: 'profile' })} />
         ))}
 
+      {/* Luôn dựng để chuyển trang không mất cuộc trò chuyện và chữ đang gõ. */}
+      {profile && <Chat key={profile.id} page={tab === 'chat'} room={route.chatWith} />}
+      {tab === 'chat' && !profile && (
+        <section className="tb-page">
+          <h2>Chat</h2>
+          <p className="tb-empty">Đăng nhập để trò chuyện với các thành viên.</p>
+          <button type="button" onClick={() => navigate({ tab: 'profile' })}>Đăng nhập</button>
+        </section>
+      )}
+
       <Footer />
+
+      {profile && pinNotice && (
+        <DefaultPinNotice
+          onChangePin={() => {
+            store.set({ pinNotice: false })
+            navigate({ tab: 'profile', view: 'pin' })
+          }}
+          onClose={() => store.set({ pinNotice: false })}
+        />
+      )}
     </>
   )
 }

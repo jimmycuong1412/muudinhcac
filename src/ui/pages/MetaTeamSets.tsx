@@ -3,7 +3,7 @@ import type { GameData, General, MetaTeam, MetaTeamSet, MetaTeamSetTeam, MetaTea
 import { useGameDataOr } from '../GameDataContext'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { tierRank } from '../tier'
-import { Owned, TacticNames } from './MetaTeams'
+import { GeneralLink, Owned, TacticNames } from './MetaTeams'
 
 /* ===========================================================================
  * Trang "5 đội đồng thời": các bộ 5 đội dựng sẵn theo mùa (S1–S3), chỉ hiển thị.
@@ -54,7 +54,9 @@ function Member({ m, data, missing, missingTactics, idByName }: { m: MetaTeamSet
         <GeneralAvatar general={avatar as General} size={44} />
         <div className="tb-meta-member-name">
           <strong>
-            <Owned id={m.generalId} missing={missing}>{m.generalNameVi}</Owned>
+            <GeneralLink id={m.generalId} data={data}>
+              <Owned id={m.generalId} missing={missing}>{m.generalNameVi}</Owned>
+            </GeneralLink>
           </strong>
         </div>
       </div>

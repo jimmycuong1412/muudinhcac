@@ -1,13 +1,14 @@
 /**
- * POST /api/profiles — tạo profile mới { name, pin } → trả token (mục 8).
+ * POST /api/profiles — tạo profile mới { name } → trả token (mục 8).
  *
- * Validation (mục 8): tên 2–24 ký tự, pin đúng 4 chữ số → 400 nếu sai.
+ * Không gửi pin thì dùng mã mặc định; trang sẽ nhắc người dùng đổi.
+ * Validation (mục 8): tên 2–24 ký tự, pin (nếu gửi) đúng 4 chữ số → 400 nếu sai.
  * Trùng tên (name_key) → 409. Thành công → tạo phiên, trả { token }.
  * Tài khoản mới sở hữu sẵn tất cả (mục 10: kho "mặc định đã chọn hết").
  * Đã cấu hình Turnstile thì phải kèm captchaToken hợp lệ; GET cho biết khoá công khai.
  * KHÔNG log pin/token.
  */
-import { createProfile, DuplicateNameError } from '../_lib/profile';
+import { createProfile, DEFAULT_PIN, DuplicateNameError } from '../_lib/profile';
 import { createSession } from '../_lib/auth';
 import { GameDataUnavailableError, getValidIds } from '../_lib/gamedata';
 import { errorResponse, isValidDisplayName, isValidPin, json, readJson } from '../_lib/http';
@@ -38,7 +39,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!isValidDisplayName(body.name)) {
     return errorResponse('Tên phải dài 2–24 ký tự', 400);
   }
-  if (!isValidPin(body.pin)) {
+  const requestedPin = body.pin === undefined ? DEFAULT_PIN : body.pin;
+  if (!isValidPin(requestedPin)) {
     return errorResponse('Mã PIN phải gồm đúng 4 chữ số', 400);
   }
 
@@ -53,7 +55,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   const displayName = (body.name as string).trim();
-  const pin = body.pin as string;
+  const pin = requestedPin as string;
 
   try {
     const inventory = await startingInventory(env.DB);

@@ -87,7 +87,7 @@ describe('Nhờ ghép đội: phiếu của tôi', () => {
     show()
     await screen.findByText('2 bộ đội')
     fireEvent.change(screen.getByRole('textbox', { name: 'Lời nhắn' }), { target: { value: 'đội kỵ' } })
-    click('Tạo phiếu')
+    click('Tạo link')
     await waitFor(() => expect(onOpen).toHaveBeenCalledWith('r2'))
     expect(api.createHelp).toHaveBeenCalledWith('đội kỵ')
   })

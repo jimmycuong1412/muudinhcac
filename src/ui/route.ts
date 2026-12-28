@@ -19,6 +19,8 @@ export interface Route {
   memberId?: string
   /** Một phiếu nhờ ghép đội (chỉ dùng với tab 'help'). */
   helpId?: string
+  /** Cuộc trò chuyện đang mở: 'all' hoặc id người kia (chỉ dùng với tab 'chat'). */
+  chatWith?: string
   /** Xem riêng một đội meta. */
   teamId?: string
   /** Kho chiến pháp, đổi mã PIN hoặc quản lý profile (chỉ dùng với tab 'profile'). */
@@ -33,12 +35,19 @@ const SLUG: Record<NavTab, string> = {
   khaihoang: 'khai-hoang',
   members: 'thanh-vien',
   help: 'nho-ghep',
+  chat: 'chat',
   profile: 'tai-khoan',
 }
 
 export function toHash(route: Route): string {
   if (route.teamId) return `#/doi/${encodeURIComponent(route.teamId)}`
-  const id = route.generalId ?? route.tacticId ?? route.memberId ?? route.helpId ?? (route.view && ACCOUNT_SLUG[route.view])
+  const id =
+    route.generalId ??
+    route.tacticId ??
+    route.memberId ??
+    route.helpId ??
+    route.chatWith ??
+    (route.view && ACCOUNT_SLUG[route.view])
   return `#/${SLUG[route.tab]}${id ? `/${encodeURIComponent(id)}` : ''}`
 }
 
@@ -61,6 +70,7 @@ export function parseHash(hash: string): Route {
   if (tab === 'tactics' && id) return { tab, tacticId: id }
   if (tab === 'members' && id) return { tab, memberId: id }
   if (tab === 'help' && id) return { tab, helpId: id }
+  if (tab === 'chat' && id) return { tab, chatWith: id }
   const view = (['tactics', 'pin', 'manage'] as const).find((v) => ACCOUNT_SLUG[v] === id)
   if (tab === 'profile' && view) return { tab, view }
   return { tab }
