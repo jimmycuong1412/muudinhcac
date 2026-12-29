@@ -1,10 +1,15 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { render, screen, cleanup, fireEvent, within } from '@testing-library/react'
 import type { MetaTeam, MetaTeamSet } from '../../engine/types'
-import { MetaTeamSets } from './MetaTeamSets'
+import { MetaTeamSets as Page, type MetaTeamSetsProps } from './MetaTeamSets'
 import { gameData } from '../data'
 
 afterEach(cleanup)
+
+/** Trang mở sẵn ở mục "Xếp từ kho của tôi"; các test ở đây xem mục "Bộ có sẵn". */
+function MetaTeamSets(props: MetaTeamSetsProps) {
+  return <Page {...props} view="ready" />
+}
 
 function mkSet(ids: (string | null)[]): MetaTeamSet {
   return {

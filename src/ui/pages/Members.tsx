@@ -135,34 +135,32 @@ export function Members({ data: dataProp, memberId, loggedIn, onOpen, onLogin }:
           const g = filterByInventory(generals, m.inventory.generals).length
           const t = filterByInventory(tactics, m.inventory.tactics).length
           const profile = manage ? profiles.find((p) => p.id === m.id) : undefined
-          const card = (
-            <button
-              key={m.id}
-              type="button"
-              className="tb-admin-row tb-member-row"
-              data-testid="member-row"
-              onClick={() => onOpen(m.id)}
-            >
-              <span className="tb-admin-who">
-                <span className="tb-card-name">{m.name}</span>
-                {m.isSelf && <span className="tb-card-meta">(bạn)</span>}
-                {g === generals.length && t === tactics.length && (
-                  <span className="tb-badge tb-badge-warn">Chưa chỉnh kho</span>
-                )}
-              </span>
-              <span className="tb-card-meta">{g} tướng · {t} chiến pháp</span>
-            </button>
-          )
-          if (m.isSelf) return card
-          // Thẻ đã là <button> nên các nút khác đứng cạnh, không lồng vào trong.
           return (
             <div key={m.id} className="tb-member-item">
-              {card}
-              <button type="button" aria-label={`Nhắn riêng ${m.name}`} onClick={() => openChat(m.id)}>
-                Nhắn riêng
-              </button>
+              {/* Bấm đâu trên thẻ cũng mở kho (CSS kéo nút phủ cả thẻ), trừ nút nhắn riêng nằm trên. */}
+              <div className="tb-admin-row tb-member-row" data-testid="member-row">
+                <button type="button" className="tb-admin-who tb-member-open" onClick={() => onOpen(m.id)}>
+                  <span className="tb-card-name">{m.name}</span>
+                  {m.isSelf && <span className="tb-card-meta">(bạn)</span>}
+                  {g === generals.length && t === tactics.length && (
+                    <span className="tb-badge tb-badge-warn">Chưa chỉnh kho</span>
+                  )}
+                </button>
+                {!m.isSelf && (
+                  <button
+                    type="button"
+                    className="tb-member-chat"
+                    aria-label={`Nhắn riêng ${m.name}`}
+                    title="Nhắn riêng"
+                    onClick={() => openChat(m.id)}
+                  >
+                    💬
+                  </button>
+                )}
+                <span className="tb-card-meta">{g} tướng · {t} chiến pháp</span>
+              </div>
               {/* Tài khoản chủ: máy chủ từ chối, không cần nút quản lý. */}
-              {profile && !profile.isOwner && (
+              {profile && !m.isSelf && !profile.isOwner && (
                 <ProfileActions profile={profile} busy={admin.busy} run={admin.run} only={['pin', 'delete']} />
               )}
             </div>
@@ -190,14 +188,16 @@ function MemberView({
 
   return (
     <>
-      <h2>
-        {member.name} <span className="tb-card-meta">(chỉ xem)</span>
-      </h2>
-      {!member.isSelf && (
-        <button type="button" onClick={() => openChat(member.id)}>
-          Nhắn riêng
-        </button>
-      )}
+      <div className="tb-member-head">
+        <h2>
+          {member.name} <span className="tb-card-meta">(chỉ xem)</span>
+        </h2>
+        {!member.isSelf && (
+          <button type="button" onClick={() => openChat(member.id)}>
+            Nhắn riêng
+          </button>
+        )}
+      </div>
       <div className="tb-tabs" role="group" aria-label="Xem">
         {VIEWS.map((v) => (
           <button key={v.id} type="button" aria-current={view === v.id ? 'page' : undefined} onClick={() => setView(v.id)}>

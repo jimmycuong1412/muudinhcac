@@ -330,11 +330,6 @@
       "season": 2
     },
     {
-      "nameVi": "Đúc Giáp Hạ Khiên\nNé Tránh Nhuệ Khí",
-      "stubId": "duc-giap-ha-khien-ne-tranh-nhue-khi",
-      "season": 2
-    },
-    {
       "nameVi": "Vững Như Thành Đồng",
       "stubId": "vung-nhu-thanh-dong",
       "season": 2
@@ -425,12 +420,6 @@
       "season": 2
     },
     {
-      "nameVi": "Càng Thắng Càng Mạnh > Không Thể Ngăn Chặn > Thế Chẻ Tre",
-      "stubId": "cang-thang-cang-manh-khong-the-ngan-chan-the-che-tre",
-      "season": 3,
-      "note": "chuỗi tiến hoá \">\" giữ nguyên là một chiến pháp"
-    },
-    {
       "nameVi": "Hiểu Rõ Thực Hư",
       "stubId": "hieu-ro-thuc-hu",
       "season": 3
@@ -479,12 +468,6 @@
       "nameVi": "Kế Tập",
       "stubId": "ke-tap",
       "season": 3
-    },
-    {
-      "nameVi": "Càng Thắng Càng Mạnh > Không Thể Ngăn Chặn > Thiết Kỵ Càn Quét",
-      "stubId": "cang-thang-cang-manh-khong-the-ngan-chan-thiet-ky-can-quet",
-      "season": 3,
-      "note": "chuỗi tiến hoá \">\" giữ nguyên là một chiến pháp"
     },
     {
       "nameVi": "Phất Cờ Khởi Nghĩa",
@@ -622,7 +605,7 @@
     "metaTeams": 117,
     "metaTeamSets": 11,
     "generalStubs": 13,
-    "tacticStubs": 84,
+    "tacticStubs": 81,
     "formationsMapped": 11,
     "formationsUnmapped": 5,
     "teamsNeedingReview": 58

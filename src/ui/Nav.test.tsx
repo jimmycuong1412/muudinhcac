@@ -15,7 +15,34 @@ const tabs = () => screen.getAllByRole('button').map((b) => b.textContent)
 describe('thanh điều hướng', () => {
   it('khách cũng thấy đủ các mục, kể cả Chiến pháp', () => {
     show()
-    expect(tabs()).toEqual(['Meta', 'Tướng', 'Chiến pháp', '5 đội đồng thời', 'Khai hoang', 'đăng nhập'])
+    expect(tabs()).toEqual(['Xếp Team ▾', 'Wiki ▾', 'đăng nhập'])
+    fireEvent.click(screen.getByRole('button', { name: 'Xếp Team' }))
+    expect(tabs()).toEqual(['Xếp Team ▾', 'Meta', '5 đội đồng thời', 'Wiki ▾', 'đăng nhập'])
+    fireEvent.pointerDown(document.body)
+    fireEvent.click(screen.getByRole('button', { name: 'Wiki' }))
+    expect(tabs()).toEqual(['Xếp Team ▾', 'Wiki ▾', 'Tướng', 'Chiến pháp', 'Khai hoang', 'đăng nhập'])
+  })
+
+  it('chọn một trang trong nhóm thì mở trang đó và đóng nhóm; nhóm chứa trang đang xem được tô sáng', () => {
+    const onSelectTab = vi.fn()
+    render(<Nav tab="tactics" onSelectTab={onSelectTab} onAccount={() => {}} profileName={null} />)
+    const wiki = screen.getByRole('button', { name: 'Wiki' })
+    expect(wiki).toHaveAttribute('aria-current', 'true')
+    expect(screen.getByRole('button', { name: 'Xếp Team' })).not.toHaveAttribute('aria-current')
+    fireEvent.click(wiki)
+    expect(screen.getByRole('button', { name: 'Chiến pháp' })).toHaveAttribute('aria-current', 'page')
+    fireEvent.click(screen.getByRole('button', { name: 'Khai hoang' }))
+    expect(onSelectTab).toHaveBeenCalledWith('khaihoang')
+    expect(screen.queryByRole('button', { name: 'Khai hoang' })).not.toBeInTheDocument()
+  })
+})
+
+describe('hai nhóm không cùng mở', () => {
+  it('chuyển sang nhóm kia bằng bàn phím thì nhóm đang mở đóng lại', () => {
+    show()
+    fireEvent.click(screen.getByRole('button', { name: 'Xếp Team' }))
+    fireEvent.focusIn(screen.getByRole('button', { name: 'Wiki' }))
+    expect(screen.queryByRole('button', { name: 'Meta' })).not.toBeInTheDocument()
   })
 })
 

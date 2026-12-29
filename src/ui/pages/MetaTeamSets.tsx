@@ -1,13 +1,16 @@
 import { useMemo } from 'react'
 import type { GameData, General, MetaTeam, MetaTeamSet, MetaTeamSetTeam, MetaTeamSetTeamMember, TacticChoice } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
+import { useTeamSeason } from '../remembered'
 import { useKept } from '../route'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { tierRank } from '../tier'
+import { AutoTeams } from './AutoTeams'
 import { GeneralLink, Owned, TacticNames } from './MetaTeams'
 
 /* ===========================================================================
- * Trang "5 đội đồng thời": các bộ 5 đội dựng sẵn theo mùa (S1–S3), chỉ hiển thị.
+ * Trang "5 đội đồng thời": xếp từ kho của người xem (AutoTeams), hoặc các bộ 5 đội dựng sẵn
+ * theo mùa (S1–S3), chỉ hiển thị.
  * Mùa do trang tự giữ. Bộ chỉ lưu chiến pháp dạng chữ nên tra theo tên để tô màu.
  * ======================================================================== */
 
@@ -116,11 +119,17 @@ export interface MetaTeamSetsProps {
   inventory?: string[]
   /** id chiến pháp THIẾU. */
   inventoryTactics?: string[]
+  /** Mục mở sẵn. */
+  view?: 'mine' | 'ready'
 }
 
-export function MetaTeamSets({ data: dataProp, inventory = [], inventoryTactics = [] }: MetaTeamSetsProps) {
+// Giữ một mảng duy nhất để không phải xếp lại đội ở mỗi lần vẽ.
+const NONE: string[] = []
+
+export function MetaTeamSets({ data: dataProp, inventory = NONE, inventoryTactics = NONE, view: firstView = 'mine' }: MetaTeamSetsProps) {
   const data = useGameDataOr(dataProp, (d) => d)
-  const [season, setSeason] = useKept<1 | 2 | 3>('sets.season', 1)
+  const [season, setSeason] = useTeamSeason()
+  const [view, setView] = useKept<'mine' | 'ready'>('sets.view', firstView)
   const missing = useMemo(() => new Set(inventory), [inventory])
   const missingTactics = useMemo(() => new Set(inventoryTactics), [inventoryTactics])
   const idByName = useMemo(() => new Map(data.tactics.map((t) => [nameKey(t.nameVi), t.id])), [data])
@@ -129,6 +138,13 @@ export function MetaTeamSets({ data: dataProp, inventory = [], inventoryTactics 
   return (
     <section className="tb-page tb-meta">
       <h2>5 đội đồng thời</h2>
+      <div className="tb-tabs" role="group" aria-label="Xem">
+        {([['mine', 'Xếp từ kho của tôi'], ['ready', 'Bộ có sẵn']] as const).map(([id, label]) => (
+          <button key={id} type="button" aria-current={view === id ? 'page' : undefined} onClick={() => setView(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
       <div role="group" aria-label="Mùa">
         {([1, 2, 3] as const).map((s) => (
           <button key={s} type="button" aria-pressed={season === s} onClick={() => setSeason(s)}>
@@ -136,12 +152,18 @@ export function MetaTeamSets({ data: dataProp, inventory = [], inventoryTactics 
           </button>
         ))}
       </div>
-      <p>{shown.length} bộ</p>
-      <div className="tb-meta-list">
-        {shown.map((s) => (
-          <SetCard key={s.id} set={s} data={data} missing={missing} missingTactics={missingTactics} idByName={idByName} />
-        ))}
-      </div>
+      {view === 'mine' ? (
+        <AutoTeams key={season} data={data} season={season} inventory={inventory} inventoryTactics={inventoryTactics} />
+      ) : (
+        <>
+          <p>{shown.length} bộ</p>
+          <div className="tb-meta-list">
+            {shown.map((s) => (
+              <SetCard key={s.id} set={s} data={data} missing={missing} missingTactics={missingTactics} idByName={idByName} />
+            ))}
+          </div>
+        </>
+      )}
     </section>
   )
 }

@@ -1089,82 +1089,164 @@
       "meaning": "Xuất hiện ở Tả Từ/Lưu Bị"
     }
   ],
-  "mechanics": [
+  "equipment": [
     {
-      "title": "Hỗ trợ đi trước · Hoàng Cái • Trương Phi • Tiểu Kiều",
-      "body": "Ưu tiên thuộc tính chính và Tiên công. Kiểm tra thứ tự hành động sau khi đổi trang bị. Cần ra tay trước chủ lực để hỗ trợ hoặc khống chế."
+      "title": "Chọn thuộc tính theo vai trò",
+      "headers": [
+        "Vai trò",
+        "Tướng",
+        "Cách dùng",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "Hỗ trợ đi trước",
+          "Hoàng Cái • Trương Phi • Tiểu Kiều",
+          "Ưu tiên thuộc tính chính và Tiên công. Kiểm tra thứ tự hành động sau khi đổi trang bị.",
+          "Cần ra tay trước chủ lực để hỗ trợ hoặc khống chế."
+        ],
+        [
+          "Chủ lực binh đao",
+          "Hoàng Trung • Mã Siêu • Tôn Thượng Hương",
+          "Ưu tiên Võ lực và Tiên công. Đọc loại sát thương trước khi chọn hiệu ứng.",
+          "Đánh thường và truy kích dùng hiệu ứng khác nhau."
+        ],
+        [
+          "Chủ lực mưu lược",
+          "Chu Du • Gia Cát Lượng • Lục Tốn",
+          "Trí lực + Tiên công khi cần ra tay sớm. Chọn Trí lực + Thống khi cần chống chịu.",
+          "Xem tốc độ đối thủ thường gặp."
+        ],
+        [
+          "Hỗ trợ chỉ huy",
+          "Tào Tháo • Từ Thịnh • Lưu Bị",
+          "Ưu tiên Trí lực và Thống. Giữ đúng thứ tự Thống theo đội hình đội.",
+          "Kiểm tra lại sau khi thay ngựa."
+        ]
+      ]
     },
     {
-      "title": "Chủ lực binh đao · Hoàng Trung • Mã Siêu • Tôn Thượng Hương",
-      "body": "Ưu tiên Võ lực và Tiên công. Đọc loại sát thương trước khi chọn hiệu ứng. Đánh thường và truy kích dùng hiệu ứng khác nhau."
+      "title": "Đặc kỹ",
+      "headers": [
+        "Đặc kỹ",
+        "Áp dụng",
+        "Hiệu ứng",
+        "Đặc kỹ cùng nhóm"
+      ],
+      "rows": [
+        [
+          "Thần Uy",
+          "Binh đao",
+          "Tăng 1 Võ lực khi thỏa điều kiện gây sát thương binh đao. Tối đa 10 tầng đến hết trận.",
+          "Thần Phong tăng 5% sát thương đánh thường."
+        ],
+        [
+          "Đoạt Chí",
+          "Mưu lược",
+          "Sau khi gây sát thương mưu lược, có 30% cơ hội giảm 6 Thống của mục tiêu trong 1 lượt.",
+          "Quyết Cơ tăng 3% sát thương chiến pháp chủ động."
+        ],
+        [
+          "Tĩnh Tâm",
+          "Lượt 1",
+          "Miễn hỗn loạn trong lượt đầu.",
+          "Cùng Đổ tăng 3% sát thương truy kích."
+        ],
+        [
+          "Phi Công",
+          "Lượt 2",
+          "Giảm 10% hội tâm và kỳ mưu của 1 địch ngẫu nhiên trong 2 lượt.",
+          "Đả Ma tăng 3% sát thương binh đao."
+        ],
+        [
+          "Viện Cứu",
+          "Lượt 2",
+          "Hồi quân cho 1 đồng minh ngẫu nhiên, tỷ lệ trị liệu 35%.",
+          "Linh Quang tăng 3% sát thương mưu lược."
+        ],
+        [
+          "Tiên Ngự",
+          "Lượt 2",
+          "Nhận 1 tầng chống đỡ.",
+          "Khắc Kỷ tăng 2% tỷ lệ hội tâm và kỳ mưu."
+        ],
+        [
+          "Vô Úy",
+          "Lượt 2",
+          "Miễn tước vũ khí trong lượt 2.",
+          "Thủ Tâm tăng 4% sát thương hội tâm và kỳ mưu."
+        ],
+        [
+          "Thần Xạ",
+          "Lượt 4",
+          "Nhận trạng thái chắc chắn đánh trúng trong 1 lượt.",
+          "Thiết Bích giảm 2% sát thương phải chịu."
+        ]
+      ]
     },
     {
-      "title": "Chủ lực mưu lược · Chu Du • Gia Cát Lượng • Lục Tốn",
-      "body": "Trí lực + Tiên công khi cần ra tay sớm. Chọn Trí lực + Thống khi cần chống chịu. Xem tốc độ đối thủ thường gặp."
+      "title": "Cơ chế",
+      "headers": [
+        "Nhóm",
+        "Nội dung",
+        "Giải thích",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "Người mới",
+          "Khai hoang là gì?",
+          "Chiếm đất tài nguyên, luyện đội và nâng thành chính. Chuẩn bị đội giao chiến trước khi hết giai đoạn phát triển.",
+          "Chọn mốc theo mùa và kiểm tra hao quân."
+        ],
+        [
+          "Binh thư",
+          "Hiệu ứng trùng",
+          "Theo nguồn, binh thư cùng tên trong đội không cộng dồn, ngoại trừ Binh Lệnh.",
+          "Kiểm tra mô tả phiên bản VN trước khi dùng."
+        ],
+        [
+          "Khống chế",
+          "Hỗn loạn",
+          "Nguồn ghi nhận chiến pháp chỉ huy và bị động không chịu tác động của hỗn loạn.",
+          "Đối chiếu báo cáo chiến đấu."
+        ],
+        [
+          "Giảm sát thương",
+          "Ví dụ 20% và 30%",
+          "Nếu hai hiệu ứng áp dụng lần lượt, 20% + 30% × 80% = 44%.",
+          "Ví dụ minh họa theo công thức nguồn."
+        ]
+      ]
     },
     {
-      "title": "Hỗ trợ chỉ huy · Tào Tháo • Từ Thịnh • Lưu Bị",
-      "body": "Ưu tiên Trí lực và Thống. Giữ đúng thứ tự Thống theo đội hình đội. Kiểm tra lại sau khi thay ngựa."
-    },
-    {
-      "title": "Thần Uy · Binh đao",
-      "body": "Tăng 1 Võ lực khi thỏa điều kiện gây sát thương binh đao. Tối đa 10 tầng đến hết trận. Thần Phong tăng 5% sát thương đánh thường."
-    },
-    {
-      "title": "Đoạt Chí · Mưu lược",
-      "body": "Sau khi gây sát thương mưu lược, có 30% cơ hội giảm 6 Thống của mục tiêu trong 1 lượt. Quyết Cơ tăng 3% sát thương chiến pháp chủ động."
-    },
-    {
-      "title": "Tĩnh Tâm · Lượt 1",
-      "body": "Miễn hỗn loạn trong lượt đầu. Cùng Đổ tăng 3% sát thương truy kích."
-    },
-    {
-      "title": "Phi Công · Lượt 2",
-      "body": "Giảm 10% hội tâm và kỳ mưu của 1 địch ngẫu nhiên trong 2 lượt. Đả Ma tăng 3% sát thương binh đao."
-    },
-    {
-      "title": "Viện Cứu · Lượt 2",
-      "body": "Hồi quân cho 1 đồng minh ngẫu nhiên, tỷ lệ trị liệu 35%. Linh Quang tăng 3% sát thương mưu lược."
-    },
-    {
-      "title": "Tiên Ngự · Lượt 2",
-      "body": "Nhận 1 tầng chống đỡ. Khắc Kỷ tăng 2% tỷ lệ hội tâm và kỳ mưu."
-    },
-    {
-      "title": "Vô Úy · Lượt 2",
-      "body": "Miễn tước vũ khí trong lượt 2. Thủ Tâm tăng 4% sát thương hội tâm và kỳ mưu."
-    },
-    {
-      "title": "Thần Xạ · Lượt 4",
-      "body": "Nhận trạng thái chắc chắn đánh trúng trong 1 lượt. Thiết Bích giảm 2% sát thương phải chịu."
-    },
-    {
-      "title": "Người mới · Khai hoang là gì?",
-      "body": "Chiếm đất tài nguyên, luyện đội và nâng thành chính. Chuẩn bị đội giao chiến trước khi hết giai đoạn phát triển. Chọn mốc theo mùa và kiểm tra hao quân."
-    },
-    {
-      "title": "Binh thư · Hiệu ứng trùng",
-      "body": "Theo nguồn, binh thư cùng tên trong đội không cộng dồn, ngoại trừ Binh Lệnh. Kiểm tra mô tả phiên bản VN trước khi dùng."
-    },
-    {
-      "title": "Khống chế · Hỗn loạn",
-      "body": "Nguồn ghi nhận chiến pháp chỉ huy và bị động không chịu tác động của hỗn loạn. Đối chiếu báo cáo chiến đấu."
-    },
-    {
-      "title": "Giảm sát thương · Ví dụ 20% và 30%",
-      "body": "Nếu hai hiệu ứng áp dụng lần lượt, 20% + 30% × 80% = 44%. Ví dụ minh họa theo công thức nguồn."
-    },
-    {
-      "title": "S1 • Diễn Võ · Điều kiện",
-      "body": "Không có Kim Thư và công nghệ. Ưu tiên thuộc tính gốc, hệ số kỹ năng và tướng có thể đứng trước. Đối chiếu quy tắc mùa đang chơi."
-    },
-    {
-      "title": "S1 • Diễn Võ · Xây đội",
-      "body": "Tận dụng lợi thế cùng phe và binh chủng khi vẫn bảo đảm vai trò chống chịu. Kiểm tra hiệu ứng tăng giảm thuộc tính."
-    },
-    {
-      "title": "S1 • Diễn Võ · Giảm sát thương",
-      "body": "Cân nhắc Né Tránh Nhuệ Khí hoặc Đúc Giáp Hạ Khiên. Khi dùng Bóc Lột Tàn Nhẫn, kiểm tra điều kiện trạng thái bất lợi."
+      "title": "Diễn Võ S1 – nguyên tắc chọn đội",
+      "headers": [
+        "Nhóm",
+        "Nội dung",
+        "Cách dùng",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "Điều kiện",
+          "Không có Kim Thư và công nghệ",
+          "So thuộc tính gốc và hệ số kỹ năng trước khi chọn chủ lực. Đừng mang nguyên thứ tự xếp hạng ngoài chiến trường vào Diễn Võ.",
+          "Xem quy tắc mùa đang chơi."
+        ],
+        [
+          "Xây đội",
+          "Phe và binh chủng",
+          "Ưu tiên thưởng cùng phe hoặc cùng binh chủng nếu không phải bỏ vai trò chống chịu.",
+          "Chọn tướng tuyến trước đủ sức chịu đòn."
+        ],
+        [
+          "Giảm sát thương",
+          "Đầu trận",
+          "Cân nhắc Né Tránh Nhuệ Khí hoặc Đúc Giáp Hạ Khiên. Khi dùng Bóc Lột Tàn Nhẫn, kiểm tra điều kiện trạng thái bất lợi.",
+          ""
+        ]
+      ]
     }
   ]
 }

@@ -15,6 +15,7 @@ import { GeneralAvatar } from '../components/GeneralAvatar'
 import { groupByFaction } from '../groupByFaction'
 import { visibleGenerals } from '../hiddenGenerals'
 import { filterByInventory } from '../store'
+import { teamGroups } from '../teamTwins'
 
 /* ===========================================================================
  * Màn ghép đội giúp: chỉ chọn được thứ người nhờ đang có, mỗi thứ một lần.
@@ -120,8 +121,9 @@ export function TeamBuilder({
   const full = emptyIndex < 0 && teams.length >= MAX_TEAMS
   const pool = { generals: new Set(generals.map((g) => g.id)), tactics: new Set(tactics.map((t) => t.id)) }
   const fill = (meta: MetaTeam) => fillFromMeta(meta, data, pool, { generals: usedGenerals, tactics: usedTactics })
-  const metaOptions = data.metaTeams
-    .map((meta) => ({ meta, ...fill(meta) }))
+  // Đội có nhiều cách ghép: lấy cách thiếu ít nhất.
+  const metaOptions = teamGroups(data.metaTeams)
+    .map((variants) => variants.map((meta) => ({ meta, ...fill(meta) })).reduce((best, o) => (o.missing < best.missing ? o : best)))
     .sort((a, b) => a.missing - b.missing || tierValue(a.meta.tier) - tierValue(b.meta.tier))
   const seasons = [...new Set(data.metaTeams.map((t) => t.season))].sort()
 

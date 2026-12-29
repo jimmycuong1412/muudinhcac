@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { General, Quality, Role, Tier, TroopType } from '../../engine/types'
 import { visibleGenerals } from '../hiddenGenerals'
 import { useGameDataOr } from '../GameDataContext'
+import { useRememberedChoice } from '../remembered'
 import { useKept } from '../route'
 import { FACTIONS, groupByFaction } from '../groupByFaction'
 import { matchesQuery } from '../search'
@@ -12,7 +13,7 @@ import { GeneralAvatar } from '../components/GeneralAvatar'
 import { SelectFilter, SearchBox, Toggle } from '../components/filters'
 import { ReviewBadge, AssumedRoleBadge } from '../components/badges'
 
-type SeasonTab = 'S1' | 'S2' | 'S3' | 'Tất cả'
+const SEASON_TABS = ['S1', 'S2', 'S3', 'Tất cả'] as const
 
 const TROOP_TYPES: readonly TroopType[] = ['Khiên', 'Thương/Giáo', 'Cung', 'Kỵ']
 const TIERS: readonly Tier[] = ['T0', 'T0.3', 'T0.5', 'T1']
@@ -31,7 +32,7 @@ export interface GeneralsProps {
 export function Generals({ generals: generalsProp, inventory = [], onSelect }: GeneralsProps) {
   const allGenerals = useGameDataOr(generalsProp, (d) => d.generals)
   const generals = useMemo(() => visibleGenerals(allGenerals), [allGenerals])
-  const [tab, setTab] = useKept<SeasonTab>('generals.tab', 'Tất cả')
+  const [tab, setTab] = useRememberedChoice('tb_season_generals', SEASON_TABS, 'Tất cả')
   const [faction, setFaction] = useKept('generals.faction', '')
   const [troop, setTroop] = useKept('generals.troop', '')
   const [tier, setTier] = useKept('generals.tier', '')
@@ -64,7 +65,7 @@ export function Generals({ generals: generalsProp, inventory = [], onSelect }: G
       <h2>Tướng</h2>
 
       <div className="tb-tabs" role="tablist" aria-label="Mùa ra tướng">
-        {(['S1', 'S2', 'S3', 'Tất cả'] as SeasonTab[]).map((t) => (
+        {SEASON_TABS.map((t) => (
           <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}>
             {t}
           </button>

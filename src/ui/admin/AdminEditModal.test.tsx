@@ -243,7 +243,9 @@ describe('AdminEditModal', () => {
   it('Thêm đội: mùa đang chọn, đủ 3 thành viên, bắt buộc có tên, không có nút Xóa', async () => {
     asAdmin()
     fetchMock.mockResolvedValue(reply({}))
-    render(<MetaTeams data={gameData} />)
+    // Vài đội là đủ: dựng cả danh sách làm test này quá giờ khi máy bận.
+    const metaTeams = gameData.metaTeams.filter((t) => t.season === 2).slice(0, 3)
+    render(<MetaTeams data={{ ...gameData, metaTeams }} />)
     fireEvent.click(screen.getByRole('button', { name: 'S2' }))
     fireEvent.click(screen.getByRole('button', { name: 'Thêm đội' }))
     const dialog = screen.getByRole('dialog')

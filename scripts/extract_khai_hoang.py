@@ -127,6 +127,21 @@ def table(ws, title, header_row, rows, columns, formats=None):
     }
 
 
+def equipment(ws):
+    """Sheet Trang bị • Cơ chế: mỗi phần một bảng, giữ nguyên chữ từng ô."""
+    def rows(first, last):
+        out = [[text(ws[f"{c}{r}"].value) for c in "ABCD"] for r in range(first, last + 1)]
+        # Câu mời bấm chỉ có nghĩa trong file gốc.
+        return [["" if v == "Bấm để mở Meta." else v for v in row] for row in out]
+
+    return [
+        {"title": "Chọn thuộc tính theo vai trò", "headers": ["Vai trò", "Tướng", "Cách dùng", "Ghi chú"], "rows": rows(3, 6)},
+        {"title": "Đặc kỹ", "headers": ["Đặc kỹ", "Áp dụng", "Hiệu ứng", "Đặc kỹ cùng nhóm"], "rows": rows(7, 14)},
+        {"title": "Cơ chế", "headers": ["Nhóm", "Nội dung", "Giải thích", "Ghi chú"], "rows": rows(15, 18)},
+        {"title": "Diễn Võ S1 – nguyên tắc chọn đội", "headers": ["Nhóm", "Nội dung", "Cách dùng", "Ghi chú"], "rows": rows(21, 23)},
+    ]
+
+
 def main():
     source = glob.glob(str(ROOT / "docs" / "*.xlsx"))
     if len(source) != 1:
@@ -187,9 +202,7 @@ def main():
             for r in range(6, 40)
             if notes[f"A{r}"].value
         ],
-        "mechanics": [
-            block(notes[f"A{r}"].value) for r in range(42, 61) if notes[f"A{r}"].value
-        ],
+        "equipment": equipment(wb["Trang bị • Cơ chế"]),
     }
     OUT_JSON.write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
@@ -200,7 +213,7 @@ def main():
         "images", sum(bool(m["image"]) for t in data["teams"] for m in t["members"]),
         "seasons", len(data["seasons"]),
         "glossary", len(data["glossary"]),
-        "mechanics", len(data["mechanics"]),
+        "equipment", [len(t["rows"]) for t in data["equipment"]],
     )
 
 

@@ -2229,10 +2229,14 @@
           "Chu Thái"
         ],
         "tactic1": {
-          "primaryVi": "Đúc Giáp Hạ Khiên\nNé Tránh Nhuệ Khí",
-          "alternatesVi": [],
-          "primaryId": "duc-giap-ha-khien-ne-tranh-nhue-khi",
-          "alternateIds": []
+          "primaryVi": "Đúc Giáp Hạ Khiên",
+          "alternatesVi": [
+            "Né Tránh Nhuệ Khí"
+          ],
+          "primaryId": "duc-giap-ha-khien",
+          "alternateIds": [
+            "ne-tranh-nhue-khi"
+          ]
         },
         "tactic2": {
           "primaryVi": "Vững Như Thành Đồng",
@@ -2460,6 +2464,7 @@
     "index": 5,
     "nameVi": "Từ – Hoàng – Du",
     "tier": "T0",
+    "variantTag": "Đào Viên • 4 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Cánh Nhạn",
       "alternatesVi": [],
@@ -2552,6 +2557,7 @@
     "index": 6,
     "nameVi": "Kỵ Thảo Nguyên",
     "tier": "T0",
+    "variantTag": "Thảo Nguyên Mã • 4 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Quạt(Trận Pháp Mới)",
       "alternatesVi": [
@@ -2646,6 +2652,7 @@
     "index": 7,
     "nameVi": "Từ – Hoàng – Du",
     "tier": "T0",
+    "variantTag": "Từ Hoàng Du • 4 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Cánh Nhạn",
       "alternatesVi": [],
@@ -3398,6 +3405,7 @@
     "index": 15,
     "nameVi": "Đào Viên Văn Võ",
     "tier": "T0.5",
+    "variantTag": "Đào Viên • 4 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Quạt",
       "alternatesVi": [],
@@ -3490,6 +3498,7 @@
     "index": 16,
     "nameVi": "Tam Tôn",
     "tier": "T0.5",
+    "variantTag": "Thảo Nguyên Mã • 4 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Quạt",
       "alternatesVi": [],
@@ -3580,6 +3589,7 @@
     "index": 17,
     "nameVi": "Từ – Hoàng – Lục",
     "tier": "T0.5",
+    "variantTag": "Thảo Nguyên Mã • 4 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Cánh Nhạn",
       "alternatesVi": [],
@@ -3672,6 +3682,7 @@
     "index": 18,
     "nameVi": "Tam Tôn",
     "tier": "T0.5",
+    "variantTag": "Từ Hoàng Du • 4 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Quạt",
       "alternatesVi": [],
@@ -3762,6 +3773,7 @@
     "index": 19,
     "nameVi": "Hoàng Long Kỵ",
     "tier": "T0.5",
+    "variantTag": "Từ Hoàng Du • 4 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Chóp*",
       "alternatesVi": [],
@@ -4930,6 +4942,7 @@
     "index": 31,
     "nameVi": "Anh – Đổng – Lữ",
     "tier": "T1",
+    "variantTag": "Đào Viên • 4 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Quạt",
       "alternatesVi": [
@@ -5026,6 +5039,7 @@
     "index": 32,
     "nameVi": "Tôn – Lỗ – Lục",
     "tier": "T1",
+    "variantTag": "Đào Viên • 4 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Chóp*",
       "alternatesVi": [],
@@ -5118,6 +5132,7 @@
     "index": 33,
     "nameVi": "Quan Vũ giảm sát thương kép",
     "tier": "T1",
+    "variantTag": "Thảo Nguyên Mã • 4 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Quạt",
       "alternatesVi": [],
@@ -5214,6 +5229,7 @@
     "index": 34,
     "nameVi": "Quan Vũ giảm sát thương kép",
     "tier": "T1",
+    "variantTag": "Từ Hoàng Du • 4 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Quạt",
       "alternatesVi": [],
@@ -6051,10 +6067,16 @@
           "alternateIds": []
         },
         "tactic2": {
-          "primaryVi": "Càng Thắng Càng Mạnh > Không Thể Ngăn Chặn > Thế Chẻ Tre",
-          "alternatesVi": [],
-          "primaryId": "cang-thang-cang-manh-khong-the-ngan-chan-the-che-tre",
-          "alternateIds": []
+          "primaryVi": "Càng Thắng Càng Mạnh",
+          "alternatesVi": [
+            "Không Thể Ngăn Chặn",
+            "Thế Chẻ Tre"
+          ],
+          "primaryId": "cang-thang-cang-manh",
+          "alternateIds": [
+            "khong-the-ngan-chan",
+            "the-che-tre"
+          ]
         },
         "statPlan": "Tốc #1 Võ toàn bộ",
         "thaoLuoc": [
@@ -6406,6 +6428,7 @@
     "index": 5,
     "nameVi": "Tuân Thái Úy",
     "tier": "T0",
+    "variantTag": "Mọi mức sao đỏ • 5 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Quạt",
       "alternatesVi": [],
@@ -6498,6 +6521,7 @@
     "index": 6,
     "nameVi": "Lữ Bố mở trận",
     "tier": "T0",
+    "variantTag": "Mọi mức sao đỏ • 5 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Yển Nguyệt",
       "alternatesVi": [],
@@ -6590,6 +6614,7 @@
     "index": 7,
     "nameVi": "Lữ Bố mở trận",
     "tier": "T0",
+    "variantTag": "Không dùng Tư Mã Ý • 5 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Yển Nguyệt",
       "alternatesVi": [],
@@ -6749,10 +6774,16 @@
           "alternateIds": []
         },
         "tactic2": {
-          "primaryVi": "Càng Thắng Càng Mạnh > Không Thể Ngăn Chặn > Thế Chẻ Tre",
-          "alternatesVi": [],
-          "primaryId": "cang-thang-cang-manh-khong-the-ngan-chan-the-che-tre",
-          "alternateIds": []
+          "primaryVi": "Càng Thắng Càng Mạnh",
+          "alternatesVi": [
+            "Không Thể Ngăn Chặn",
+            "Thế Chẻ Tre"
+          ],
+          "primaryId": "cang-thang-cang-manh",
+          "alternateIds": [
+            "khong-the-ngan-chan",
+            "the-che-tre"
+          ]
         },
         "statPlan": "Tốc #1 Võ toàn bộ",
         "thaoLuoc": [
@@ -7348,6 +7379,7 @@
     "index": 15,
     "nameVi": "Triệu – Cam – Điêu",
     "tier": "T0.5",
+    "variantTag": "Mọi mức sao đỏ • 5 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Chóp*",
       "alternatesVi": [],
@@ -7438,6 +7470,7 @@
     "index": 16,
     "nameVi": "Thái – Hoàng – Du",
     "tier": "T0.5",
+    "variantTag": "Mọi mức sao đỏ • 5 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Trận Nhạn Hành",
       "alternatesVi": [],
@@ -7530,6 +7563,7 @@
     "index": 17,
     "nameVi": "Tôn – Lỗ – Lục trận Chùy",
     "tier": "T0.5",
+    "variantTag": "Không dùng Tư Mã Ý • 5 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Chóp*",
       "alternatesVi": [],
@@ -7626,6 +7660,7 @@
     "index": 18,
     "nameVi": "Triệu – Cam – Điêu",
     "tier": "T0.5",
+    "variantTag": "Không dùng Tư Mã Ý • 5 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Chóp*",
       "alternatesVi": [],
@@ -7720,6 +7755,7 @@
     "index": 19,
     "nameVi": "Thảo Nguyên Mã ba Thuẫn",
     "tier": "T0.5",
+    "variantTag": "Không dùng Tư Mã Ý • 5 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Quạt",
       "alternatesVi": [],
@@ -7787,10 +7823,16 @@
           "alternateIds": []
         },
         "tactic2": {
-          "primaryVi": "Càng Thắng Càng Mạnh > Không Thể Ngăn Chặn > Thế Chẻ Tre",
-          "alternatesVi": [],
-          "primaryId": "cang-thang-cang-manh-khong-the-ngan-chan-the-che-tre",
-          "alternateIds": []
+          "primaryVi": "Càng Thắng Càng Mạnh",
+          "alternatesVi": [
+            "Không Thể Ngăn Chặn",
+            "Thế Chẻ Tre"
+          ],
+          "primaryId": "cang-thang-cang-manh",
+          "alternateIds": [
+            "khong-the-ngan-chan",
+            "the-che-tre"
+          ]
         },
         "statPlan": "Tốc #1 Võ toàn bộ",
         "thaoLuoc": [
@@ -8908,6 +8950,7 @@
     "index": 31,
     "nameVi": "Tôn – Lỗ – Lục",
     "tier": "T1",
+    "variantTag": "Mọi mức sao đỏ • 5 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Hình Quạt",
       "alternatesVi": [],
@@ -9000,6 +9043,7 @@
     "index": 32,
     "nameVi": "Đào Viên Tàng Thư Các",
     "tier": "T1",
+    "variantTag": "Không dùng Tư Mã Ý • 5 đội cùng tồn tại",
     "formation": {
       "primaryVi": "Trận Nhất Tự",
       "alternatesVi": [],
@@ -9169,10 +9213,16 @@
           "alternateIds": []
         },
         "tactic2": {
-          "primaryVi": "Càng Thắng Càng Mạnh > Không Thể Ngăn Chặn > Thiết Kỵ Càn Quét",
-          "alternatesVi": [],
-          "primaryId": "cang-thang-cang-manh-khong-the-ngan-chan-thiet-ky-can-quet",
-          "alternateIds": []
+          "primaryVi": "Càng Thắng Càng Mạnh",
+          "alternatesVi": [
+            "Không Thể Ngăn Chặn",
+            "Thiết Kỵ Càn Quét"
+          ],
+          "primaryId": "cang-thang-cang-manh",
+          "alternateIds": [
+            "khong-the-ngan-chan",
+            "thiet-ky-can-quet"
+          ]
         },
         "statPlan": "Tốc #1 Võ toàn bộ",
         "thaoLuoc": [

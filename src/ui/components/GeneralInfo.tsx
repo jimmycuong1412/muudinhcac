@@ -16,6 +16,8 @@ export function GeneralInfo({
   const skill = data.byId.tactics.get(general.selfTacticId)
   const usage = general.usage
   if (!skill && !usage) return null
+  const carried = new Map<string, number>()
+  for (const t of usage?.tactics ?? []) carried.set(t.name, (carried.get(t.name) ?? 0) + t.count)
   const byName = new Map(data.tactics.filter((t) => !t.isSelfOnly).map((t) => [t.nameVi, t.id]))
 
   return (
@@ -39,7 +41,7 @@ export function GeneralInfo({
         <div>
           <h3>Chiến pháp hay mang</h3>
           <p>
-            {usage.tactics.map(({ name, count }, i) => {
+            {[...carried].sort((a, b) => b[1] - a[1]).map(([name, count], i) => {
               const id = byName.get(name)
               return (
                 <Fragment key={name}>

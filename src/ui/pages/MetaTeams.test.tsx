@@ -1,10 +1,15 @@
-import { describe, it, expect, afterEach } from 'vitest'
+import { describe, it, expect, afterEach, beforeEach } from 'vitest'
 import { render, screen, cleanup, fireEvent, within } from '@testing-library/react'
 import type { MetaTeam } from '../../engine/types'
+import { store } from '../store'
+import { teamGroups } from '../teamTwins'
 import { MetaTeams, missingCount, teamOwnership } from './MetaTeams'
 import { gameData } from '../data'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  localStorage.clear()
+})
 
 const choice = (primaryId: string | null, alternateIds: string[] = []) => ({
   primaryVi: 'x',
@@ -176,7 +181,8 @@ describe('MetaTeams — đội gần ghép được nhất', () => {
   })
 
   const general = gameData.metaTeams.find((t) => t.season === 1)!.members[0].generalId!
-  const s1 = gameData.metaTeams.filter((t) => t.season === 1)
+  // Mỗi đội một thẻ; các cách ghép S1 cùng thiếu chỉ đúng tướng này nên lấy cách chính.
+  const s1 = teamGroups(gameData.metaTeams).map(([t]) => t).filter((t) => t.season === 1)
   const missing = (t: MetaTeam) => missingCount(t, new Set([general]), new Set())
   const chooseSort = () => fireEvent.change(screen.getByLabelText('Xếp theo'), { target: { value: 'missing' } })
   const titles = () =>
@@ -201,6 +207,65 @@ describe('MetaTeams — đội gần ghép được nhất', () => {
     expect(screen.queryByText(/bỏ chọn tướng và chiến pháp/)).toBeNull()
     chooseSort()
     expect(screen.getByText(/bỏ chọn tướng và chiến pháp/)).toBeInTheDocument()
+  })
+})
+
+describe('MetaTeams — nên kiếm gì', () => {
+  const gen = (i: number) => gameData.generals[i]
+  const one = (id: string, tier: string, i: number, season: 1 | 2 = 1): MetaTeam => {
+    const [a, b] = gameData.tactics.map((x) => choice(x.id))
+    const t = team([{ generalId: gen(i).id, generalNameVi: gen(i).nameVi, tactic1: a, tactic2: b }])
+    return { ...t, id, nameVi: id, tier, season }
+  }
+  const metaTeams = [one('Có rồi', 'T0', 0), one('Một', 'T0', 1), one('Hai', 'T1', 1), one('Ba', 'T1', 2), one('Bốn', 'T1', 3), one('Năm', 'T2', 4), one('S2', 'T0', 5, 2)]
+  const lack = [1, 2, 3, 4, 5].map((i) => gen(i).id)
+  const show = (over: Partial<Parameters<typeof MetaTeams>[0]> = {}) =>
+    render(<MetaTeams data={{ ...gameData, metaTeams }} inventory={lack} {...over} />)
+  const strip = () => screen.queryByRole('group', { name: 'Nên kiếm' })
+  const chips = () => within(strip()!).getAllByRole('button').map((b) => b.textContent)
+  const titles = () => screen.queryAllByTestId('meta-team-card').map((c) => within(c).getByRole('heading', { level: 3 }).textContent)
+  beforeEach(() => store.setProfile({ id: 'k', name: 'Khoa', isAdmin: false }))
+  afterEach(() => store.setProfile(null))
+
+  it('hiện 3 món lợi nhất của mùa đang chọn, "Xem thêm" ra phần còn lại', () => {
+    show()
+    expect(chips()).toEqual([`${gen(1).nameVi} +2 đội`, `${gen(2).nameVi} +1 đội`, `${gen(3).nameVi} +1 đội`, 'Xem thêm'])
+    fireEvent.click(screen.getByRole('button', { name: 'Xem thêm' }))
+    expect(chips()).toEqual([`${gen(1).nameVi} +2 đội`, `${gen(2).nameVi} +1 đội`, `${gen(3).nameVi} +1 đội`, `${gen(4).nameVi} +1 đội`, 'Thu gọn'])
+    fireEvent.click(screen.getByRole('button', { name: 'S2' }))
+    expect(chips()).toEqual([`${gen(5).nameVi} +1 đội`])
+  })
+
+  it('bấm một món: chỉ hiện các đội nó mở ra dù đang ẩn đội còn thiếu; bấm lại thì về như cũ', () => {
+    show()
+    expect(titles()).toEqual(['Có rồi'])
+    const chip = () => screen.getByRole('button', { name: `${gen(1).nameVi} +2 đội` })
+    fireEvent.click(chip())
+    expect(chip()).toHaveAttribute('aria-pressed', 'true')
+    expect(titles()).toEqual(['Một', 'Hai'])
+    expect(screen.getByText(`2 đội ghép được nếu có thêm ${gen(1).nameVi}`)).toBeInTheDocument()
+    fireEvent.click(chip())
+    expect(titles()).toEqual(['Có rồi'])
+  })
+
+  it('lọc hạng thì chỉ gợi ý món mở đội hạng đó; đổi bộ lọc thì thôi xem theo món', () => {
+    show()
+    fireEvent.click(screen.getByRole('button', { name: `${gen(1).nameVi} +2 đội` }))
+    fireEvent.change(screen.getByLabelText('Hạng'), { target: { value: 'T0' } })
+    expect(chips()).toEqual([`${gen(1).nameVi} +1 đội`])
+    expect(titles()).toEqual(['Có rồi'])
+  })
+
+  it('khách, kho chưa chỉnh hoặc xem kho người khác thì không gợi ý', () => {
+    show({ inventory: [] })
+    expect(strip()).not.toBeInTheDocument()
+    cleanup()
+    show({ readOnly: true })
+    expect(strip()).not.toBeInTheDocument()
+    cleanup()
+    store.setProfile(null)
+    show()
+    expect(strip()).not.toBeInTheDocument()
   })
 })
 

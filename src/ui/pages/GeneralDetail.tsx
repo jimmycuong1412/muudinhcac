@@ -1,13 +1,14 @@
 import { useEffect, useRef } from 'react'
 import type { GameData, General, MetaTeam } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
-import { useKept } from '../route'
+import { useRemembered } from '../remembered'
+import { teamGroups } from '../teamTwins'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { GeneralInfo } from '../components/GeneralInfo'
 import { AdminEditButton } from '../admin/AdminEditModal'
 import { Toggle } from '../components/filters'
 import { tierRank } from '../tier'
-import { TeamCard, teamOwnership } from './MetaTeams'
+import { bestVariant, TeamCard, teamOwnership } from './MetaTeams'
 
 export interface GeneralDetailProps {
   general: General
@@ -27,14 +28,16 @@ function usesGeneral(team: MetaTeam, g: General): boolean {
 /** Bấm vào một tướng: kỹ năng, số liệu hay dùng, rồi các đội hình meta liên quan (mọi mùa, từ T0 xuống). */
 export function GeneralDetail({ general, data: dataProp, inventory = [], inventoryTactics = [], onBack }: GeneralDetailProps) {
   const data = useGameDataOr(dataProp, (d) => d)
-  const teams = data.metaTeams
-    .filter((t) => usesGeneral(t, general))
-    // Cùng hạng thì theo mùa, rồi theo thứ tự trong bảng. (|| 0 vì Infinity - Infinity = NaN.)
-    .sort((a, b) => (tierRank(a.tier) - tierRank(b.tier) || 0) || a.season - b.season || a.index - b.index)
   const missingGenerals = new Set(inventory)
   const missingTactics = new Set(inventoryTactics)
+  const teams = teamGroups(data.metaTeams)
+    .map((variants) => variants.filter((t) => usesGeneral(t, general)))
+    .filter((variants) => variants.length > 0)
+    // Cùng hạng thì theo mùa, rồi theo thứ tự trong bảng. (|| 0 vì Infinity - Infinity = NaN.)
+    .sort(([a], [b]) => (tierRank(a.tier) - tierRank(b.tier) || 0) || a.season - b.season || a.index - b.index)
+    .map((variants) => bestVariant(variants, missingGenerals, missingTactics))
   // Mặc định hiện tất cả; bật thì chỉ còn đội ghép được với kho của profile.
-  const [hideIncomplete, setHideIncomplete] = useKept('general.hideIncomplete', false)
+  const [hideIncomplete, setHideIncomplete] = useRemembered('tb_hide_general', false)
   const shown = hideIncomplete ? teams.filter((t) => teamOwnership(t, missingGenerals, missingTactics).ok) : teams
   const hidden = teams.length - shown.length
 
@@ -78,7 +81,7 @@ export function GeneralDetail({ general, data: dataProp, inventory = [], invento
           {shown.map((t) => (
             <TeamCard
               key={t.id}
-              team={t}
+              first={t}
               data={data}
               missingGenerals={missingGenerals}
               missingTactics={missingTactics}

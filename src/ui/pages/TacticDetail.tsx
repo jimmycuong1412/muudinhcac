@@ -3,6 +3,7 @@ import type { GameData, General, MetaTeam, Tactic } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
 import { toHash } from '../route'
 import { tacticUsage } from '../tacticUsage'
+import { teamTags } from '../teamTwins'
 import { GeneralAvatar } from '../components/GeneralAvatar'
 import { ReviewBadge } from '../components/badges'
 import { TacticGroups } from '../components/TacticGroup'
@@ -131,6 +132,7 @@ export function TacticDetail({ tactic, metaTeams: metaTeamsProp, generals: gener
                   <span>
                     <strong>{team.nameVi}</strong>
                     <span className="tb-card-meta">{team.members.map((m) => m.generalNameVi).join(' · ')}</span>
+                    {teamTags(team, metaTeams).map((tag) => <span key={tag} className="tb-card-meta">{tag}</span>)}
                   </span>
                   <span className="tb-badges">
                     <span className="tb-badge">S{team.season}</span>

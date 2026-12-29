@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import type { GameData, MetaTeam, MetaTeamMember, TacticChoice, General } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
 import { ShareTeam } from '../chat/ShareTeam'
@@ -10,7 +10,11 @@ import { matchesQuery } from '../search'
 import { AdminEditButton, AdminEditModal } from '../admin/AdminEditModal'
 import { newMetaTeam } from '../admin/entity-form'
 import { useAdmin } from '../admin/useAdmin'
+import { nextItems, poolOf } from '../autoTeams'
+import { useRemembered, useTeamSeason } from '../remembered'
 import { toHash, useKept } from '../route'
+import { store } from '../store'
+import { groupOf, keptTwin, teamGroups, teamTags, variantLabel } from '../teamTwins'
 
 /* ===========================================================================
  * Trang "Đội hình meta": danh mục đội dựng sẵn theo mùa (S1–S3), chỉ hiển thị
@@ -186,17 +190,7 @@ function MemberBlock({
   )
 }
 
-export function TeamCard({
-  team,
-  data,
-  missingGenerals,
-  missingTactics,
-  showSeason = false,
-  showMissing = false,
-  defaultOpen = false,
-  readOnly = false,
-}: {
-  team: MetaTeam
+interface TeamCardProps {
   data: GameData
   missingGenerals: Set<string>
   missingTactics: Set<string>
@@ -208,8 +202,53 @@ export function TeamCard({
   defaultOpen?: boolean
   /** Xem theo kho người khác: không nút chia sẻ, không nút sửa. */
   readOnly?: boolean
-}) {
-  const [open, setOpen] = useKept(`team.${team.id}.open`, defaultOpen)
+}
+
+/** Cách ghép nên hiện trước: cách đầu tiên ghép được với kho, không có thì cách chính. */
+export function bestVariant(variants: MetaTeam[], missingGenerals: Set<string>, missingTactics: Set<string>): MetaTeam {
+  return variants.find((t) => teamOwnership(t, missingGenerals, missingTactics).ok) ?? variants[0]
+}
+
+/** Thẻ một đội. Đội có nhiều cách ghép thì chọn ngay trên thẻ. Đặt `key` theo `first`. */
+export function TeamCard({ first, ...rest }: { first: MetaTeam } & TeamCardProps) {
+  const variants = groupOf(first, rest.data.metaTeams)
+  const [id, setId] = useKept(`variant.${first.id}`, first.id)
+  const team = variants.find((t) => t.id === id) ?? keptTwin(first, rest.data.metaTeams)
+  return (
+    <VariantCard {...rest} team={team} cardId={variants[0].id}>
+      {variants.length > 1 && (
+        <div className="tb-meta-variants" role="group" aria-label="Cách ghép">
+          <span>Cách ghép:</span>
+          {variants.map((t, i) => (
+            <button
+              key={t.id}
+              type="button"
+              aria-pressed={t === team}
+              onClick={() => setId(t.id)}
+            >
+              {variantLabel(t, rest.data.metaTeams, i)}
+            </button>
+          ))}
+        </div>
+      )}
+    </VariantCard>
+  )
+}
+
+function VariantCard({
+  team,
+  cardId,
+  children,
+  data,
+  missingGenerals,
+  missingTactics,
+  showSeason = false,
+  showMissing = false,
+  defaultOpen = false,
+  readOnly = false,
+}: { team: MetaTeam; cardId: string; children: ReactNode } & TeamCardProps) {
+  const [open, setOpen] = useKept(`team.${cardId}.open`, defaultOpen)
+  const tags = teamTags(team, data.metaTeams)
   const own = teamOwnership(team, missingGenerals, missingTactics)
   const lacking = showMissing ? missingCount(team, missingGenerals, missingTactics) : 0
   const f = team.formation
@@ -232,6 +271,8 @@ export function TeamCard({
           Trận pháp: {choiceText(f.primaryVi, f.alternatesVi)}
         </span>
         {!readOnly && <AdminEditButton kind="meta_teams" entity={team} />}
+        {tags.length > 0 && <p className="tb-meta-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</p>}
+        {children}
       </header>
       {team.image && (
         <img className="tb-meta-image" src={assetUrl(team.image)} alt={`Ảnh đội ${team.nameVi}`} loading="lazy" />
@@ -280,11 +321,13 @@ export function MetaTeams({
   readOnly = false,
 }: MetaTeamsProps) {
   const data = useGameDataOr(dataProp, (d) => d)
-  const [season, setSeason] = useKept<1 | 2 | 3>('meta.season', 1)
-  const [tier, setTier] = useKept('meta.tier', '')
+  const [season, setSeason] = useTeamSeason()
+  const [chosenTier, setTier] = useKept('meta.tier', '')
   const [query, setQuery] = useKept('meta.query', '')
-  // Mặc định ẩn các đội còn thiếu tướng/chiến pháp so với kho profile.
-  const [hideIncomplete, setHideIncomplete] = useKept('meta.hideIncomplete', true)
+  // Món đang xem ở hàng "Nên kiếm"; đổi bộ lọc thì thôi.
+  const [wanted, setWanted] = useKept<string | null>('meta.wanted', null)
+  // Mặc định ẩn các đội còn thiếu tướng/chiến pháp so với kho profile. Xem kho người khác thì nhớ riêng.
+  const [hideIncomplete, setHideIncomplete] = useRemembered(readOnly ? 'tb_hide_member' : 'tb_hide_meta', true)
   // Xếp theo độ thiếu thì hiện cả đội còn thiếu, nên ô "ẩn" không còn tác dụng.
   const [sort, setSort] = useKept<'default' | 'missing'>('meta.sort', 'default')
   const byMissing = sort === 'missing'
@@ -295,24 +338,56 @@ export function MetaTeams({
   const missingGenerals = useMemo(() => new Set(inventory), [inventory])
   const missingTactics = useMemo(() => new Set(inventoryTactics), [inventoryTactics])
 
-  const seasonTeams = useMemo(() => data.metaTeams.filter((t) => t.season === season), [data, season])
-  const tiers = useMemo(() => [...new Set(seasonTeams.map((t) => t.tier))], [seasonTeams])
+  // Mỗi phần tử là một đội với các cách ghép của nó.
+  const seasonTeams = useMemo(() => teamGroups(data.metaTeams).filter(([t]) => t.season === season), [data, season])
+  const tiers = useMemo(() => [...new Set(seasonTeams.flat().map((t) => t.tier))], [seasonTeams])
+  // Mùa có thể đã đổi ở trang khác; hạng không có trong mùa này thì coi như không lọc.
+  const tier = tiers.includes(chosenTier) ? chosenTier : ''
 
-  const matchFilters = seasonTeams.filter(
-    (t) =>
-      (tier === '' || t.tier === tier) &&
-      matchesQuery(query, t.nameVi, ...t.members.map((m) => m.generalNameVi)),
-  )
-  // Số đội bị ẩn vì thiếu (chỉ tính trong phần đã lọc mùa/hạng/tìm).
-  const incompleteCount = matchFilters.filter(
-    (t) => !teamOwnership(t, missingGenerals, missingTactics).ok,
-  ).length
   const lack = (t: MetaTeam) => missingCount(t, missingGenerals, missingTactics)
-  const shown = byMissing
-    ? [...matchFilters].sort((a, b) => lack(a) - lack(b))
-    : hiding
-      ? matchFilters.filter((t) => teamOwnership(t, missingGenerals, missingTactics).ok)
-      : matchFilters
+  const complete = (t: MetaTeam) => teamOwnership(t, missingGenerals, missingTactics).ok
+  // Với mỗi đội, chỉ xét các cách ghép khớp bộ lọc rồi chọn cách hiện trước.
+  const matchFilters = seasonTeams
+    .map((variants) =>
+      variants.filter(
+        (t) =>
+          (tier === '' || t.tier === tier) &&
+          matchesQuery(query, t.nameVi, ...teamTags(t, data.metaTeams), ...t.members.map((m) => m.generalNameVi)),
+      ),
+    )
+    .filter((variants) => variants.length > 0)
+    .map((variants) =>
+      byMissing
+        ? variants.reduce((best, t) => (lack(t) < lack(best) ? t : best))
+        : bestVariant(variants, missingGenerals, missingTactics),
+    )
+  // Số đội bị ẩn vì thiếu (chỉ tính trong phần đã lọc mùa/hạng/tìm).
+  const incompleteCount = matchFilters.filter((t) => !complete(t)).length
+  const loggedIn = useSyncExternalStore(store.subscribe, () => store.get().profile !== null)
+  const suggest = loggedIn && !readOnly && inventory.length + inventoryTactics.length > 0
+  const items = useMemo(
+    () =>
+      suggest
+        ? nextItems(
+            seasonTeams.flat().filter((t) => tier === '' || t.tier === tier),
+            data.generals,
+            poolOf(data, inventory, inventoryTactics),
+          ).map((i) => ({
+            ...i,
+            name: (i.kind === 'general' ? data.byId.generals.get(i.id) : data.byId.tactics.get(i.id))?.nameVi ?? i.id,
+          }))
+        : [],
+    [suggest, seasonTeams, tier, data, inventory, inventoryTactics],
+  )
+  const [allItems, setAllItems] = useState(false)
+  const wantedItem = items.find((i) => i.id === wanted)
+  const shown = wantedItem
+    ? wantedItem.teams
+    : byMissing
+      ? [...matchFilters].sort((a, b) => lack(a) - lack(b))
+      : hiding
+        ? matchFilters.filter(complete)
+        : matchFilters
 
   // Mở link một đội từ giữa danh sách dài thì đưa màn hình lên đầu đội đó.
   const top = useRef<HTMLElement>(null)
@@ -333,7 +408,8 @@ export function MetaTeams({
         {team ? (
           <div className="tb-meta-list">
             <TeamCard
-              team={team}
+              key={team.id}
+              first={team}
               data={data}
               missingGenerals={missingGenerals}
               missingTactics={missingTactics}
@@ -361,6 +437,7 @@ export function MetaTeams({
               onClick={() => {
                 setSeason(s)
                 setTier('')
+                setWanted(null)
               }}
             >
               {`S${s}`}
@@ -369,7 +446,7 @@ export function MetaTeams({
         </div>
         <label>
           Hạng{' '}
-          <select aria-label="Hạng" value={tier} onChange={(e) => setTier(e.target.value)}>
+          <select aria-label="Hạng" value={tier} onChange={(e) => (setTier(e.target.value), setWanted(null))}>
             <option value="">Tất cả</option>
             {tiers.map((t) => (
               <option key={t} value={t}>
@@ -390,7 +467,7 @@ export function MetaTeams({
           aria-label="Tìm đội"
           placeholder="Tìm đội hoặc tướng…"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => (setQuery(e.target.value), setWanted(null))}
         />
         <label className="tb-meta-toggle">
           <input
@@ -402,10 +479,32 @@ export function MetaTeams({
           Ẩn đội còn thiếu
         </label>
       </div>
+      {items.length > 0 && (
+        <div className="tb-next-strip" role="group" aria-label="Nên kiếm">
+          <span>Nên kiếm:</span>
+          {items.slice(0, allItems ? 8 : 3).map((i) => (
+            <button
+              key={`${i.kind}:${i.id}`}
+              type="button"
+              aria-pressed={i === wantedItem}
+              title={`Xem ${i.teams.length} đội ghép được nếu có thêm ${i.name}`}
+              onClick={() => setWanted(i === wantedItem ? null : i.id)}
+            >
+              <Owned id={i.id} missing={i === wantedItem ? new Set() : new Set([i.id])}>{i.name}</Owned>
+              {` +${i.teams.length} đội`}
+            </button>
+          ))}
+          {items.length > 3 && (
+            <button type="button" className="tb-link" onClick={() => setAllItems(!allItems)}>
+              {allItems ? 'Thu gọn' : 'Xem thêm'}
+            </button>
+          )}
+        </div>
+      )}
       <div className="tb-meta-summary">
         <p>
-          {shown.length} đội
-          {hiding && incompleteCount > 0 && (
+          {wantedItem ? `${shown.length} đội ghép được nếu có thêm ${wantedItem.name}` : `${shown.length} đội`}
+          {!wantedItem && hiding && incompleteCount > 0 && (
             <span className="tb-meta-count"> · đang ẩn {incompleteCount} đội thiếu</span>
           )}
         </p>
@@ -428,7 +527,7 @@ export function MetaTeams({
         {shown.map((t) => (
           <TeamCard
             key={t.id}
-            team={t}
+            first={t}
             data={data}
             missingGenerals={missingGenerals}
             missingTactics={missingTactics}

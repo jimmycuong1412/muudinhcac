@@ -2434,22 +2434,6 @@
     "wiki": "crushing-advance"
   },
   {
-    "id": "duc-giap-ha-khien-ne-tranh-nhue-khi",
-    "nameVi": "Đúc Giáp Hạ Khiên\nNé Tránh Nhuệ Khí",
-    "nameCn": "",
-    "season": 2,
-    "type": "Chủ Động",
-    "traits": [],
-    "damageStat": null,
-    "triggerRate": 0,
-    "troopTypes": [],
-    "quality": "",
-    "effectMin": "",
-    "effectMax": "",
-    "isSelfOnly": false,
-    "needsReview": true
-  },
-  {
     "id": "vung-nhu-thanh-dong",
     "nameVi": "Vững Như Thành Đồng",
     "nameCn": "",
@@ -2774,22 +2758,6 @@
     "needsReview": true
   },
   {
-    "id": "cang-thang-cang-manh-khong-the-ngan-chan-the-che-tre",
-    "nameVi": "Càng Thắng Càng Mạnh > Không Thể Ngăn Chặn > Thế Chẻ Tre",
-    "nameCn": "",
-    "season": 3,
-    "type": "Chủ Động",
-    "traits": [],
-    "damageStat": null,
-    "triggerRate": 0,
-    "troopTypes": [],
-    "quality": "",
-    "effectMin": "",
-    "effectMax": "",
-    "isSelfOnly": false,
-    "needsReview": true
-  },
-  {
     "id": "hieu-ro-thuc-hu",
     "nameVi": "Hiểu Rõ Thực Hư",
     "nameCn": "",
@@ -2963,22 +2931,6 @@
   {
     "id": "ke-tap",
     "nameVi": "Kế Tập",
-    "nameCn": "",
-    "season": 3,
-    "type": "Chủ Động",
-    "traits": [],
-    "damageStat": null,
-    "triggerRate": 0,
-    "troopTypes": [],
-    "quality": "",
-    "effectMin": "",
-    "effectMax": "",
-    "isSelfOnly": false,
-    "needsReview": true
-  },
-  {
-    "id": "cang-thang-cang-manh-khong-the-ngan-chan-thiet-ky-can-quet",
-    "nameVi": "Càng Thắng Càng Mạnh > Không Thể Ngăn Chặn > Thiết Kỵ Càn Quét",
     "nameCn": "",
     "season": 3,
     "type": "Chủ Động",

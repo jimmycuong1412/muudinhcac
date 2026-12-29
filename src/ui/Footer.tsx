@@ -5,9 +5,12 @@
  * cần tránh: "đưa số đoán ra như thể là số chính xác").
  * ======================================================================== */
 
+import { InstallApp } from './components/InstallApp'
+
 export function Footer() {
   return (
     <footer className="tb-footer" data-testid="footer">
+      <InstallApp />
       <p className="tb-footer-sources">
         Nguồn dữ liệu: file meta của liên minh (<i>Meta List Game Mưu Định Thiên
         Hạ</i>), <a href="https://sgmdtx.com" target="_blank" rel="noreferrer noopener">sgmdtx.com</a>{' '}

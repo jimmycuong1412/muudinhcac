@@ -22,7 +22,16 @@ afterEach(() => {
   vi.restoreAllMocks()
   store.setProfile(null)
   window.history.replaceState(null, '', '/')
+  localStorage.clear()
 })
+
+/** Bấm một trang trên thanh điều hướng, mở nhóm chứa nó trước nếu cần. */
+function openTab(name: string) {
+  const nav = within(screen.getByRole('navigation', { name: 'Điều hướng chính' }))
+  const group = ['Meta', '5 đội đồng thời'].includes(name) ? 'Xếp Team' : ['Tướng', 'Chiến pháp', 'Khai hoang'].includes(name) ? 'Wiki' : null
+  if (group) fireEvent.click(nav.getByRole('button', { name: group }))
+  fireEvent.click(nav.getByRole('button', { name }))
+}
 
 describe('App', () => {
   it('phiên khôi phục xong trước khi App kịp đăng ký nghe store vẫn hiện tên', async () => {
@@ -39,7 +48,6 @@ describe('App', () => {
 })
 
 describe('App — đường dẫn riêng cho từng trang', () => {
-  const nav = () => within(screen.getByRole('navigation', { name: 'Điều hướng chính' }))
   const heading = (name: string) => screen.getByRole('heading', { level: 2, name })
 
   it('mở thẳng link thì vào đúng trang', () => {
@@ -50,9 +58,9 @@ describe('App — đường dẫn riêng cho từng trang', () => {
 
   it('bấm tab đổi đường dẫn, nút Back quay lại trang trước', async () => {
     render(<App />)
-    fireEvent.click(nav().getByRole('button', { name: 'Tướng' }))
+    openTab('Tướng')
     expect(window.location.hash).toBe('#/tuong')
-    fireEvent.click(nav().getByRole('button', { name: 'Khai hoang' }))
+    openTab('Khai hoang')
     expect(window.location.hash).toBe('#/khai-hoang')
 
     await act(async () => {
@@ -181,13 +189,204 @@ describe('App — nút Quay lại', () => {
     expect(window.location.hash).toBe('#/chien-phap')
   })
 
-  it('bấm tab trên menu là mở mới, không giữ bộ lọc cũ', async () => {
+  it('bấm tab trên menu là mở mới: nhớ mùa, không giữ các ô lọc khác', async () => {
     render(<App />)
-    const nav = within(screen.getByRole('navigation', { name: 'Điều hướng chính' }))
     fireEvent.click(screen.getByRole('button', { name: 'S2' }))
-    fireEvent.click(nav.getByRole('button', { name: 'Tướng' }))
-    fireEvent.click(nav.getByRole('button', { name: 'Meta' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Hạng' }), { target: { value: 'T0' } })
+    openTab('Tướng')
+    openTab('Meta')
+    expect(screen.getByRole('button', { name: 'S2' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('combobox', { name: 'Hạng' })).toHaveValue('')
+  })
+
+  it('đổi mùa ở trang khác rồi quay lại: hạng không có trong mùa mới thì coi như không lọc', async () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'S3' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Hạng' }), { target: { value: 'T0.8' } })
+    openTab('5 đội đồng thời')
+    fireEvent.click(screen.getByRole('button', { name: 'S1' }))
+    act(() => window.history.back())
+    await heading('Đội hình meta')
     expect(screen.getByRole('button', { name: 'S1' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('combobox', { name: 'Hạng' })).toHaveValue('')
+    expect(screen.getAllByTestId('meta-team-card').length).toBeGreaterThan(5)
+  })
+})
+
+describe('App — ghi nhớ mùa đang chọn', () => {
+  const go = openTab
+  const pick = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+  const chosen = (name: string) => {
+    const button = screen.getByRole('button', { name })
+    return button.getAttribute('aria-pressed') === 'true' || button.getAttribute('aria-current') === 'page'
+  }
+  const reopen = () => {
+    cleanup()
+    window.history.replaceState(null, '', '/')
+    render(<App />)
+  }
+
+  it('Meta và 5 đội đồng thời dùng chung một mùa, còn nguyên khi mở lại web', () => {
+    render(<App />)
+    pick('S2')
+    go('5 đội đồng thời')
+    expect(chosen('S2')).toBe(true)
+    pick('S3')
+    go('Meta')
+    expect(chosen('S3')).toBe(true)
+    reopen()
+    expect(chosen('S3')).toBe(true)
+  })
+
+  it('Tướng, Chiến pháp và Khai hoang nhớ riêng, không đổi theo Meta', () => {
+    render(<App />)
+    pick('S2')
+    go('Tướng')
+    expect(chosen('Tất cả')).toBe(true)
+    pick('S1')
+    go('Chiến pháp')
+    expect(chosen('Tất cả')).toBe(true)
+    pick('S3')
+    go('Khai hoang')
+    pick('Theo mùa')
+    pick('S5–S16')
+    reopen()
+    go('Tướng')
+    expect(chosen('S1')).toBe(true)
+    go('Chiến pháp')
+    expect(chosen('S3')).toBe(true)
+    pick('Tất cả')
+    go('Khai hoang')
+    pick('Theo mùa')
+    expect(chosen('S5–S16')).toBe(true)
+    go('Chiến pháp')
+    expect(chosen('Tất cả')).toBe(true)
+  })
+
+  it('giá trị lưu lạ thì về mặc định', () => {
+    localStorage.setItem('tb_season', '9')
+    render(<App />)
+    expect(chosen('S1')).toBe(true)
+  })
+})
+
+describe('App — ghi nhớ "Ẩn đội còn thiếu"', () => {
+  const box = () => screen.getByRole('checkbox', { name: 'Ẩn đội còn thiếu' })
+  const go = openTab
+
+  it('tắt rồi sang trang khác, về lại hay mở lại web vẫn tắt; bật lại cũng được nhớ', () => {
+    const { unmount } = render(<App />)
+    expect(box()).toBeChecked()
+    fireEvent.click(box())
+    go('Tướng')
+    go('Meta')
+    expect(box()).not.toBeChecked()
+
+    unmount()
+    window.history.replaceState(null, '', '/')
+    render(<App />)
+    expect(box()).not.toBeChecked()
+
+    fireEvent.click(box())
+    go('Tướng')
+    go('Meta')
+    expect(box()).toBeChecked()
+  })
+
+  it('trang tướng nhớ riêng, không đổi theo trang Meta', () => {
+    const member = gameData.metaTeams[0].members.find((m) => m.generalId)!
+    window.history.replaceState(null, '', `/#/tuong/${member.generalId}`)
+    render(<App />)
+    expect(box()).not.toBeChecked()
+    fireEvent.click(box())
+    go('Meta')
+    fireEvent.click(box())
+    cleanup()
+    window.history.replaceState(null, '', `/#/tuong/${member.generalId}`)
+    render(<App />)
+    expect(box()).toBeChecked()
+  })
+
+  it('dữ liệu lưu bị hỏng hoặc trình duyệt chặn lưu thì vẫn dùng được', () => {
+    localStorage.setItem('tb_hide_meta', 'hỏng')
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked')
+    })
+    render(<App />)
+    expect(box()).toBeChecked()
+    fireEvent.click(box())
+    expect(box()).not.toBeChecked()
+  })
+})
+
+describe('App — đội ghi lặp trong tài liệu', () => {
+  const cards = (name: string) =>
+    screen.getAllByTestId('meta-team-card').filter((c) => within(c).getByRole('heading', { level: 3 }).textContent === name)
+  const TAG = 'Thảo Nguyên Mã • 4 đội cùng tồn tại'
+
+  it('trang Meta và trang tướng: Kỵ Thảo Nguyên S2 chỉ còn một thẻ, có nhãn', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'S2' }))
+    expect(cards('Kỵ Thảo Nguyên')).toHaveLength(1)
+    expect(within(cards('Kỵ Thảo Nguyên')[0]).getByText(TAG)).toBeInTheDocument()
+    // Cùng tướng, khác cách ghép: một thẻ, đổi cách ghép ngay trên thẻ.
+    expect(cards('Từ – Hoàng – Du')).toHaveLength(1)
+    cleanup()
+
+    window.history.replaceState(null, '', '/#/tuong/ma-sieu')
+    render(<App />)
+    expect(cards('Kỵ Thảo Nguyên')).toHaveLength(1)
+  })
+
+  it('đổi cách ghép ngay trên thẻ: chiến pháp và nhãn đổi theo, còn nguyên khi quay lại', async () => {
+    window.history.replaceState(null, '', '/#/tuong/cam-phu-nhan')
+    render(<App />)
+    const card = () => cards('Triệu – Cam – Điêu')[0]
+    expect(cards('Triệu – Cam – Điêu')).toHaveLength(1)
+    const variants = () => within(within(card()).getByRole('group', { name: 'Cách ghép' }))
+    expect(variants().getAllByRole('button').map((b) => b.textContent)).toEqual(['Chính', 'Mọi mức sao đỏ', 'Không dùng Tư Mã Ý'])
+    expect(variants().getByRole('button', { name: 'Chính' })).toHaveAttribute('aria-pressed', 'true')
+    expect(within(card()).queryByText('Bách Chiến Bất Bại')).not.toBeInTheDocument()
+
+    fireEvent.click(variants().getByRole('button', { name: 'Mọi mức sao đỏ' }))
+    expect(within(card()).getByText('Bách Chiến Bất Bại')).toBeInTheDocument()
+    expect(within(card()).getByText('Mọi mức sao đỏ • 5 đội cùng tồn tại')).toBeInTheDocument()
+
+    fireEvent.click(within(card()).getByRole('link', { name: 'Bách Chiến Bất Bại' }))
+    await screen.findByRole('heading', { level: 2, name: /^Bách Chiến Bất Bại/ })
+    fireEvent.click(screen.getByRole('button', { name: '← Quay lại' }))
+    await screen.findByRole('heading', { level: 2, name: 'Cam Phu Nhân' })
+    expect(variants().getByRole('button', { name: 'Mọi mức sao đỏ' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('kho chỉ ghép được một cách thì thẻ mở sẵn cách đó, đội không bị ẩn', () => {
+    // Cách chính của Cam Phu Nhân cần Chặn Đường Lương Địch; hai cách kia thì không.
+    store.setInventoryTactics(['chan-duong-luong-dich'])
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'S3' }))
+    expect(within(cards('Triệu – Cam – Điêu')[0]).getByRole('button', { name: 'Mọi mức sao đỏ' })).toHaveAttribute('aria-pressed', 'true')
+    store.setInventoryTactics([])
+  })
+
+  it('link tới một cách ghép mở đúng cách đó', () => {
+    window.history.replaceState(null, '', '/#/doi/3-trieu-cam-dieu-18')
+    render(<App />)
+    expect(screen.getByRole('button', { name: 'Không dùng Tư Mã Ý' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('link cũ tới thẻ đã gộp vẫn mở được', () => {
+    window.history.replaceState(null, '', '/#/doi/2-ky-thao-nguyen-6')
+    render(<App />)
+    expect(cards('Kỵ Thảo Nguyên')).toHaveLength(1)
+    expect(screen.getByText(TAG)).toBeInTheDocument()
+  })
+
+  it('trang chiến pháp: danh sách và số đội đang dùng không đếm lặp', () => {
+    window.history.replaceState(null, '', '/#/chien-phap/vuot-kho-diet-dich')
+    render(<App />)
+    const links = [...document.querySelectorAll('.tb-tactic-teams a')]
+    expect(links.filter((a) => a.textContent!.startsWith('Kỵ Thảo Nguyên'))).toHaveLength(1)
+    expect(links.some((a) => a.textContent!.includes(TAG))).toBe(true)
   })
 })
 
@@ -226,7 +425,8 @@ describe('App — chat', () => {
     expect(nav().getByRole('button', { name: 'Chat (4)' })).toBeInTheDocument()
     fireEvent.click(bubble()!)
     fireEvent.change(await screen.findByRole('textbox', { name: 'Tin nhắn' }), { target: { value: 'dở dang' } })
-    await act(async () => void fireEvent.click(nav().getByRole('button', { name: 'Chiến pháp' })))
+    openTab('Chiến pháp')
+    await act(async () => {})
     expect(screen.getByRole('textbox', { name: 'Tin nhắn' })).toHaveValue('dở dang')
 
     await act(async () => void fireEvent.click(nav().getByRole('button', { name: /^Chat/ })))

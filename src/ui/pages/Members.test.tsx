@@ -57,14 +57,15 @@ describe('Thành viên: danh sách', () => {
     await row('Ánh')
     fireEvent.change(screen.getByRole('searchbox', { name: 'Tìm tên' }), { target: { value: 'anh' } })
     expect(screen.getAllByTestId('member-row')).toHaveLength(1)
-    fireEvent.click(await row('Ánh'))
+    fireEvent.click(within(await row('Ánh')).getByRole('button', { name: 'Ánh' }))
     expect(onOpen).toHaveBeenCalledWith('a')
   })
 
   it('mỗi người có nút nhắn riêng mở khung chat, trừ chính mình', async () => {
     show()
     await row('Ánh')
-    fireEvent.click(screen.getByRole('button', { name: 'Nhắn riêng Ánh' }))
+    // Biểu tượng nằm ngay trong thẻ của người đó.
+    fireEvent.click(within(await row('Ánh')).getByRole('button', { name: 'Nhắn riêng Ánh' }))
     expect(store.get()).toMatchObject({ chatOpen: true, chatRoom: 'a' })
     expect(onOpen).not.toHaveBeenCalled()
     expect(screen.queryByRole('button', { name: 'Nhắn riêng Lan' })).not.toBeInTheDocument()

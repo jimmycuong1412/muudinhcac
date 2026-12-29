@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useRememberedChoice } from '../remembered'
 import { useKept } from '../route'
 import guide from '../../../data/khai-hoang.json'
 import { assetUrl } from '../assets'
@@ -26,8 +27,13 @@ const SECTIONS = [
   'Đội hình',
   'Mốc cấp',
   'Theo mùa',
+  'Trang bị',
   'Chú giải',
 ]
+
+/** "S5–S16 • 2.6 · Mở đất" → "S5–S16". */
+const seasonOf = (title: string) => title.split(/\s/, 1)[0]
+const SEASONS = [...new Set(guide.seasons.map((b) => seasonOf(b.title)))]
 
 function Blocks({ items }: { items: { title: string; body: string }[] }) {
   return (
@@ -174,6 +180,7 @@ function Teams() {
 
 export function KhaiHoang() {
   const [section, setSection] = useKept('khaihoang.section', SECTIONS[0])
+  const [season, setSeason] = useRememberedChoice('tb_season_khaihoang', SEASONS, SEASONS[0])
   const [done, setDone] = useState(loadDone)
 
   const toggle = (key: string) => {
@@ -220,7 +227,22 @@ export function KhaiHoang() {
       {section === 'Theo mùa' && (
         <>
           <h3>Mốc tham khảo theo độ đỏ</h3>
-          <Blocks items={guide.seasons} />
+          <div className="tb-tabs" role="group" aria-label="Mùa">
+            {SEASONS.map((s) => (
+              <button key={s} type="button" aria-current={season === s ? 'page' : undefined} onClick={() => setSeason(s)}>
+                {s}
+              </button>
+            ))}
+          </div>
+          <Blocks items={guide.seasons.filter((b) => seasonOf(b.title) === season)} />
+        </>
+      )}
+      {section === 'Trang bị' && (
+        <>
+          <p className="tb-card-meta">Tên hiệu ứng theo bản tham khảo, có thể khác máy chủ VN.</p>
+          {guide.equipment.map((t) => (
+            <Table key={t.title} {...t} />
+          ))}
         </>
       )}
       {section === 'Chú giải' && (
@@ -230,8 +252,6 @@ export function KhaiHoang() {
             headers={['Tiếng Trung', 'Bản dịch', 'Nhóm', 'Ý nghĩa áp dụng']}
             rows={guide.glossary.map((g) => [g.cn, g.vi, g.group, g.meaning])}
           />
-          <h3>Trang bị và cơ chế</h3>
-          <Blocks items={guide.mechanics} />
         </>
       )}
     </section>

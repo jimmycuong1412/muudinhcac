@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import type { MetaTeam, Quality, Tactic, TacticType, TroopType } from '../../engine/types'
 import { useGameDataOr } from '../GameDataContext'
+import { useRememberedChoice } from '../remembered'
 import { useKept } from '../route'
 import { matchesQuery } from '../search'
 import { isTacticName, tacticUsage } from '../tacticUsage'
@@ -32,7 +33,7 @@ export interface TacticsProps {
 export function Tactics({ tactics: tacticsProp, metaTeams: metaTeamsProp, inventory = [], onSelect }: TacticsProps) {
   const tactics = useGameDataOr(tacticsProp, (d) => d.tactics)
   const metaTeams = useGameDataOr(metaTeamsProp, (d) => d.metaTeams)
-  const [season, setSeason] = useKept<1 | 2 | 3 | null>('tactics.season', null)
+  const [season, setSeason] = useRememberedChoice<1 | 2 | 3 | null>('tb_season_tactics', SEASONS.map(([, value]) => value), null)
   const [group, setGroup] = useKept('tactics.group', '')
   const [type, setType] = useKept('tactics.type', '')
   const [troop, setTroop] = useKept('tactics.troop', '')

@@ -4,7 +4,10 @@ import type { General, MetaTeam } from '../../engine/types'
 import { gameData } from '../data'
 import { GeneralDetail } from './GeneralDetail'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  localStorage.clear()
+})
 
 const general: General = gameData.generals[0]
 const other: General = gameData.generals[1]
@@ -46,6 +49,18 @@ const titles = () =>
   screen.queryAllByTestId('meta-team-card').map((c) => within(c).getByRole('heading').textContent)
 
 describe('GeneralDetail', () => {
+  it('chiến pháp hay mang bị ghi lặp thì cộng lại, nhiều nhất đứng trước', () => {
+    const tactics = [{ name: 'A', count: 6 }, { name: 'B', count: 5 }, { name: 'B', count: 2 }, { name: 'C', count: 1 }]
+    render(
+      <GeneralDetail
+        general={{ ...general, usage: { wiki: 'x', tactics, troops: '', statPlan: '' } }}
+        data={{ ...gameData, metaTeams: [] }}
+      />,
+    )
+    const heading = screen.getByRole('heading', { name: 'Chiến pháp hay mang' })
+    expect(heading.nextElementSibling).toHaveTextContent('B (7), A (6), C (1)')
+  })
+
   it('chỉ hiện đội có tướng này, mọi mùa, xếp từ T0 xuống; không hiện chỉ số tướng', () => {
     show([
       team('chưa hạng', 'Chưa xếp hạng', general),

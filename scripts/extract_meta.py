@@ -26,8 +26,11 @@ def _s(v):
 
 
 def split_choice(text):
-    """'A / B' -> {'primaryVi': 'A', 'alternatesVi': ['B']}."""
-    parts = [p.strip() for p in re.split(r'\s+/\s+|/', _s(text)) if p.strip()]
+    """'A / B' -> {'primaryVi': 'A', 'alternatesVi': ['B']}.
+
+    Có ô ghi 'A > B > C' (theo thứ tự ưu tiên) hoặc mỗi món một dòng: cũng là các món thay nhau.
+    """
+    parts = [p.strip() for p in re.split(r'[/>\n]', _s(text)) if p.strip()]
     if not parts:
         return {'primaryVi': '', 'alternatesVi': []}
     return {'primaryVi': parts[0], 'alternatesVi': parts[1:]}
@@ -83,6 +86,9 @@ def parse_season_sheet(ws, season=1):
                     mem['uuTienVi'] = _s(fields['uuTien'][i])
             idx = int(m.group(1))
             extra = {}
+            tag = _s(_s(cell(r, c0))[m.end():])
+            if tag:  # dòng 2 của ô tên, vd "Đào Viên • 4 đội cùng tồn tại"
+                extra['variantTag'] = tag
             if 'note' in fields:  # Ghi chú: first value column only
                 extra['note'] = _s(fields['note'][0])
             teams.append({
@@ -259,8 +265,6 @@ def build_all(wb, generals, tactics, formations):
             'troopTypes': [], 'quality': '', 'effectMin': '', 'effectMax': '',
             'isSelfOnly': False, 'needsReview': True})
         tmiss[sid] = {'nameVi': name, 'stubId': sid, 'season': season}
-        if '>' in name:
-            tmiss[sid]['note'] = 'chuỗi tiến hoá ">" giữ nguyên là một chiến pháp'
         return sid
 
     def tchoice(ch, season):

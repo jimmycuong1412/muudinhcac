@@ -7,6 +7,7 @@ import { Nav } from './ui/Nav'
 import { goBack, navigate, useRoute } from './ui/route'
 import { logout } from './ui/session'
 import { Footer } from './ui/Footer'
+import { InstallHelp } from './ui/components/InstallApp'
 import { DefaultPinNotice } from './ui/components/DefaultPinNotice'
 import { Generals } from './ui/pages/Generals'
 import { GeneralDetail, findGeneral } from './ui/pages/GeneralDetail'
@@ -136,6 +137,7 @@ function AppContent() {
       )}
 
       <Footer />
+      <InstallHelp />
 
       {profile && pinNotice && (
         <DefaultPinNotice

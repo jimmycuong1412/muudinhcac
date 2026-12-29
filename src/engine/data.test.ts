@@ -86,4 +86,9 @@ describe('loadGameData', () => {
     expect(gameData.metaTeams).toHaveLength(117)
     expect(gameData.metaTeamSets).toHaveLength(11)
   })
+  it('không có chiến pháp nào là nhiều tên dính chung; Mã Siêu có 3 lựa chọn riêng', () => {
+    expect(gameData.tactics.filter((t) => /[>\n/]/.test(t.nameVi))).toEqual([])
+    const { tactic2 } = gameData.metaTeams.find((t) => t.id === '3-thai-vien-ma-1')!.members[0]
+    expect([tactic2.primaryVi, ...tactic2.alternatesVi]).toEqual(['Càng Thắng Càng Mạnh', 'Không Thể Ngăn Chặn', 'Thế Chẻ Tre'])
+  })
 })

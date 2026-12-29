@@ -28,6 +28,9 @@ s3 = parse_season_sheet(wb['S3 • Đội hình'], season=3)
 assert len(s3) == 45, len(s3)
 t40 = [t for t in s3 if t['index'] == 40]
 assert t40 and t40[0]['nameVi'] == 'Giả Hủ Thái Úy' and t40[0]['tier'] == 'Chưa xếp hạng', t40
+# Dòng 2 của ô tên: đội thuộc bộ mấy đội cùng tồn tại.
+assert [t.get('variantTag') for t in s2 if t['nameVi'] == 'Kỵ Thảo Nguyên'] == [None, 'Thảo Nguyên Mã • 4 đội cùng tồn tại']
+assert [sum('variantTag' in t for t in s) for s in (teams, s2, s3)] == [0, 12, 10]
 print('OK extract_meta S2=44, S3=45, S3#40 verified')
 
 # --- Task 3: S2/S3 extras + team sets ---
@@ -96,16 +99,13 @@ for t in mt:
         assert t['needsReview'], t['id']
         assert t['id'] in rep['teamsNeedingReview']
 assert any(t['needsReview'] for t in mt)
-# chuỗi ">" giữ nguyên là một chiến pháp, không tách
-chains = [n for n in (x['nameVi'] for x in res['tactics']) if '>' in n]
+# "A > B > C" và xuống dòng trong một ô là nhiều chiến pháp thay nhau, không phải một
+assert not [x['nameVi'] for x in res['tactics'] if '>' in x['nameVi'] or '\n' in x['nameVi']]
+_ma = next(t for t in mt if t['id'] == '3-thai-vien-ma-1')['members'][0]['tactic2']
+assert [_ma['primaryId']] + _ma['alternateIds'] == ['cang-thang-cang-manh', 'khong-the-ngan-chan', 'the-che-tre'], _ma
+_tu = next(t for t in mt if t['id'] == '2-tu-hoang-du-2')['members'][2]['tactic1']
+assert [_tu['primaryVi']] + _tu['alternatesVi'] == ['Đúc Giáp Hạ Khiên', 'Né Tránh Nhuệ Khí'], _tu
 assert all(x['nameVi'] == x['nameVi'].strip() for x in res['tactics'])
-for t in mt:
-    for m in t['members']:
-        for ch in (m['tactic1'], m['tactic2']):
-            if '>' in ch['primaryVi']:
-                assert ch['primaryId'] and any(
-                    x['id'] == ch['primaryId'] and x['nameVi'] == ch['primaryVi']
-                    for x in res['tactics'])
 assert len(rep['tacticsMissing']) > 0
 assert all(f['mappedId'] is None or f['mappedId'] in {x['id'] for x in res['formations']}
            for f in rep['formationsSeen'])

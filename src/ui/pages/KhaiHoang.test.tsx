@@ -23,6 +23,7 @@ describe('dữ liệu khai hoang', () => {
 describe('trang Khai hoang', () => {
   it('có tab trên thanh điều hướng', () => {
     render(<Nav tab="metateams" onSelectTab={() => {}} onAccount={() => {}} profileName={null} />)
+    open('Wiki')
     expect(screen.getByRole('button', { name: 'Khai hoang' })).toBeInTheDocument()
   })
 
@@ -45,9 +46,27 @@ describe('trang Khai hoang', () => {
 
     open('Chú giải')
     expect(screen.getByText('菜园董')).toBeInTheDocument()
+  })
 
+  it('Theo mùa: chọn mùa nào chỉ hiện mốc của mùa đó', () => {
+    render(<KhaiHoang />)
     open('Theo mùa')
-    expect(screen.getByText('S1 • Mở đất · Cấp 1–10')).toBeInTheDocument()
+    const titles = () => screen.getAllByRole('heading', { level: 4 }).map((h) => h.textContent)
+    expect(titles()).toHaveLength(4)
+    expect(titles()[0]).toBe('S1 • Mở đất · Cấp 1–10')
+    open('S3')
+    expect(titles()).toEqual(['S3 • Ngày 1 · Đất 6 → 8', 'S3 • Ngày 2 · Đổi chủ lực'])
+    open('S5–S16')
+    expect(titles()).toHaveLength(5)
+  })
+
+  it('Trang bị là mục riêng, đủ bốn bảng như file cẩm nang', () => {
+    render(<KhaiHoang />)
+    open('Trang bị')
+    const rows = (name: string) => within(screen.getByRole('table', { name })).getAllByRole('row').length - 1
+    expect(['Chọn thuộc tính theo vai trò', 'Đặc kỹ', 'Cơ chế', 'Diễn Võ S1 – nguyên tắc chọn đội'].map(rows)).toEqual([4, 8, 4, 3])
+    expect(screen.getByText('Miễn tước vũ khí trong lượt 2.')).toBeInTheDocument()
+    expect(screen.queryByText(/Bấm để mở/)).not.toBeInTheDocument()
   })
 
   it('đánh dấu bước đã làm được giữ lại trên trình duyệt', () => {
